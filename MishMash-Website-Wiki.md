@@ -1,5 +1,3 @@
-# MishMash Website Wiki
-
 This wiki documents how the [mishmash.no](https://mishmash.no) website is built and how to add or update content.
 
 ## Pages
