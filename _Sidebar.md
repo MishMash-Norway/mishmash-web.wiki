@@ -1,9 +1,10 @@
-**MishMash Website Wiki**
+# MishMash Website Wiki
 
 - [[Home]]
 - **Site**
   - [[Site Architecture]]
   - [[Deployment]]
+  - [[Maintaining the Page]]
   - [[Search]]
 - **Adding content**
   - [[Adding Events]]
