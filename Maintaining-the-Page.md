@@ -1,71 +1,63 @@
 # Maintaining the Page
 
-This runbook describes day-to-day maintenance of the MishMash website.
+Day-to-day maintenance runbook for mishmash.no.
 
-## Stack and deployment
+## Stack
 
-- Static site generator: Jekyll
-- Theme/plugins configured in `_config.yml`
-- CI checks: `.github/workflows/web-tests.yml`
-- Deployment: `.github/workflows/pages.yml`
-- Production URL: [mishmash.no](https://mishmash.no)
+| Component | Details |
+| --- | --- |
+| Generator | Jekyll 4.x, Cayman remote theme |
+| Source | `site/` (see `_config.yml` `source: site`) |
+| Hosting | GitHub Pages → [mishmash.no](https://mishmash.no) |
+| CI | `.github/workflows/web-tests.yml` |
+| Deploy | `.github/workflows/pages.yml` on push to `main` |
+| Nightly sync | `.github/workflows/enrich-directory-people.yml` |
 
 ## Local setup
-
-### Ruby/Jekyll
 
 ```bash
 bundle install
 bundle exec jekyll serve --livereload
-```
+# → http://127.0.0.1:4000
 
-Open: `http://127.0.0.1:4000`
-
-### Optional Python scripts
-
-```bash
-python3 -m venv venv
-source venv/bin/activate
+python3 -m venv venv && source venv/bin/activate
 pip install -r scripts/requirements.txt
 ```
 
-## Content maintenance map
+## Content map
 
-- Front page: `index.md`
-- About pages: `about/` and Norwegian mirrors in `no/about/`
-- Events collection: `_events/`
-- News collection: `_news/`
-- Directory collection:
-  - People: `_directory/people/`
-  - Institutions: `_directory/institutions/`
-  - Projects: `_directory/projects/`
-- Shared data: `_data/`
-- Shared templates/layouts: `_includes/` and `_layouts/`
+| What | Where |
+| --- | --- |
+| Front page | `site/index.md`, `site/no/index.md` |
+| About & organisation | `site/about/`, `site/no/about/` |
+| Work packages | `site/wp1/` … `site/wp7/`, `site/internal/wp*/` |
+| Events | `site/_events/` |
+| News | `site/_news/` |
+| People | `site/_directory/people/` |
+| Institutions | `site/_directory/institutions/` |
+| Projects | `site/_directory/projects/` |
+| Vacancies | `site/vacancies/index.md` |
+| Results data | `site/_data/mishmash_results.yml` |
+| UI strings | `site/_data/translations.yml` |
+| Layouts & CSS | `site/_layouts/`, `site/_includes/`, `site/assets/css/` |
 
-## Routine maintenance checklist
+## Routine checklist
 
-1. Create a feature branch.
-2. Make content updates in the right collection/folder.
-3. Build locally.
-4. Validate links and accessibility.
-5. Open PR and wait for CI checks.
-6. Merge to `main` and confirm Pages deployment.
+1. Branch from `main`
+2. Edit the right collection or data file
+3. Build and validate locally
+4. Open PR, wait for **Web Quality Checks**
+5. Merge and confirm Pages deployment
 
 ## Local quality checks
 
-### Build
-
 ```bash
 bundle exec jekyll build --trace
-```
-
-### Internal links
-
-```bash
 bundle exec htmlproofer ./_site --disable-external --no-enforce-https
+python3 scripts/validate_directory.py
 ```
 
-### Accessibility
+Optional accessibility (matches CI):
 
 ```bash
 python3 -m http.server 4000 --directory _site &
@@ -73,24 +65,37 @@ npx --yes wait-on@7 http://127.0.0.1:4000/
 npx --yes pa11y-ci@3 --config .pa11yci.json
 ```
 
+## After NVA sync
+
+The nightly workflow may reintroduce tag spelling variants. Audit and merge:
+
+```bash
+python3 scripts/merge_tags.py --report
+python3 scripts/merge_tags.py --dry-run
+```
+
 ## Password-protected internal pages
 
-Internal WP pages depend on `internal_password_hash` in `_config.yml`.
+Internal WP pages use `internal_password_hash` in root `_config.yml`.
 
-To rotate the password hash:
+Rotate password:
 
 ```bash
 echo -n 'newpassword' | sha256sum
 ```
 
-Replace `internal_password_hash` with the resulting SHA-256 digest.
+Replace the hash value and redeploy.
 
 ## Common pitfalls
 
-- Use absolute asset paths (`/assets/...`) in shared pages/includes to avoid broken links in language-specific pages.
-- Check heading anchors carefully to avoid hash-link failures in link checks.
-- Future-dated content is rendered because `future: true` is enabled in `_config.yml`.
+- Use absolute asset paths (`/assets/...`) in shared includes
+- `future: true` publishes future-dated events immediately
+- Directory cross-links must be reciprocal — run `validate_directory.py`
+- Do not hand-edit `mishmash_results.yml` unless you know why; use `sync_results_from_nva.py`
+- Never commit `config/nva-credentials*.json` or `venv/`
 
-## Useful scripts
+## More detail
 
-See `scripts/README.md` for helper scripts that maintain content and assets (event fetching, directory generation, image utilities).
+- Repo: [CONTRIBUTING.md](https://github.com/MishMash-Norway/mishmash-web/blob/main/CONTRIBUTING.md)
+- Scripts: [scripts/README.md](https://github.com/MishMash-Norway/mishmash-web/blob/main/scripts/README.md)
+- [[Directory]], [[Tags and Keywords]], [[Scripts and Automation]]

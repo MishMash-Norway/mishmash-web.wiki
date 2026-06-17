@@ -11,5 +11,6 @@
   - [[Adding News]]
   - [[Work Package Pages]]
   - [[Directory]]
+  - [[Tags and Keywords]]
 - **Tools**
   - [[Scripts and Automation]]

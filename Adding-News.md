@@ -1,14 +1,14 @@
 # Adding News
 
-News posts are stored as Markdown files in the `_news/` collection. Each file becomes a page at `/news/{slug}/`.
+News posts are stored as Markdown files in `site/_news/`. Each file becomes a page at `/news/{slug}/`.
 
 ## File naming
 
 ```
-_news/YYYY-MM-DD-short-slug.md
+site/_news/YYYY-MM-DD-short-slug.md
 ```
 
-**Example:** `_news/2026-04-09-opening.md` → `/news/2026-04-09-opening/`
+**Example:** `site/_news/2026-04-09-opening.md` → `/news/2026-04-09-opening/`
 
 ## Frontmatter fields
 

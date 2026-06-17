@@ -2,9 +2,48 @@
 
 The MishMash website is a [Jekyll](https://jekyllrb.com/) static site hosted on GitHub Pages. It uses the [Cayman remote theme](https://github.com/pages-themes/cayman) with extensive custom CSS.
 
+## Repository layout
+
+Jekyll is configured with `source: site` in the root `_config.yml`. The repo is split:
+
+```
+mishmash-web/
+├── _config.yml              # Jekyll config (points source at site/)
+├── Gemfile                  # Ruby dependencies
+├── .github/workflows/       # CI, deploy, nightly NVA sync
+├── config/                  # Local credentials, tag_merge_map.yml
+├── scripts/                 # Python automation
+└── site/                    # ← all published site content
+    ├── _config.yml          # (none — config is at repo root)
+    ├── _data/               # YAML data (translations, results, tag groups)
+    ├── _directory/          # people, institutions, projects collection
+    ├── _events/             # events collection
+    ├── _news/               # news collection
+    ├── _includes/           # reusable HTML snippets
+    ├── _layouts/            # page templates
+    ├── about/               # about & organisation pages
+    ├── assets/              # CSS, images, portraits, logos
+    ├── events/              # events index, ICS calendar
+    ├── gallery/
+    ├── internal/            # password-protected WP pages
+    ├── news/
+    ├── no/                  # Norwegian pages
+    ├── people/network/      # interactive people network graph
+    ├── results/
+    ├── search/
+    ├── vacancies/
+    ├── wp1/ … wp7/          # work package pages
+    ├── index.md             # front page
+    └── search.json          # Liquid template → search index
+```
+
+Build output goes to `_site/` at the repo root (gitignored).
+
 ## Key configuration — `_config.yml`
 
 ```yaml
+source: site
+destination: _site
 markdown: kramdown
 remote_theme: pages-themes/cayman@v0.2.0
 url: "https://mishmash.no"
@@ -14,92 +53,71 @@ future: true   # publishes events with future dates
 
 **Plugins:**
 - `jekyll-remote-theme` — Cayman base theme
-- `jekyll-feed` — generates RSS/Atom feeds for events and news
-- `jekyll-redirect-from` — supports `redirect_from` in frontmatter
-
-## Folder structure
-
-```
-mishmash-web/
-├── _config.yml            # Jekyll configuration
-├── _data/                 # YAML data files (translations, partner events)
-├── _events/               # Events collection (Markdown files)
-├── _includes/             # Reusable HTML snippets
-├── _layouts/              # HTML templates
-├── _news/                 # News collection (Markdown files)
-├── _site/                 # Build output (generated, do not edit)
-├── about/                 # About pages (description, organisation)
-├── assets/css/            # Custom CSS and theme CSS
-├── assets/images/         # Images
-├── chat/                  # AI chat interface and knowledge base
-├── directory/             # Directory collection (people, institutions, projects)
-│   ├── people/            # One subfolder per person
-│   └── institutions/      # One subfolder per institution
-├── events/                # Events index, ICS calendar files
-├── gallery/               # Photo galleries
-├── internal/              # Password-protected pages
-├── news/                  # News index
-├── no/                    # Norwegian (Bokmål) language versions
-├── people/                # Redirect → /about/description/#who
-├── results/               # Results and publications
-├── scripts/               # Python/Ruby utility scripts
-├── search/                # Search UI (index.html) 
-├── search.json            # Jekyll Liquid template for search index
-├── wp1/ … wp7/            # Public work package pages
-└── vendor/                # Ruby gem cache (do not edit)
-```
+- `jekyll-feed` — RSS/Atom feeds for events and news
+- `jekyll-redirect-from` — supports `redirect_from` in front matter
 
 ## Jekyll collections
 
-Three collections are declared in `_config.yml`:
-
 | Collection | Source folder | Output URL |
-|---|---|---|
-| `events` | `_events/` | `/events/{title}/` |
-| `news` | `_news/` | `/news/{title}/` |
-| `directory` | `directory/` | `/directory/{path}/` |
+| --- | --- | --- |
+| `events` | `site/_events/` | `/events/:title/` |
+| `news` | `site/_news/` | `/news/:title/` |
+| `directory` | `site/_directory/` | `/:path/` (overridden per entry) |
 
-## Layouts (`_layouts/`)
+Directory entries set explicit permalinks, e.g. `/people/{slug}/`, `/institutions/{slug}/`, `/projects/{slug}/`.
 
-| File | Purpose |
-|---|---|
-| `default.html` | Base layout — header, navigation, footer, lang switcher, SEO tags. All other layouts inherit from this. |
-| `page.html` | Simple content wrapper (`.page` + `.container` divs). Used for WP pages, about pages. |
-| `event.html` | Extends `default`. Renders event metadata (date, end date, location) and generates iCalendar data. |
-| `internal.html` | Password-gated layout using client-side SHA-256 authentication. Content hidden until correct password entered. |
-| `meeting.html` | Extends `default`. Displays meeting metadata (title, date, start/end times, location). |
-
-## Includes (`_includes/`)
+## Layouts (`site/_layouts/`)
 
 | File | Purpose |
-|---|---|
-| `events_front_page.html` | Shows the next 3 upcoming events with image, date, location, and description. |
-| `news_front_page.html` | Shows recent news items (configurable limit). |
-| `partner_events_front_page.html` | Shows events sourced from partner institutions. |
-| `events_wp_pages.html` | Filters and lists events for a specific WP. |
-| `board_meetings.html` | Lists board meeting pages. |
-| `council_meetings.html` | Lists council meeting pages. |
-| `lang-switcher.html` | Language selector (English ↔ Norwegian). Auto-detects if a Norwegian page exists. |
+| --- | --- |
+| `default.html` | Base layout — header, navigation, footer, language switcher, SEO |
+| `page.html` | Simple content wrapper for about/WP/institution pages |
+| `person.html` | Person profile with affiliations, tags, publications |
+| `event.html` | Event metadata, iCalendar generation |
+| `internal.html` | Password-gated pages (client-side SHA-256) |
+| `meeting.html` | Board/council meeting pages |
 
-## CSS (`assets/css/`)
+## Includes (`site/_includes/`)
 
 | File | Purpose |
-|---|---|
-| `custom.css` | MishMash brand styles: colours (`#A7A1F4` purple, `#C1F7AE` green, `#363644` text), fonts (Inter + Raleway), footer, header gradient, search badge colours. |
-| `style.css` | Cayman theme CSS (loaded remotely). |
-| `icons.css` | Icon definitions. |
+| --- | --- |
+| `events_front_page.html` | Next upcoming events on the front page |
+| `news_front_page.html` | Recent news items |
+| `partner_events_front_page.html` | Partner institution events |
+| `events_wp_pages.html` | WP-filtered event lists |
+| `nva-results-list.html` | Research results cards from NVA data |
+| `board_meetings.html` / `council_meetings.html` | Meeting lists |
+| `lang-switcher.html` | English ↔ Norwegian switcher |
+
+## Data files (`site/_data/`)
+
+| File | Content |
+| --- | --- |
+| `translations.yml` | UI strings (`en`, `nb`) |
+| `mishmash_results.yml` | MishMash publications from NVA (nightly sync) |
+| `partner_events.yml` | AI events scraped from partner sites |
+| `other_events.yml` | Additional external events |
+| `work_packages.yml` | WP metadata for network graph and listings |
+| `tag_groups.yml` | Research tag groupings for people network |
+| `institution_locations.yml` | Map coordinates for institutions |
+
+## CSS (`site/assets/css/`)
+
+| File | Purpose |
+| --- | --- |
+| `custom.css` | Brand colours, typography, search badges, results cards |
+| `people-network.css` | D3 people network graph |
+| `style.css` | Cayman theme overrides |
+| `icons.css` | Icon definitions |
 
 ## Multilingual support
 
-- Default language: English (`en`)
-- Norwegian Bokmål pages in `no/` (e.g. `no/index.md`)
-- UI strings stored in `_data/translations.yml` keyed by language code
-- Language switcher in every layout via `lang-switcher.html`
+- Default: English (`en`)
+- Norwegian: `site/no/` (e.g. `site/no/about/description/index.md`)
+- Set `lang: nb` in Norwegian front matter
+- Link EN ↔ NO with `translation_url`
+- Prefer absolute asset paths (`/assets/...`) in shared includes
 
-## Data files (`_data/`)
+## People network
 
-| File | Content |
-|---|---|
-| `translations.yml` | All UI strings in `en` and `nb` |
-| `partner_events.yml` | Externally sourced AI events from partner institutions |
-| `other_events.yml` | Additional external events |
+`site/people/network/index.html` renders an interactive graph of researchers connected by shared institutions, tags, or work packages. Tag display groups come from `site/_data/tag_groups.yml`.

@@ -1,51 +1,77 @@
 # Scripts and Automation
 
-All scripts live in the `scripts/` folder. Python scripts require the virtual environment at `venv/`:
+Python scripts live in `scripts/`. Install dependencies:
 
 ```bash
+python3 -m venv venv
 source venv/bin/activate
-# or call directly:
-venv/bin/python scripts/some_script.py
+pip install -r scripts/requirements.txt
 ```
 
-Python dependencies are listed in `scripts/requirements.txt`.
+Paths default to `site/` (see `scripts/repo_paths.py`). Full details: [scripts/README.md](https://github.com/MishMash-Norway/mishmash-web/blob/main/scripts/README.md) in the repo.
 
-## Directory scripts
-
-| Script | Purpose | How to run |
-|---|---|---|
-| `generate_directory_governance.py` | Generates `directory/people/` and `directory/institutions/` entries from the WP leaders, board, and council source pages. | `python scripts/generate_directory_governance.py --root . --reset` |
-| `validate_directory.py` | Validates all directory entries: required fields, slug consistency, cross-link existence, bidirectional reciprocity. | `python scripts/validate_directory.py --root .` |
-| `generate_directory_entries.py` | Earlier broad extractor — scans all site content. **Not recommended** (too many false positives); superseded by the governance script. | — |
-
-## Event fetching scripts
-
-| Script | Purpose | How to run |
-|---|---|---|
-| `fetch_uio_events.py` | Scrapes UiO/Ritmo event pages and generates Jekyll `_events/` Markdown files. | `python scripts/fetch_uio_events.py <url>` |
-| `fetch_rss_to_events.py` | Converts RSS feed items into Jekyll event Markdown files. | `python scripts/fetch_rss_to_events.py <rss_url>` |
-| `fetch_partner_ai_events.py` | Crawls partner institution sites for AI events and appends to `_data/partner_events.yml`. | `python scripts/fetch_partner_ai_events.py` |
-
-## Image scripts
+## Directory and data sync
 
 | Script | Purpose |
-|---|---|
-| `make_portraits_transparent.py` | Removes background from portrait images. |
-| `convert_portraits_to_greyscale.py` | Converts portraits to greyscale. |
-| `make_drawings_of_portraits.py` | Creates stylised drawing-versions of portraits. |
-| `generate_bubble_gifs.sh` | Generates animated GIF variations of the MishMash bubble logo. |
+| --- | --- |
+| `enrich_directory_from_nva.py` | Refresh people from NVA/ORCID (affiliation, tags, bio, publications, portrait) |
+| `sync_results_from_nva.py` | Sync MishMash publications to `site/_data/mishmash_results.yml` |
+| `fill_missing_nva_orcid.py` | Add missing `urls.nva` / `urls.orcid` only |
+| `validate_directory.py` | Validate directory entries and bidirectional cross-links |
+| `generate_directory_governance.py` | Generate people/institutions from board, council, WP leaders |
+| `sync_directory_reciprocity.py` | Fix reciprocity in directory cross-links |
+| `import_directory_survey_csv.py` | Import survey CSV into directory entries |
+| `merge_tags.py` | Merge similar tags using `config/tag_merge_map.yml` |
 
-## Partner and QR scripts
+**Nightly CI:** `.github/workflows/enrich-directory-people.yml` runs NVA enrich + results sync and may push to `main`.
+
+**NVA credentials:** `config/README.md` — never commit JSON credential files.
+
+## Event fetching
 
 | Script | Purpose |
-|---|---|
-| `download_partner_logos.py` | Downloads partner institution logos. |
-| `fetch_partner_og_data.py` | Extracts Open Graph metadata from partner sites. |
-| `retry_failed_logos.py` | Retries failed logo downloads. |
-| `make_qr_code.py` | Generates QR codes (used in `internal/qr-code/`). |
+| --- | --- |
+| `fetch_uio_events.py` | Scrape UiO/Ritmo event pages → `site/_events/` |
+| `fetch_rss_to_events.py` | RSS feed → event Markdown |
+| `fetch_partner_ai_events.py` | Crawl partner sites → `site/_data/partner_events.yml` |
+
+## Institution helpers
+
+| Script | Purpose |
+| --- | --- |
+| `sync_institution_wikipedia.py` | Wikipedia summaries for institutions |
+| `sync_institution_websites.py` | Institution website URLs |
+| `sync_institution_summaries.py` | Sync institution summary text |
+| `link_institution_logos.py` / `download_partner_logos.py` | Logo assets |
+
+## Images and assets
+
+| Script | Purpose |
+| --- | --- |
+| `make_portraits_transparent.py` | Remove portrait backgrounds |
+| `convert_portraits_to_greyscale.py` | Greyscale portraits |
+| `compress_large_portraits.py` | Compress oversized portraits |
+| `combine_image_slices.py` | Combine two images side by side |
+| `make_qr_code.py` | QR codes for internal pages |
+| `generate_bubble_gifs.sh` | Animated bubble logo variants |
 
 ## Chat / knowledge base
 
 | Script | Purpose |
-|---|---|
-| `build_knowledge_base.py` | Builds the knowledge base JSON for the AI chat interface from website content. |
+| --- | --- |
+| `build_knowledge_base.py` | Build JSON knowledge base for the AI chat interface |
+
+## Tests
+
+```bash
+python3 scripts/test_tag_merge.py
+python3 scripts/test_directory_sync.py
+python3 scripts/test_nva_api_auth.py   # requires NVA credentials
+```
+
+## Config files
+
+| File | Purpose |
+| --- | --- |
+| `config/tag_merge_map.yml` | Canonical tag names and variants to merge |
+| `config/nva-credentials.prod.json` | NVA API credentials (gitignored) |

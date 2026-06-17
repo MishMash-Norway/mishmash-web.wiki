@@ -4,7 +4,7 @@ Each of the seven work packages has both a **public page** and an **internal pag
 
 ## Public WP pages
 
-**Location:** `wp1/index.md` … `wp7/index.md`  
+**Location:** `site/wp1/index.md` … `site/wp7/index.md`  
 **URL:** `/wp1/` … `/wp7/`
 
 Minimal frontmatter:
@@ -24,7 +24,7 @@ Content is written in Markdown below. The page can include the `events_wp_pages.
 
 ## Internal WP pages
 
-**Location:** `internal/wp1/index.md` … `internal/wp7/index.md`  
+**Location:** `site/internal/wp1/index.md` … `site/internal/wp7/index.md`  
 **URL:** `/internal/wp1/` … `/internal/wp7/`
 
 ```yaml

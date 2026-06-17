@@ -1,29 +1,29 @@
 # Search
 
-The site has a full-text client-side search backed by a Jekyll-generated JSON index.
+Full-text client-side search backed by a Jekyll-generated JSON index.
 
 ## How it works
 
-1. **Index generation** — `search.json` is a Liquid template that Jekyll renders into a JSON array at build time. It collects all pages, events, news, and directory entries.
-2. **Search UI** — `search/index.html` loads `search.json` via `fetch()` and filters results in JavaScript as the user types.
+1. **Index** — `site/search.json` is a Liquid template rendered at build time into a JSON array of all indexable content.
+2. **UI** — `site/search/index.html` fetches the index and filters in JavaScript as the user types.
 
 ## What is indexed
 
-| Content | Type value |
-|---|---|
+| Content | `type` value |
+| --- | --- |
 | Jekyll pages | `page` |
-| `_events/` collection items | `event` |
-| `_news/` collection items | `news` |
-| `directory/` — people | `person` |
-| `directory/` — institutions | `institution` |
-| `directory/` — projects | `project` |
+| `site/_events/` | `event` |
+| `site/_news/` | `news` |
+| `site/_directory/people/` | `person` |
+| `site/_directory/institutions/` | `institution` |
+| `site/_directory/projects/` | `project` |
 
-## Search index fields (per item)
+## Index fields (per item)
 
 ```json
 {
   "title": "...",
-  "url": "/events/meshup07/",
+  "url": "/events/2026-03-12-meshup07/",
   "date": "2026-03-12",
   "categories": ["MeshUp", "WP7"],
   "tags": ["Sports Media", "AI Production"],
@@ -35,19 +35,22 @@ The site has a full-text client-side search backed by a Jekyll-generated JSON in
 
 ## Filtering
 
-The search UI supports:
-- **Full-text search** across `title`, `description`, `content`, `tags`, `categories`
-- **Type filter chips** — Event, News, Page, Person, Institution, Project
-- **Category and tag filters**
+- Full-text across `title`, `description`, `content`, `tags`, `categories`
+- Type filter chips: Event, News, Page, Person, Institution, Project
+- Category and tag filters
 
 ## Badge colours
 
-Type badges in search results are coloured via `assets/css/custom.css`:
+Type badges use classes in `site/assets/css/custom.css`:
 
-| Type | CSS class | Colour |
-|---|---|---|
+| Type | Class | Colour |
+| --- | --- | --- |
 | Event | `.result-type-event` | teal |
 | News | `.result-type-news` | blue-grey |
-| Person | `.result-type-person` | terracotta `#d9806b` |
-| Institution | `.result-type-institution` | steel blue `#4a90b8` |
-| Project | `.result-type-project` | amber `#e0a030` |
+| Person | `.result-type-person` | terracotta |
+| Institution | `.result-type-institution` | steel blue |
+| Project | `.result-type-project` | amber |
+
+## Tags and search
+
+Person `tags` and `search_keywords` are indexed. Keep tags normalised with `scripts/merge_tags.py` so search and filters stay consistent — see [[Tags and Keywords]].

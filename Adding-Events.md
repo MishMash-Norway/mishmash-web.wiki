@@ -1,16 +1,16 @@
 # Adding Events
 
-Events are stored as Markdown files in the `_events/` collection. Each file becomes a page at `/events/{slug}/`.
+Events are stored as Markdown files in `site/_events/`. Each file becomes a page at `/events/{slug}/`.
 
 ## File naming
 
 ```
-_events/YYYY-MM-DD-short-slug.md
+site/_events/YYYY-MM-DD-short-slug.md
 ```
 
 The date in the filename controls sorting. The slug becomes part of the URL unless overridden in frontmatter.
 
-**Example:** `_events/2026-03-12-meshup07.md` → `/events/2026-03-12-meshup07/`
+**Example:** `site/_events/2026-03-12-meshup07.md` → `/events/2026-03-12-meshup07/`
 
 ## Frontmatter fields
 

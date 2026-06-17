@@ -1,112 +1,131 @@
 # Directory
 
-The directory is a Jekyll collection that records **people**, **institutions**, and **projects** associated with MishMash. It is populated automatically from governance source files (WP leaders, board, council) using a Python script.
+The directory is a Jekyll collection recording **people**, **institutions**, and **projects** associated with MishMash. Entries live under `site/_directory/` and are published at clean URLs (`/people/…`, `/institutions/…`, `/projects/…`).
 
 ## Structure
 
 ```
-directory/
+site/_directory/
 ├── people/
-│   ├── _template/index.md          # Template for new entries
-│   └── {slug}/index.md             # One folder per person
-└── institutions/
-    ├── _template/index.md          # Template for new entries
-    └── {slug}/index.md             # One folder per institution
+│   ├── _template/index.md       # Template for new entries
+│   └── {slug}/index.md          # One folder per person
+├── institutions/
+│   ├── _template/index.md
+│   └── {slug}/index.md
+└── projects/
+    └── {slug}/index.md
 ```
 
-Each entry is a Markdown file whose frontmatter carries all the data. Body content is optional (rendered as a summary/bio).
+Each entry is a Markdown file with YAML front matter. Body content is optional.
 
-## Person entry frontmatter
+## Published URLs
+
+| Type | Permalink | Legacy redirect |
+| --- | --- | --- |
+| Person | `/people/{slug}/` | `/directory/people/{slug}/` |
+| Institution | `/institutions/{slug}/` | `/directory/institutions/{slug}/` |
+| Project | `/projects/{slug}/` | — |
+
+## Person entry (example)
 
 ```yaml
 ---
 type: person
 slug: alexander-refsum-jensenius
 name: Alexander Refsum Jensenius
-image: /assets/images/people/alexander-refsum-jensenius.jpg
+position: Professor
+institution: university-of-oslo
 institutions:
-  - university-of-oslo          # slugs of affiliated institutions
+  - university-of-oslo
 projects: []
 roles:
-  - Board Observer              # role(s) in MishMash
+  - Board Observer
 urls:
-  website: https://www.hf.uio.no/ritmo/english/people/management/alexanje/
-  github:
-  linkedin:
-  orcid:
-aliases: []
+  nva: https://nva.sikt.no/...
+  orcid: https://orcid.org/...
+  institutional_website: https://www.uio.no/...
 tags: []
 search_keywords: []
-source_mentions:
-  - about/organisation/board/index.md
 summary:
+layout: person
+permalink: /people/alexander-refsum-jensenius/
+redirect_from:
+  - /directory/people/alexander-refsum-jensenius/
 ---
 ```
 
-## Institution entry frontmatter
+## Institution entry (example)
 
 ```yaml
 ---
 type: institution
 slug: university-of-oslo
 name: University of Oslo
-image:
+short_name: UiO
 people:
-  - alexander-refsum-jensenius   # slugs of affiliated people
+  - alexander-refsum-jensenius
 projects: []
-country: Norway
-city: Oslo
 urls:
-  website: https://www.uio.no
-  wikipedia:
-aliases:
-  - UiO
-tags: []
-search_keywords: []
-source_mentions:
-  - about/organisation/board/index.md
-summary:
+  website: https://www.uio.no/english/
+  wikipedia: https://en.wikipedia.org/wiki/University_of_Oslo
+layout: page
+permalink: /institutions/university-of-oslo/
 ---
 ```
 
-## Automated generation
+## NVA and ORCID sync
 
-The directory is regenerated from three authoritative source files:
+Many person fields are refreshed nightly from [NVA](https://nva.sikt.no/) (and ORCID as fallback) by `scripts/enrich_directory_from_nva.py`. GitHub Actions workflow: `.github/workflows/enrich-directory-people.yml`.
 
-| Source file | What it provides |
-|---|---|
-| `about/organisation/wp-leaders/index.md` | WP leaders and their institutions |
-| `about/organisation/board/index.md` | Board members and observers |
-| `about/organisation/council/index.md` | Council members |
+**Overwritten when `urls.nva` is set:**
+- `position`, `department`, `institution`, `institutions`
+- `tags`, `search_keywords`, `summary`, `selected_works`
+- `urls.institutional_website`, `urls.nva`, `urls.orcid`
+- `image` (portrait download)
 
-**To regenerate:**
+**Preserved for manual curation:**
+- `name`, `title`, `slug`
+- `roles`, `projects`, `source_mentions`
+- Social URLs (`github`, `linkedin`, `youtube`, …)
+- Markdown body
 
-```bash
-python scripts/generate_directory_governance.py --root /path/to/repo --reset
-```
-
-The `--reset` flag deletes existing generated entries before writing new ones (templates are preserved).
-
-**To validate:**
+To add a person: copy `site/_directory/people/_template/`, set `slug`, `name`, and `urls.nva` or `urls.orcid`, then run enrich locally or wait for the nightly job.
 
 ```bash
-python scripts/validate_directory.py --root /path/to/repo
+python3 scripts/enrich_directory_from_nva.py --discover-nva --discover-nva-loose --max-works 10
+python3 scripts/enrich_directory_from_nva.py --slug some-person --dry-run
 ```
 
-This checks:
-- All required fields are present
-- Slug matches the folder name
-- Cross-links (`institutions` in people entries, `people` in institution entries) resolve to existing slugs
-- Cross-links are bidirectional (reciprocal)
+## Governance generation
 
-## Manually adding or editing entries
+Board, council, and WP leader lists can seed directory entries from organisation pages:
 
-1. Copy the appropriate template (`directory/people/_template/index.md` or `directory/institutions/_template/index.md`) to a new folder named after the slug.
-2. Fill in the frontmatter fields.
-3. Run `validate_directory.py` to check for errors.
+```bash
+python3 scripts/generate_directory_governance.py
+```
 
-> **Note:** Slugs must use only lowercase ASCII letters, digits, and hyphens. Norwegian characters (æ, ø, å) are replaced: æ→ae, ø→oe, å→aa.
+## Validation
 
-## Search integration
+Cross-links between people, institutions, and projects must be **bidirectional** (if an institution lists a person, that person must list the institution).
 
-Directory entries are included in the main search index (`search.json`). Their `type` field (`person`, `institution`, `project`) is used to filter results on the search page.
+```bash
+python3 scripts/validate_directory.py
+```
+
+Checks: required fields, slug/folder match, link resolution, reciprocity.
+
+## Tags
+
+Research tags appear in `tags` and `search_keywords` on profiles and events. NVA import can introduce spelling variants. Normalise with the tag merge tooling — see [[Tags and Keywords]].
+
+## People network
+
+`/people/network/` visualises connections by institution, tag, or work package. Tag display groups are defined in `site/_data/tag_groups.yml`.
+
+## Search
+
+Directory entries are indexed in `site/search.json` with `type` values `person`, `institution`, or `project`.
+
+## Slug rules
+
+Lowercase ASCII letters, digits, and hyphens only. Norwegian characters: æ→ae, ø→oe, å→aa.

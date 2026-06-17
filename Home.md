@@ -1,27 +1,49 @@
-This wiki documents how the [mishmash.no](https://mishmash.no) website is built and how to add or update content.
+This wiki documents how the [mishmash.no](https://mishmash.no) website is built, what it contains, and how to add or update content.
 
-## Pages
+The MishMash site is a Jekyll static site for the **MishMash Centre for AI and Creativity** — a Norwegian research centre on AI and creativity (2025–2030). Source code: [github.com/MishMash-Norway/mishmash-web](https://github.com/MishMash-Norway/mishmash-web).
 
-- [[Site Architecture]]: How Jekyll builds the site (folders, collections, layouts, config)
-- [[Adding Events]]: How to create a new event page
-- [[Adding News]]: How to create a news post
-- [[Work Package Pages]]: Public and internal WP pages
-- [[Directory]]: The people and institutions directory and how to update it
-- [[Scripts and Automation]]: Python/Ruby utility scripts for data fetching and generation
-- [[Search]]: How the search index and search UI work
-- [[Deployment]]: How the site is built and deployed via GitHub Actions
-- [[Maintaining the Page]]: Day-to-day maintenance checklist, validation steps, and common pitfalls
+## Wiki pages
 
-## Quick reference — content type overview
+- [[Site Architecture]] — repo layout, Jekyll collections, layouts, data files
+- [[Adding Events]] — create event pages and calendar entries
+- [[Adding News]] — create news posts
+- [[Work Package Pages]] — public and internal WP pages
+- [[Directory]] — people, institutions, projects, NVA sync, tags
+- [[Tags and Keywords]] — normalising research tags across the site
+- [[Scripts and Automation]] — Python/Ruby helper scripts
+- [[Search]] — search index and UI
+- [[Deployment]] — GitHub Actions and GitHub Pages
+- [[Maintaining the Page]] — day-to-day checklist and validation
 
-- Events: Source `_events/`, URL `/events/{slug}/`, layout `event`
-- News: Source `_news/`, URL `/news/{slug}/`, layout `default` or `page`
-- WP pages (public): Source `wp1/` to `wp7/`, URL `/wp1/` to `/wp7/`, layout `page`
-- WP pages (internal): Source `internal/wp1/` and similar, URL `/internal/wp1/` and similar, layout `internal`
-- Directory people: Source `directory/people/{slug}/`, URL `/directory/people/{slug}/`, collection output
-- Directory institutions: Source `directory/institutions/{slug}/`, URL `/directory/institutions/{slug}/`, collection output
-- General pages: Source `index.md` files, URL follows folder path, layout `page` or `default`
+## Quick reference — content types
 
-## Repository
+Paths below are under `site/` in the repository. Published URLs omit the `site/` prefix.
 
-[github.com/MishMash-Norway/mishmash-web](https://github.com/MishMash-Norway/mishmash-web)
+| Content | Source | Published URL | Layout |
+| --- | --- | --- | --- |
+| Events | `_events/*.md` | `/events/{slug}/` | `event` |
+| News | `_news/*.md` | `/news/{slug}/` | `default` or `page` |
+| Work packages (public) | `wp1/` … `wp7/` | `/wp1/` … `/wp7/` | `page` |
+| Work packages (internal) | `internal/wp1/` … | `/internal/wp1/` … | `internal` |
+| People | `_directory/people/{slug}/` | `/people/{slug}/` | `person` |
+| Institutions | `_directory/institutions/{slug}/` | `/institutions/{slug}/` | `page` |
+| Projects | `_directory/projects/{slug}/` | `/projects/{slug}/` | `page` |
+| General pages | `**/index.md` | follows folder path | `page` or `default` |
+| Vacancies | `vacancies/index.md` | `/vacancies/` | `page` |
+| Results | `results/index.md` + `_data/mishmash_results.yml` | `/results/` | `page` |
+| People network | `people/network/index.html` | `/people/network/` | `default` |
+
+Legacy `/directory/people/…` and `/directory/institutions/…` URLs redirect via `redirect_from` in front matter.
+
+## Languages
+
+- **English** — default, site root (`/about/`, `/events/`, …)
+- **Norwegian (Bokmål)** — `site/no/…` with `lang: nb` and `translation_url` links
+- UI strings — `site/_data/translations.yml`
+
+## Key automation
+
+- **Deploy:** merge to `main` → GitHub Pages
+- **Nightly sync:** people profiles and research results from NVA (see [[Directory]])
+- **Directory validation:** `python3 scripts/validate_directory.py`
+- **Tag normalisation:** `python3 scripts/merge_tags.py` (see [[Tags and Keywords]])
