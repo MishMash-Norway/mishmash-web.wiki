@@ -1,5 +1,3 @@
-# Adding Events
-
 Events are stored as Markdown files in `site/_events/`. Each file becomes a page at `/events/{slug}/`.
 
 ## File naming

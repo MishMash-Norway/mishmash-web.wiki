@@ -8,7 +8,7 @@ The MishMash site is a Jekyll static site for the **MishMash Centre for AI and C
 - [[Adding Events]] — create event pages and calendar entries
 - [[Adding News]] — create news posts
 - [[Work Package Pages]] — public and internal WP pages
-- [[Directory]] — people, institutions, projects, NVA sync, tags
+- [[Directory]] — people, institutions, projects, NVA sync, roles, tags
 - [[Tags and Keywords]] — normalising research tags across the site
 - [[Scripts and Automation]] — Python/Ruby helper scripts
 - [[Search]] — search index and UI
@@ -35,6 +35,14 @@ Paths below are under `site/` in the repository. Published URLs omit the `site/`
 
 Legacy `/directory/people/…` and `/directory/institutions/…` URLs redirect via `redirect_from` in front matter.
 
+## Directory scale (approx.)
+
+| Type | Count | Notes |
+| --- | --- | --- |
+| People | 117 | Includes board, council, WP leaders, members, associates |
+| Institutions | 36 | Partner universities, libraries, industry |
+| Projects | 22 | MishMash and related research projects |
+
 ## Languages
 
 - **English** — default, site root (`/about/`, `/events/`, …)
@@ -44,6 +52,6 @@ Legacy `/directory/people/…` and `/directory/institutions/…` URLs redirect v
 ## Key automation
 
 - **Deploy:** merge to `main` → GitHub Pages
-- **Nightly sync:** people profiles and research results from NVA (see [[Directory]])
-- **Directory validation:** `python3 scripts/validate_directory.py`
-- **Tag normalisation:** `python3 scripts/merge_tags.py` (see [[Tags and Keywords]])
+- **Nightly sync:** NVA people enrich → results sync → reciprocity fix → tag merge → validation (see [[Directory]] and [[Deployment]])
+- **Directory validation:** `python3 scripts/validate_directory.py` (errors block CI; warnings are advisory)
+- **Tag normalisation:** `python3 scripts/merge_tags.py` (see [[Tags and Keywords]]; runs nightly after NVA sync)

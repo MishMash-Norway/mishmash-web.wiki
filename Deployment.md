@@ -1,5 +1,3 @@
-# Deployment
-
 The site deploys automatically to GitHub Pages when changes merge to `main`.
 
 ## Workflows (`.github/workflows/`)
@@ -8,7 +6,7 @@ The site deploys automatically to GitHub Pages when changes merge to `main`.
 | --- | --- | --- |
 | `pages.yml` | Push to `main`, manual | Builds Jekyll (`source: site`) and deploys to GitHub Pages |
 | `web-tests.yml` | PR, push to `main`, manual | Build, internal links, HTML validation, Pa11y accessibility |
-| `enrich-directory-people.yml` | Daily schedule, manual | NVA/ORCID people sync + results sync; may commit to `main` |
+| `enrich-directory-people.yml` | Daily 05:00 UTC, manual | NVA/ORCID sync, results sync, reciprocity, tag merge, validation; may commit to `main` |
 
 ## Build process
 
@@ -19,6 +17,21 @@ The site deploys automatically to GitHub Pages when changes merge to `main`.
 5. Live at [https://mishmash.no](https://mishmash.no) (via `CNAME`)
 
 `_site/` is gitignored and not committed.
+
+## Nightly directory sync
+
+`enrich-directory-people.yml` runs these steps in order:
+
+1. **Enrich people** — `enrich_directory_from_nva.py` refreshes profiles from NVA/ORCID
+2. **Sync results** — `sync_results_from_nva.py` updates `site/_data/mishmash_results.yml`
+3. **Fix reciprocity** — `sync_directory_reciprocity.py` ensures bidirectional cross-links
+4. **Merge tags** — `merge_tags.py` applies `config/tag_merge_map.yml`
+5. **Validate** — `validate_directory.py` checks directory integrity
+6. **Commit** — pushes to `main` if `site/_directory/`, `site/_data/`, or portraits changed
+
+This workflow may push directly to `main` without a PR. Content editors should pull before starting work if they rely on up-to-date NVA data.
+
+Requires repository secrets: `NVA_CLIENT_ID`, `NVA_CLIENT_SECRET`.
 
 ## Local development
 
@@ -33,7 +46,6 @@ bundle exec jekyll build --trace        # output to _site/
 - `future: true` — future-dated events and news are published immediately
 - `timezone: Europe/Oslo` — event dates use Oslo offset in front matter
 - `vendor/` contains gem cache — do not edit
-- Nightly NVA sync may push directly to `main` without a PR
 
 ## PR workflow (content changes)
 

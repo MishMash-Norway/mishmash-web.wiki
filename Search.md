@@ -1,5 +1,3 @@
-# Search
-
 Full-text client-side search backed by a Jekyll-generated JSON index.
 
 ## How it works

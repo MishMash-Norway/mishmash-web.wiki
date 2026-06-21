@@ -1,5 +1,3 @@
-# MishMash Website Wiki
-
 - [[Home]]
 - **Site**
   - [[Site Architecture]]

@@ -1,5 +1,3 @@
-# Adding News
-
 News posts are stored as Markdown files in `site/_news/`. Each file becomes a page at `/news/{slug}/`.
 
 ## File naming

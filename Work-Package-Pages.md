@@ -1,5 +1,3 @@
-# Work Package Pages
-
 Each of the seven work packages has both a **public page** and an **internal page**.
 
 ## Public WP pages

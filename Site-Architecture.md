@@ -1,5 +1,3 @@
-# Site Architecture
-
 The MishMash website is a [Jekyll](https://jekyllrb.com/) static site hosted on GitHub Pages. It uses the [Cayman remote theme](https://github.com/pages-themes/cayman) with extensive custom CSS.
 
 ## Repository layout
@@ -120,4 +118,9 @@ Directory entries set explicit permalinks, e.g. `/people/{slug}/`, `/institution
 
 ## People network
 
-`site/people/network/index.html` renders an interactive graph of researchers connected by shared institutions, tags, or work packages. Tag display groups come from `site/_data/tag_groups.yml`.
+`site/people/network/index.html` renders an interactive D3 graph of researchers connected by shared institutions, tags, or work packages.
+
+- **Connection modes:** institutions, tags, work packages (from `site/_data/work_packages.yml`)
+- **Role filters:** Board, Council, Members (`Member` role), WP Leaders (slugs in `work_packages.yml`)
+- **Tag display groups:** `site/_data/tag_groups.yml`
+- **Styles:** `site/assets/css/people-network.css`
