@@ -123,7 +123,7 @@ Many person fields are refreshed nightly from [NVA](https://nva.sikt.no/) (and O
 `selected_works` on person profiles excludes:
 
 - Lectures and conference lectures, media appearances, and letters to the editor
-- Works where the profile holder is listed in NVA as **Supervisor** (e.g. supervised theses they did not author)
+- Works where the profile holder is listed in NVA as **Supervisor**, or on theses (master's, PhD, etc.) with any non-author role such as **RoleOther**
 
 The enrich script scans all NVA results for the person, then keeps the **10 most recent** eligible works (not the first 10 in API order).
 
