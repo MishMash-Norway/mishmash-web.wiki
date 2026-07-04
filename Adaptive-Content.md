@@ -71,6 +71,8 @@ Use stretchtext most in the *simple* and *standard* variants — it lets plain-l
 
 Keep variants **factually identical** — same claims, different depth. When you update one variant, update them all; drift between variants is the main failure mode of this approach.
 
+CI runs `python3 scripts/check_readability.py` (non-blocking): it reports a LIX readability score per level per page, warns when a simpler level reads harder than a more advanced one, and warns when a heading section covers some levels but not all.
+
 ## Current adaptive pages
 
 - [/about/description/](https://mishmash.no/about/description/) — the pilot page, all four levels

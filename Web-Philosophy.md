@@ -59,7 +59,7 @@ The site is actively developed *with* AI — drafting reading-level variants, wr
 | --- | --- | --- |
 | Adaptive reading levels | Live on the about page (EN + NO) | [[Adaptive Content]] |
 | Stretchtext + shared glossary | Live on the about page (EN + NO) | [[Adaptive Content]] |
-| AI-assisted site development (transparent) | Ongoing | this page |
+| AI-assisted site development (transparent) | Ongoing — declared on the [AI colophon](https://mishmash.no/about/ai-colophon/) | this page |
 | Student UI themes | Infrastructure in place (`themes/`, `scripts/ui`) | [[Student Development]] |
 | NVA/ORCID/Wikipedia sync | In production, nightly | [[Directory]], [[Scripts and Automation]] |
 | Wikidata/Wikimedia integration | Planned | this page |
