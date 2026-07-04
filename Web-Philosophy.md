@@ -30,8 +30,8 @@ Research communication usually forces a choice: write for peers or write for the
 
 Two mechanisms, both live on the [about page](https://mishmash.no/about/description/):
 
-- **Reading levels** — whole sections written at four complexity levels (simple, standard, detailed, advanced), switched with a control at the top of the page and remembered across pages. The levels describe the text, not the reader — roles are deliberately kept out of the ladder.
-- **Stretchtext** — inline terms that unfold an explanation in place, so a plain-language text can carry its own glossary without breaking the reading flow.
+- **Reading levels** — whole sections written at three complexity levels (simple, standard, advanced), switched with a control at the top of the page and remembered across pages. The levels describe the text, not the reader — roles are deliberately kept out of the ladder.
+- **Stretchtext** — inline terms that unfold an explanation in place. Definitions are shared with the site-wide [glossary](https://mishmash.no/about/glossary/), so the in-text explanations and the glossary never drift apart.
 
 Principles behind the design:
 
@@ -41,6 +41,10 @@ Principles behind the design:
 4. **Honest about cost.** Every adaptive page multiplies writing and maintenance effort by the number of variants. The experiment is evaluated accordingly — see the [communication strategy](https://mishmash.no/internal/communication-strategy/).
 
 The reading levels, and how they map to tone, typical readers, and channels, are defined in the [communication strategy](https://mishmash.no/internal/communication-strategy/); the technical authoring guide is [[Adaptive Content]].
+
+## Transparent, experimental use of AI
+
+The site is actively developed *with* AI — drafting reading-level variants, writing code and automation, machine translation. This is deliberate and declared: machine translation is marked on the pages concerned, AI-assisted development is visible in the public commit history, and the [communication strategy](https://mishmash.no/internal/communication-strategy/) states the practice. Human editors review everything before publication and remain responsible for it. For a centre that studies creative uses of AI, building its own channel this way is itself an experiment to create, explore, and reflect on.
 
 ## An open, hackable site
 
@@ -54,7 +58,8 @@ The reading levels, and how they map to tone, typical readers, and channels, are
 | Experiment | Status | Where |
 | --- | --- | --- |
 | Adaptive reading levels | Live on the about page (EN + NO) | [[Adaptive Content]] |
-| Stretchtext | Live on the about page (EN + NO) | [[Adaptive Content]] |
+| Stretchtext + shared glossary | Live on the about page (EN + NO) | [[Adaptive Content]] |
+| AI-assisted site development (transparent) | Ongoing | this page |
 | Student UI themes | Infrastructure in place (`themes/`, `scripts/ui`) | [[Student Development]] |
 | NVA/ORCID/Wikipedia sync | In production, nightly | [[Directory]], [[Scripts and Automation]] |
 | Wikidata/Wikimedia integration | Planned | this page |

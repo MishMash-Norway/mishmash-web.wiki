@@ -15,7 +15,7 @@ The chosen level is stored in `localStorage` under `mishmash-audience` and appli
 
 ## Reading levels
 
-Defined in `site/_data/audiences.yml` — currently `simple`, `standard` (default), `detailed`, `advanced`. The levels describe **text complexity only**; reader roles are deliberately kept out of the ladder (who typically reads at which level lives in the [communication strategy](https://mishmash.no/internal/communication-strategy/)). Add or change levels **only in the data file**; the CSS and switcher are generated from it.
+Defined in `site/_data/audiences.yml` — currently `simple`, `standard` (default), `advanced`. The levels describe **text complexity only**; reader roles are deliberately kept out of the ladder (who typically reads at which level lives in the [communication strategy](https://mishmash.no/internal/communication-strategy/)). Add or change levels **only in the data file**; the CSS and switcher are generated from it.
 
 ## Making a page adaptive
 
@@ -31,28 +31,31 @@ Machines can now make pictures, music, and stories. …
 Computers can now produce images, music, and text …
 </div>
 
-<div class="adaptive" data-for="detailed advanced" markdown="1">
+<div class="adaptive" data-for="advanced" markdown="1">
 Human creativity has both shaped and been shaped by …
 </div>
 ```
 
 Rules of the game:
 
-- `data-for` is space-separated: one block can serve several levels (`data-for="detailed advanced"`).
+- `data-for` is space-separated: one block can serve several levels (`data-for="simple standard"`).
 - **Every level must be covered** by each set of variant blocks — a level with no matching block sees nothing for that section.
 - Content *outside* `adaptive` blocks is shown to everyone. Use this for headings, images, and anything that does not need adapting (the `## Why?` headings on the about page work like this).
 - Without JavaScript, only the default level's blocks are shown.
 
-## Stretchtext
+## Stretchtext and the glossary
 
-Inline terms that unfold an explanation in place:
+Inline terms that unfold an explanation in place. Definitions live in `site/_data/glossary.yml`, which also renders the site-wide glossary pages ([/about/glossary/](https://mishmash.no/about/glossary/) and [/no/about/glossary/](https://mishmash.no/no/about/glossary/)) — write a definition once and it appears both inline and in the list:
 
 ```liquid
-{% include stretch.html text="Creative AI" more="machine systems that can produce results that are both *novel* and *meaningful*" %}
+{% include stretch.html term="creative-ai" %}
+{% include stretch.html term="work-package" text="work packages" %}
+{% include stretch.html text="LCA" more="life-cycle assessment of environmental impact" %}
 ```
 
-- `text` — the visible term (becomes a toggle button, dotted underline with a `+`).
-- `more` — the extra detail, revealed inline; supports inline markdown.
+- `term` — key in `glossary.yml`; the visible text and definition follow the page language.
+- `text` — overrides the visible text (plural, case), or with `more` defines a one-off explanation that does not belong in the glossary.
+- The toggle renders with a dotted underline only (no extra markers).
 - Requires `adaptive: true` on the page (that is what loads the CSS/JS).
 - Without JavaScript, the extra detail is simply shown.
 
@@ -64,8 +67,7 @@ Use stretchtext most in the *simple* and *standard* variants — it lets plain-l
 | --- | --- |
 | `simple` | Short sentences, concrete examples, direct address, zero jargon; explain any unavoidable term with stretchtext |
 | `standard` | Plain language (klarspråk); why it matters to society; introduce key terms with stretchtext |
-| `detailed` | More background and precision; normal academic register, discipline jargon still explained |
-| `advanced` | Full precision and detail; nothing simplified away |
+| `advanced` | Full precision and detail, including academic references; nothing simplified away |
 
 Keep variants **factually identical** — same claims, different depth. When you update one variant, update them all; drift between variants is the main failure mode of this approach.
 
