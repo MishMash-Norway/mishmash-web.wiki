@@ -17,7 +17,7 @@ Facts should live in one authoritative place and be *pulled* into the website, n
 
 The same philosophy points towards the linked-data ecosystem. Planned directions (good student projects — see [[Student Development]]):
 
-- **Wikidata identifiers** for people, institutions, and projects (`urls.wikidata` alongside `urls.nva`/`urls.orcid`), so entities on mishmash.no are unambiguously linked to the global knowledge graph.
+- **Wikidata identifiers** for people, institutions, and projects (`urls.wikidata` alongside `urls.nva`/`urls.orcid`), so entities on mishmash.no are unambiguously linked to the global knowledge graph. *Done for people (matched exactly via ORCID) and institutions (via Wikipedia) — `scripts/sync_wikidata.py`.*
 - **Pulling facts from Wikidata** (institution data, logos, coordinates) instead of scraping or hand-maintaining them.
 - **Wikimedia Commons** as the preferred home for openly licensed images (portraits, event photos), embedded rather than duplicated.
 - **Contributing back**: as a publicly funded centre, MishMash should enrich the commons it draws from — e.g. ensuring researchers and partner institutions have correct Wikidata entries.
@@ -62,7 +62,7 @@ The site is actively developed *with* AI — drafting reading-level variants, wr
 | AI-assisted site development (transparent) | Ongoing — declared on the [AI colophon](https://mishmash.no/about/ai-colophon/) | this page |
 | Student UI themes | Infrastructure in place (`themes/`, `scripts/ui`) | [[Student Development]] |
 | NVA/ORCID/Wikipedia sync | In production, nightly | [[Directory]], [[Scripts and Automation]] |
-| Wikidata/Wikimedia integration | Planned | this page |
+| Wikidata/Wikimedia integration | First step live: QIDs resolved for people (via ORCID) and institutions (via Wikipedia), facts pulled to `_data/wikidata_institutions.yml` | this page, [[Directory]] |
 | Chat interface over site content | Prototype (`site/chat/`) | [[Scripts and Automation]] |
 
 Coordination happens through [the MishMash website project](https://mishmash.no/projects/the-mishmash-website/).
