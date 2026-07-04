@@ -53,6 +53,26 @@ The site is actively developed *with* AI — drafting reading-level variants, wr
 - **Two languages.** English is the default; key sections are mirrored in Norwegian under `/no/…`, in line with the Norwegian Language Act. Machine translation is used where noted.
 - **Accessibility.** Quality checks include HTML validation and pa11y accessibility scans; adaptive content must remain accessible (keyboard-operable switcher and stretchtext, sensible no-JS fallbacks).
 
+## Why GitHub, and not a CMS?
+
+The obvious choices for a Norwegian research centre would have been Vortex (the CMS used across Norwegian universities) or WordPress. Choosing a plain-text site in a public GitHub repository instead is partly practical — but for a centre working on AI, it is also a conceptual statement.
+
+**The practical case:**
+
+- **Version control and review.** Every change is a commit; every substantial change can be a reviewed pull request; CI checks links, HTML, accessibility, and directory consistency before anything reaches mishmash.no.
+- **Automation-friendly.** The nightly NVA/ORCID/Wikidata syncs, tag normalisation, and validation all operate on plain files. Against a CMS, each of these would be a fragile integration against someone else's API and permission model.
+- **No accounts, no lock-in.** Contributors need a GitHub account, not an institution-specific CMS role. For a consortium spanning many institutions, Vortex would tie the centre's channel to one host institution's system; WordPress would add a database, plugins, and a patching treadmill.
+- **Nothing to run.** GitHub Pages serves static files; there is no server to maintain, break into, or migrate.
+
+**The conceptual case — why this matters for an AI centre:**
+
+1. **Content as data.** Markdown and YAML are as machine-readable as they are human-readable. The whole site is a corpus that scripts and AI systems can operate on directly — that is what makes the adaptive content, the chat knowledge base, and the sync pipelines possible. A CMS hides content behind a database and an editing UI; here, the content *is* the database.
+2. **Provenance you can verify.** In an age of generated content, being able to prove who (or what) wrote every line matters. The git history is a complete, public audit trail of human and AI contributions — the [AI colophon](https://mishmash.no/about/ai-colophon/) is only possible because of it. No CMS provides that.
+3. **Reproducibility.** Anyone can rebuild the entire site from source. That is the same open-research value the centre applies to its science, applied to its own communication.
+4. **A platform for human–machine co-creation.** Pull requests put human editors, student developers, and AI assistance under one review process. The website can thereby be what the channel strategy calls "a development project in itself" — a running experiment in exactly the kind of human–machine collaboration MishMash studies.
+
+The honest trade-off: the entry barrier is higher than a CMS editing box. The mitigations are this wiki, the [student guides](Student-Development), the automation that removes most routine editing — and, transparently, AI assistance for the rest.
+
 ## The experiments, in one list
 
 | Experiment | Status | Where |
