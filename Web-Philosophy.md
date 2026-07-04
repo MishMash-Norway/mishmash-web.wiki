@@ -30,7 +30,7 @@ Research communication usually forces a choice: write for peers or write for the
 
 Two mechanisms, both live on the [about page](https://mishmash.no/about/description/):
 
-- **Reading levels** — whole sections written for four reader groups (young readers, everyone, academics & artists, experts), switched with a control at the top of the page and remembered across pages.
+- **Reading levels** — whole sections written at four complexity levels (simple, standard, detailed, advanced), switched with a control at the top of the page and remembered across pages. The levels describe the text, not the reader — roles are deliberately kept out of the ladder.
 - **Stretchtext** — inline terms that unfold an explanation in place, so a plain-language text can carry its own glossary without breaking the reading flow.
 
 Principles behind the design:
@@ -40,7 +40,7 @@ Principles behind the design:
 3. **Degrade gracefully.** Without JavaScript, the default variant and all stretchtext content is shown. Search engines and the site search see all variants.
 4. **Honest about cost.** Every adaptive page multiplies writing and maintenance effort by the number of variants. The experiment is evaluated accordingly — see the [communication strategy](https://mishmash.no/internal/communication-strategy/).
 
-The reader groups themselves, and how they map to tone and channels, are defined in the [communication strategy](https://mishmash.no/internal/communication-strategy/); the technical authoring guide is [[Adaptive Content]].
+The reading levels, and how they map to tone, typical readers, and channels, are defined in the [communication strategy](https://mishmash.no/internal/communication-strategy/); the technical authoring guide is [[Adaptive Content]].
 
 ## An open, hackable site
 
@@ -53,8 +53,8 @@ The reader groups themselves, and how they map to tone and channels, are defined
 
 | Experiment | Status | Where |
 | --- | --- | --- |
-| Adaptive reading levels | Live on the about page | [[Adaptive Content]] |
-| Stretchtext | Live on the about page | [[Adaptive Content]] |
+| Adaptive reading levels | Live on the about page (EN + NO) | [[Adaptive Content]] |
+| Stretchtext | Live on the about page (EN + NO) | [[Adaptive Content]] |
 | Student UI themes | Infrastructure in place (`themes/`, `scripts/ui`) | [[Student Development]] |
 | NVA/ORCID/Wikipedia sync | In production, nightly | [[Directory]], [[Scripts and Automation]] |
 | Wikidata/Wikimedia integration | Planned | this page |
