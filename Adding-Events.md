@@ -8,7 +8,7 @@ site/_events/YYYY-MM-DD-short-slug.md
 
 The date in the filename controls sorting. The slug becomes part of the URL unless overridden in frontmatter.
 
-**Example:** `site/_events/2026-03-12-meshup07.md` → `/events/2026-03-12-meshup07/`
+Example: `site/_events/2026-03-12-meshup07.md` → `/events/2026-03-12-meshup07/`
 
 ## Frontmatter fields
 
@@ -29,7 +29,7 @@ redirect_from:                         # Optional — old URLs that should redir
 ---
 ```
 
-**Key rules:**
+Key rules:
 - `date` must include time and timezone offset (`+01:00` for Oslo)
 - `categories` should include the WP (e.g. `WP7`) — this is the only place WPs belong
 - `tags` are topic keywords only; do not duplicate WP tags in `tags`
@@ -46,8 +46,8 @@ Events with future dates are published because `future: true` is set in `_config
 ## Calendar integration
 
 The `event` layout automatically:
-- Adds a **Google Calendar** link on the event page
-- Includes the event in the **ICS calendar feed** at `/events/calendar.ics`
+- Adds a Google Calendar link on the event page
+- Includes the event in the ICS calendar feed at `/events/calendar.ics`
 
 ## WP-specific event listings
 

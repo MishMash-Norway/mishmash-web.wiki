@@ -22,12 +22,12 @@ The site deploys automatically to GitHub Pages when changes merge to `main`.
 
 `enrich-directory-people.yml` runs these steps in order:
 
-1. **Enrich people** — `enrich_directory_from_nva.py` refreshes profiles from NVA/ORCID
-2. **Sync results** — `sync_results_from_nva.py` updates `site/_data/mishmash_results.yml`
-3. **Fix reciprocity** — `sync_directory_reciprocity.py` ensures bidirectional cross-links
-4. **Merge tags** — `merge_tags.py` applies `config/tag_merge_map.yml`
-5. **Validate** — `validate_directory.py` checks directory integrity
-6. **Commit** — pushes to `main` if `site/_directory/`, `site/_data/`, or portraits changed
+1. Enrich people — `enrich_directory_from_nva.py` refreshes profiles from NVA/ORCID
+2. Sync results — `sync_results_from_nva.py` updates `site/_data/mishmash_results.yml`
+3. Fix reciprocity — `sync_directory_reciprocity.py` ensures bidirectional cross-links
+4. Merge tags — `merge_tags.py` applies `config/tag_merge_map.yml`
+5. Validate — `validate_directory.py` checks directory integrity
+6. Commit — pushes to `main` if `site/_directory/`, `site/_data/`, or portraits changed
 
 This workflow may push directly to `main` without a PR. Content editors should pull before starting work if they rely on up-to-date NVA data.
 
@@ -52,5 +52,5 @@ bundle exec jekyll build --trace        # output to _site/
 1. Branch from `main`
 2. Commit changes under `site/`
 3. Open pull request
-4. Wait for **Web Quality Checks**
+4. Wait for Web Quality Checks
 5. Merge → automatic deploy

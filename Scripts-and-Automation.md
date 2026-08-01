@@ -32,14 +32,14 @@ Paths default to `site/` (see `scripts/repo_paths.py`). Full details: [scripts/R
 5. `validate_directory.py`
 6. Commit changes under `site/_directory/`, `site/_data/`, and `site/assets/images/portraits/`
 
-**NVA credentials:** `config/README.md` — never commit JSON credential files. GitHub Actions uses repository secrets `NVA_CLIENT_ID` and `NVA_CLIENT_SECRET`.
+NVA credentials: `config/README.md` — never commit JSON credential files. GitHub Actions uses repository secrets `NVA_CLIENT_ID` and `NVA_CLIENT_SECRET`.
 
 ### Enrich behaviour highlights
 
-- **Active affiliations only** — inactive NVA affiliations are ignored
-- **Selected works** — excludes lectures, media, and works where the person is NVA role Supervisor
-- **Other projects** — active NVA projects only (ended projects filtered out)
-- **`name` and `title`** — never overwritten by sync
+- Active affiliations only — inactive NVA affiliations are ignored
+- Selected works — excludes lectures, media, and works where the person is NVA role Supervisor
+- Other projects — active NVA projects only (ended projects filtered out)
+- `name` and `title` — never overwritten by sync
 
 ## Event fetching
 

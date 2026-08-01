@@ -13,11 +13,11 @@ Tags describe research topics on person profiles, projects, and events. They pow
 
 ## Sources of tags
 
-1. **NVA/ORCID sync** — research topics imported nightly (`scripts/enrich_directory_from_nva.py`)
-2. **Manual editing** — events, projects, and fields NVA does not overwrite
-3. **Tag merge script** — normalises variants site-wide
+1. NVA/ORCID sync — research topics imported nightly (`scripts/enrich_directory_from_nva.py`)
+2. Manual editing — events, projects, and fields NVA does not overwrite
+3. Tag merge script — normalises variants site-wide
 
-> **Note:** When a person has `urls.nva`, the nightly sync **overwrites** `tags` and `search_keywords`. The nightly CI runs `merge_tags.py` automatically after each NVA sync. Add new mappings to `config/tag_merge_map.yml` when `--report` finds unmapped duplicates.
+> Note: When a person has `urls.nva`, the nightly sync overwrites `tags` and `search_keywords`. The nightly CI runs `merge_tags.py` automatically after each NVA sync. Add new mappings to `config/tag_merge_map.yml` when `--report` finds unmapped duplicates.
 
 ## Tag merge system
 
@@ -64,4 +64,4 @@ When adding merge mappings, run `merge_tags.py` so `tag_groups.yml` stays consis
 
 ## Event tags vs categories
 
-On events, **categories** include work packages (`WP1`, `MeshUp`, …). **Tags** are topic keywords only — do not put WP labels in `tags`. See [[Adding Events]].
+On events, categories include work packages (`WP1`, `MeshUp`, …). Tags are topic keywords only — do not put WP labels in `tags`. See [[Adding Events]].

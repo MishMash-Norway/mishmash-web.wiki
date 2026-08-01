@@ -1,6 +1,6 @@
-The directory is a Jekyll collection recording **people**, **institutions**, and **projects** associated with MishMash. Entries live under `site/_directory/` and are published at clean URLs (`/people/…`, `/institutions/…`, `/projects/…`).
+The directory is a Jekyll collection recording people, institutions, and projects associated with MishMash. Entries live under `site/_directory/` and are published at clean URLs (`/people/…`, `/institutions/…`, `/projects/…`).
 
-Current scale: **117 people**, **36 institutions**, **22 projects**.
+Current scale: 117 people, 36 institutions, 22 projects.
 
 ## Structure
 
@@ -28,7 +28,7 @@ Each entry is a Markdown file with YAML front matter. Body content is optional.
 
 ## Cross-links
 
-Reference related entries by **slug** in list fields (`people`, `institutions`, `projects`):
+Reference related entries by slug in list fields (`people`, `institutions`, `projects`):
 
 ```yaml
 people:
@@ -36,9 +36,9 @@ people:
   - eirik-sorbo
 ```
 
-Do **not** use path-style references like `/people/alexander-refsum-jensenius/`. The validator warns about these; `sync_directory_reciprocity.py` normalises them on save during the nightly sync.
+Do not use path-style references like `/people/alexander-refsum-jensenius/`. The validator warns about these; `sync_directory_reciprocity.py` normalises them on save during the nightly sync.
 
-Links must be **bidirectional**: if an institution lists a person, that person must list the institution (and likewise for projects).
+Links must be bidirectional: if an institution lists a person, that person must list the institution (and likewise for projects).
 
 ## Person entry (example)
 
@@ -70,7 +70,7 @@ redirect_from:
 
 ## Governance roles
 
-The `roles` field is **manually curated** and drives filters on `/people/network/`. Use these canonical labels:
+The `roles` field is manually curated and drives filters on `/people/network/`. Use these canonical labels:
 
 | Role | Used for |
 | --- | --- |
@@ -106,13 +106,13 @@ permalink: /institutions/university-of-oslo/
 
 Many person fields are refreshed nightly from [NVA](https://nva.sikt.no/) (and ORCID as fallback) by `scripts/enrich_directory_from_nva.py`. GitHub Actions workflow: `.github/workflows/enrich-directory-people.yml`.
 
-**Overwritten when `urls.nva` is set:**
+Overwritten when `urls.nva` is set:
 - `position`, `department`, `institution`, `institutions`, `nva_affiliations` (active affiliations only)
 - `tags`, `search_keywords`, `summary`, `selected_works`, `other_projects`
 - `urls.institutional_website`, `urls.nva`, `urls.orcid`
 - `image` (portrait download)
 
-**Preserved for manual curation:**
+Preserved for manual curation:
 - `name`, `title`, `slug`
 - `roles`, `projects`, `source_mentions`
 - Social URLs (`github`, `linkedin`, `youtube`, …)
@@ -123,9 +123,9 @@ Many person fields are refreshed nightly from [NVA](https://nva.sikt.no/) (and O
 `selected_works` on person profiles excludes:
 
 - Lectures and conference lectures, media appearances, and letters to the editor
-- Works where the profile holder is listed in NVA as **Supervisor**, or on theses (master's, PhD, etc.) with any non-author role such as **RoleOther**
+- Works where the profile holder is listed in NVA as Supervisor, or on theses (master's, PhD, etc.) with any non-author role such as RoleOther
 
-The enrich script scans all NVA results for the person, then keeps the **10 most recent** eligible works (not the first 10 in API order).
+The enrich script scans all NVA results for the person, then keeps the 10 most recent eligible works (not the first 10 in API order).
 
 ### Other projects
 
@@ -154,9 +154,9 @@ The canonical WP leader membership list lives in `site/_data/work_packages.yml` 
 python3 scripts/validate_directory.py
 ```
 
-**Errors** (must fix before merge): required fields, slug/folder mismatch, unknown references, broken reciprocity.
+Errors (must fix before merge): required fields, slug/folder mismatch, unknown references, broken reciprocity.
 
-**Warnings** (informational): deprecated or non-standard roles, missing NVA/ORCID (external profiles that won't auto-sync), path-style slug lists, WP leaders missing `Work package leader` role.
+Warnings (informational): deprecated or non-standard roles, missing NVA/ORCID (external profiles that won't auto-sync), path-style slug lists, WP leaders missing `Work package leader` role.
 
 Fix reciprocity automatically:
 
@@ -172,11 +172,11 @@ Research tags appear in `tags` and `search_keywords` on profiles and events. NVA
 
 `/people/network/` visualises connections by institution, tag, or work package.
 
-**Role filters:**
-- **Board** — roles containing "Board"
-- **Council** — roles containing "Council"
-- **Members** — exact role `Member`
-- **WP Leaders** — slugs listed in `site/_data/work_packages.yml` (all 21)
+Role filters:
+- Board — roles containing "Board"
+- Council — roles containing "Council"
+- Members — exact role `Member`
+- WP Leaders — slugs listed in `site/_data/work_packages.yml` (all 21)
 
 Tag display groups are defined in `site/_data/tag_groups.yml`.
 

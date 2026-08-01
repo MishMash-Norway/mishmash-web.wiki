@@ -49,7 +49,7 @@ timezone: Europe/Oslo
 future: true   # publishes events with future dates
 ```
 
-**Plugins:**
+Plugins:
 - `jekyll-remote-theme` — Cayman base theme
 - `jekyll-feed` — RSS/Atom feeds for events and news
 - `jekyll-redirect-from` — supports `redirect_from` in front matter
@@ -120,7 +120,7 @@ Directory entries set explicit permalinks, e.g. `/people/{slug}/`, `/institution
 
 `site/people/network/index.html` renders an interactive D3 graph of researchers connected by shared institutions, tags, or work packages.
 
-- **Connection modes:** institutions, tags, work packages (from `site/_data/work_packages.yml`)
-- **Role filters:** Board, Council, Members (`Member` role), WP Leaders (slugs in `work_packages.yml`)
-- **Tag display groups:** `site/_data/tag_groups.yml`
-- **Styles:** `site/assets/css/people-network.css`
+- Connection modes: institutions, tags, work packages (from `site/_data/work_packages.yml`)
+- Role filters: Board, Council, Members (`Member` role), WP Leaders (slugs in `work_packages.yml`)
+- Tag display groups: `site/_data/tag_groups.yml`
+- Styles: `site/assets/css/people-network.css`

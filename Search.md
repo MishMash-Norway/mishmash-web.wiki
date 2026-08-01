@@ -2,8 +2,8 @@ Full-text client-side search backed by a Jekyll-generated JSON index.
 
 ## How it works
 
-1. **Index** — `site/search.json` is a Liquid template rendered at build time into a JSON array of all indexable content.
-2. **UI** — `site/search/index.html` fetches the index and filters in JavaScript as the user types.
+1. Index — `site/search.json` is a Liquid template rendered at build time into a JSON array of all indexable content.
+2. UI — `site/search/index.html` fetches the index and filters in JavaScript as the user types.
 
 ## What is indexed
 

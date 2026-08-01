@@ -6,7 +6,7 @@ News posts are stored as Markdown files in `site/_news/`. Each file becomes a pa
 site/_news/YYYY-MM-DD-short-slug.md
 ```
 
-**Example:** `site/_news/2026-04-09-opening.md` → `/news/2026-04-09-opening/`
+Example: `site/_news/2026-04-09-opening.md` → `/news/2026-04-09-opening/`
 
 ## Frontmatter fields
 
@@ -22,7 +22,7 @@ image: /assets/images/bubbles/mishmash_bubbles_notext.svg  # Optional — featur
 ---
 ```
 
-**Common categories used:** `Announcement`, `Vacancy`, `Publication`, `Press`
+Common categories used: `Announcement`, `Vacancy`, `Publication`, `Press`
 
 ## Body content
 

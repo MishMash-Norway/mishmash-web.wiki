@@ -45,7 +45,7 @@ pip install -r scripts/requirements.txt
 1. Branch from `main`
 2. Edit the right collection or data file
 3. Build and validate locally
-4. Open PR, wait for **Web Quality Checks**
+4. Open PR, wait for Web Quality Checks
 5. Merge and confirm Pages deployment
 
 ## Local quality checks
@@ -56,7 +56,7 @@ bundle exec htmlproofer ./_site --disable-external --no-enforce-https
 python3 scripts/validate_directory.py
 ```
 
-The directory validator prints **errors** (fix before merge) and **warnings** (deprecated roles, missing NVA/ORCID, path-style slug lists, WP leader role mismatches).
+The directory validator prints errors (fix before merge) and warnings (deprecated roles, missing NVA/ORCID, path-style slug lists, WP leader role mismatches).
 
 Optional accessibility (matches CI):
 
@@ -96,8 +96,8 @@ python3 scripts/merge_tags.py --dry-run
 
 ## Directory conventions
 
-- Use **slug** references in cross-link lists, not `/people/…` paths
-- Use canonical **roles** (`Member`, `Work package leader`, `Board member`, …) — see [[Directory]]
+- Use slug references in cross-link lists, not `/people/…` paths
+- Use canonical roles (`Member`, `Work package leader`, `Board member`, …) — see [[Directory]]
 - WP leaders must appear in both `site/_data/work_packages.yml` and person `roles`
 
 ## Password-protected internal pages

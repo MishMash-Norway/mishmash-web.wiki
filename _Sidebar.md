@@ -1,14 +1,14 @@
 - [[Home]]
-- **Site**
+- Site
   - [[Site Architecture]]
   - [[Deployment]]
   - [[Maintaining the Page]]
   - [[Search]]
-- **Adding content**
+- Adding content
   - [[Adding Events]]
   - [[Adding News]]
   - [[Work Package Pages]]
   - [[Directory]]
   - [[Tags and Keywords]]
-- **Tools**
+- Tools
   - [[Scripts and Automation]]

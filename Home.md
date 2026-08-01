@@ -1,6 +1,6 @@
 This wiki documents how the [mishmash.no](https://mishmash.no) website is built, what it contains, and how to add or update content.
 
-The MishMash site is a Jekyll static site for the **MishMash Centre for AI and Creativity** — a Norwegian research centre on AI and creativity (2025–2030). Source code: [github.com/MishMash-Norway/mishmash-web](https://github.com/MishMash-Norway/mishmash-web).
+The MishMash site is a Jekyll static site for the MishMash Centre for AI and Creativity — a Norwegian research centre on AI and creativity (2025–2030). Source code: [github.com/MishMash-Norway/mishmash-web](https://github.com/MishMash-Norway/mishmash-web).
 
 ## Wiki pages
 
@@ -45,13 +45,13 @@ Legacy `/directory/people/…` and `/directory/institutions/…` URLs redirect v
 
 ## Languages
 
-- **English** — default, site root (`/about/`, `/events/`, …)
-- **Norwegian (Bokmål)** — `site/no/…` with `lang: nb` and `translation_url` links
+- English — default, site root (`/about/`, `/events/`, …)
+- Norwegian (Bokmål) — `site/no/…` with `lang: nb` and `translation_url` links
 - UI strings — `site/_data/translations.yml`
 
 ## Key automation
 
-- **Deploy:** merge to `main` → GitHub Pages
-- **Nightly sync:** NVA people enrich → results sync → reciprocity fix → tag merge → validation (see [[Directory]] and [[Deployment]])
-- **Directory validation:** `python3 scripts/validate_directory.py` (errors block CI; warnings are advisory)
-- **Tag normalisation:** `python3 scripts/merge_tags.py` (see [[Tags and Keywords]]; runs nightly after NVA sync)
+- Deploy: merge to `main` → GitHub Pages
+- Nightly sync: NVA people enrich → results sync → reciprocity fix → tag merge → validation (see [[Directory]] and [[Deployment]])
+- Directory validation: `python3 scripts/validate_directory.py` (errors block CI; warnings are advisory)
+- Tag normalisation: `python3 scripts/merge_tags.py` (see [[Tags and Keywords]]; runs nightly after NVA sync)

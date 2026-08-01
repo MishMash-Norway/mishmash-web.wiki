@@ -1,9 +1,9 @@
-Each of the seven work packages has both a **public page** and an **internal page**.
+Each of the seven work packages has both a public page and an internal page.
 
 ## Public WP pages
 
-**Location:** `site/wp1/index.md` … `site/wp7/index.md`  
-**URL:** `/wp1/` … `/wp7/`
+Location: `site/wp1/index.md` … `site/wp7/index.md`  
+URL: `/wp1/` … `/wp7/`
 
 Minimal frontmatter:
 
@@ -22,8 +22,8 @@ Content is written in Markdown below. The page can include the `events_wp_pages.
 
 ## Internal WP pages
 
-**Location:** `site/internal/wp1/index.md` … `site/internal/wp7/index.md`  
-**URL:** `/internal/wp1/` … `/internal/wp7/`
+Location: `site/internal/wp1/index.md` … `site/internal/wp7/index.md`  
+URL: `/internal/wp1/` … `/internal/wp7/`
 
 ```yaml
 ---
@@ -40,7 +40,7 @@ The `internal` layout uses the browser's `SubtleCrypto` API to hash the user's i
 
 ## Internal section index
 
-**Location:** `internal/index.md`
+Location: `internal/index.md`
 
 The top-level internal page (`/internal/`) uses `layout: internal` and links to all internal WP pages, funding documents, and meeting minutes.
 
