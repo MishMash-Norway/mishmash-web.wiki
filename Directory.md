@@ -102,6 +102,10 @@ permalink: /institutions/university-of-oslo/
 ---
 ```
 
+## Wikidata
+
+`python3 scripts/sync_wikidata.py` resolves Wikidata QIDs into `urls.wikidata` — people matched exactly via ORCID (P496), institutions via their English Wikipedia article — and pulls basic institution facts (coordinates, logo, website, inception) into `site/_data/wikidata_institutions.yml`. Ambiguous ORCID matches (duplicate Wikidata items) are skipped with a warning. Person pages show a Wikidata icon; institution pages link Wikidata next to Wikipedia.
+
 ## NVA and ORCID sync
 
 Many person fields are refreshed nightly from [NVA](https://nva.sikt.no/) (and ORCID as fallback) by `scripts/enrich_directory_from_nva.py`. GitHub Actions workflow: `.github/workflows/enrich-directory-people.yml`.

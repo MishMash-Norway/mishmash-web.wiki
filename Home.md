@@ -4,12 +4,15 @@ The MishMash site is a Jekyll static site for the MishMash Centre for AI and Cre
 
 ## Wiki pages
 
+- [[Web Philosophy]] — why the site works the way it does: single source of truth (NVA, ORCID, Wikipedia, towards Wikidata/Wikimedia), adaptive content, open development
 - [[Site Architecture]] — repo layout, Jekyll collections, layouts, data files
 - [[Adding Events]] — create event pages and calendar entries
 - [[Adding News]] — create news posts
 - [[Work Package Pages]] — public and internal WP pages
 - [[Directory]] — people, institutions, projects, NVA sync, roles, tags
 - [[Tags and Keywords]] — normalising research tags across the site
+- [[Adaptive Content]] — authoring reading levels and stretchtext
+- [[Student Development]] — student frontend themes and backend projects
 - [[Scripts and Automation]] — Python/Ruby helper scripts
 - [[Search]] — search index and UI
 - [[Deployment]] — GitHub Actions and GitHub Pages

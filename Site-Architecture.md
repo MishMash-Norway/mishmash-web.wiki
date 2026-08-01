@@ -103,10 +103,21 @@ Directory entries set explicit permalinks, e.g. `/people/{slug}/`, `/institution
 
 | File | Purpose |
 | --- | --- |
-| `custom.css` | Brand colours, typography, search badges, results cards |
+| `custom.css` | Brand colours, typography, header nav dropdowns, search badges, results cards |
 | `people-network.css` | D3 people network graph |
 | `style.css` | Cayman theme overrides |
 | `icons.css` | Icon definitions |
+| `adaptive.css` | Adaptive content / stretchtext (see [[Adaptive Content]]) |
+
+Styling belongs in these files — layouts use classes, not inline styles.
+
+## Adaptive content
+
+Pages with `adaptive: true` in front matter get the audience switcher and stretchtext support. Reader groups are defined in `site/_data/audiences.yml`; the assets are `adaptive.css`, `assets/js/adaptive.js`, and the `audience-switcher.html` / `stretch.html` includes. Authoring guide: [[Adaptive Content]].
+
+## Student UI themes (`themes/`, repo root)
+
+Alternative frontends built by student groups. Each `themes/<name>/` shadows files in `site/` at build time via `scripts/ui` (list / new / serve / build); production builds ignore `themes/` entirely. Guide: [[Student Development]] and `themes/README.md` in the repo.
 
 ## Multilingual support
 
