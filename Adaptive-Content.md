@@ -15,7 +15,7 @@ The chosen level is stored in `localStorage` under `mishmash-audience` and appli
 
 ## Reading levels
 
-Defined in `site/_data/audiences.yml` — currently `simple`, `standard` (default), `advanced`. The levels describe **text complexity only**; reader roles are deliberately kept out of the ladder (who typically reads at which level lives in the [communication strategy](https://mishmash.no/internal/communication-strategy/)). Add or change levels **only in the data file**; the CSS and switcher are generated from it.
+Defined in `site/_data/audiences.yml` — currently `simple`, `standard` (default), `advanced`. The levels describe text complexity only; reader roles are deliberately kept out of the ladder (who typically reads at which level lives in the [communication strategy](https://mishmash.no/internal/communication-strategy/)). Add or change levels only in the data file; the CSS and switcher are generated from it.
 
 ## Making a page adaptive
 
@@ -39,7 +39,7 @@ Human creativity has both shaped and been shaped by …
 Rules of the game:
 
 - `data-for` is space-separated: one block can serve several levels (`data-for="simple standard"`).
-- **Every level must be covered** by each set of variant blocks — a level with no matching block sees nothing for that section.
+- Every level must be covered by each set of variant blocks — a level with no matching block sees nothing for that section.
 - Content *outside* `adaptive` blocks is shown to everyone. Use this for headings, images, and anything that does not need adapting (the `## Why?` headings on the about page work like this).
 - Without JavaScript, only the default level's blocks are shown.
 
@@ -69,7 +69,7 @@ Use stretchtext most in the *simple* and *standard* variants — it lets plain-l
 | `standard` | Plain language (klarspråk); why it matters to society; introduce key terms with stretchtext |
 | `advanced` | Full precision and detail, including academic references; nothing simplified away |
 
-Keep variants **factually identical** — same claims, different depth. When you update one variant, update them all; drift between variants is the main failure mode of this approach.
+Keep variants factually identical — same claims, different depth. When you update one variant, update them all; drift between variants is the main failure mode of this approach.
 
 CI runs `python3 scripts/check_readability.py` (non-blocking): it reports a LIX readability score per level per page, warns when a simpler level reads harder than a more advanced one, and warns when a heading section covers some levels but not all.
 

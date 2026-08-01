@@ -1,5 +1,5 @@
 - [[Home]]
-- **Site**
+- Site
   - [[Web Philosophy]]
   - [[Site Architecture]]
   - [[Deployment]]
@@ -11,8 +11,8 @@
   - [[Work Package Pages]]
   - [[Directory]]
   - [[Tags and Keywords]]
-- **Adaptive & experimental**
+- Adaptive & experimental
   - [[Adaptive Content]]
   - [[Student Development]]
-- **Tools**
+- Tools
   - [[Scripts and Automation]]

@@ -1,4 +1,4 @@
-The MishMash website doubles as a development playground for students — see [[Web Philosophy]] for why. There are two main tracks: **frontend** (alternative UIs) and **backend** (automation and data). Work is coordinated through [the MishMash website project](https://mishmash.no/projects/the-mishmash-website/).
+The MishMash website doubles as a development playground for students — see [[Web Philosophy]] for why. There are two main tracks: frontend (alternative UIs) and backend (automation and data). Work is coordinated through [the MishMash website project](https://mishmash.no/projects/the-mishmash-website/).
 
 ## Getting set up
 
@@ -30,22 +30,22 @@ Full guide: [themes/README.md](https://github.com/MishMash-Norway/mishmash-web/b
 
 The Python scripts in `scripts/` sync the directory from NVA/ORCID, fetch partner news/events, normalise tags, process images, and validate everything ([[Scripts and Automation]]). Good starting points for student projects:
 
-- **Wikidata connector** — resolve people/institutions to Wikidata IDs and pull facts from there (see the roadmap in [[Web Philosophy]])
-- **Wikimedia Commons images** — source openly licensed portraits and event photos
-- **Readability checks** — measure whether the adaptive reading levels ([[Adaptive Content]]) actually differ, e.g. LIX scores per variant in CI
-- **New data sources** — more partner feeds, conference calendars, funding databases
-- **JSON endpoints** — expose directory/results data for external apps (the site already generates `search.json`)
+- Wikidata connector — resolve people/institutions to Wikidata IDs and pull facts from there (see the roadmap in [[Web Philosophy]])
+- Wikimedia Commons images — source openly licensed portraits and event photos
+- Readability checks — measure whether the adaptive reading levels ([[Adaptive Content]]) actually differ, e.g. LIX scores per variant in CI
+- New data sources — more partner feeds, conference calendars, funding databases
+- JSON endpoints — expose directory/results data for external apps (the site already generates `search.json`)
 
 Conventions for scripts: use the helpers in `scripts/directory_io.py` and `scripts/repo_paths.py`; add a `test_*.py` next to your script; never commit credentials (see [config/README.md](https://github.com/MishMash-Norway/mishmash-web/blob/main/config/README.md)).
 
 ## House rules (both tracks)
 
-1. **Work on a branch, submit a pull request.** `main` deploys straight to mishmash.no; the **Web Quality Checks** workflow must pass before merge.
-2. **Keep your work in your area** — your theme folder, or your script plus its tests. Changes to shared files (`site/_layouts/`, `site/assets/css/custom.css`, sync scripts) need discussion in the PR.
-3. **Styling lives in CSS files, not inline styles.** Layout markup uses classes (`.wp-dropdown`, `.adaptive`, …) styled from `site/assets/css/`.
-4. **Directory entries** are folders with `index.md`, a `slug` matching the folder name, and a `permalink: /<section>/<slug>/` — the validator enforces this.
-5. **Cross-links by slug**, not path (`university-of-oslo`, not `/institutions/university-of-oslo/`).
-6. **Validate before pushing:**
+1. Work on a branch, submit a pull request. `main` deploys straight to mishmash.no; the Web Quality Checks workflow must pass before merge.
+2. Keep your work in your area — your theme folder, or your script plus its tests. Changes to shared files (`site/_layouts/`, `site/assets/css/custom.css`, sync scripts) need discussion in the PR.
+3. Styling lives in CSS files, not inline styles. Layout markup uses classes (`.wp-dropdown`, `.adaptive`, …) styled from `site/assets/css/`.
+4. Directory entries are folders with `index.md`, a `slug` matching the folder name, and a `permalink: /<section>/<slug>/` — the validator enforces this.
+5. Cross-links by slug, not path (`university-of-oslo`, not `/institutions/university-of-oslo/`).
+6. Validate before pushing:
 
 ```bash
 bundle exec jekyll build --trace
