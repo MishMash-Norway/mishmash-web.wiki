@@ -2,6 +2,8 @@ The MishMash website doubles as a development playground for students — see [[
 
 ## Getting set up
 
+If you have not used GitHub before, work through [[Start Here]] and [[Your First Edit]] first — half an hour, and the rest of this page will make sense. Everyone should also sign up for [GitHub Education](https://github.com/education), which is free and includes Copilot; see [[Using GitHub Copilot]].
+
 ```bash
 git clone https://github.com/MishMash-Norway/mishmash-web.git
 cd mishmash-web
@@ -13,34 +15,42 @@ python3 -m venv venv && source venv/bin/activate
 pip install -r scripts/requirements.txt
 ```
 
+Step-by-step, including installing Ruby: [[Editing in VS Code]] and [[Running the Site Locally]].
+
 ## Frontend: alternative UI themes
 
 Each group builds a theme in `themes/<group-name>/` that *shadows* files in `site/` at build time — override one CSS file or redesign every layout, and everything you don't override falls back to the real site. The production site is never affected.
 
 ```bash
+./scripts/ui list               # what exists
 ./scripts/ui new group-a        # scaffold your theme
 ./scripts/ui serve group-a      # run the site with your UI (livereload)
-./scripts/ui serve techy        # try the demo themes: example, techy, artsy
+./scripts/ui serve techy        # try the existing themes: example, techy, artsy, sfa
 ./scripts/ui serve default --port 4001   # the original, side by side
 ```
 
-Full guide: [themes/README.md](https://github.com/MishMash-Norway/mishmash-web/blob/main/themes/README.md) in the repository. If your theme overrides `_layouts/default.html`, keep the `page.adaptive` blocks so adaptive pages ([[Adaptive Content]]) keep working.
+Your theme is published. The deploy workflow builds every theme it finds into `/ui/<name>/` and lists it on the [theme gallery](https://mishmash.no/ui/), described by an entry in `site/_data/ui_themes.yml`. Internal pages are stripped from the previews. The main site is unaffected by what you do in your theme folder.
+
+Full guide: [themes/README.md](https://github.com/MishMash-Norway/mishmash-web/blob/main/themes/README.md) in the repository. If your theme overrides `_layouts/default.html`, keep the `page.adaptive` blocks so adaptive pages ([[Adaptive Content]]) keep working, and keep the `page-about.html` include so the provenance footer survives ([[Page Metadata]]).
 
 ## Backend: automation and data
 
 The Python scripts in `scripts/` sync the directory from NVA/ORCID, fetch partner news/events, normalise tags, process images, and validate everything ([[Scripts and Automation]]). Good starting points for student projects:
 
-- Wikidata connector — resolve people/institutions to Wikidata IDs and pull facts from there (see the roadmap in [[Web Philosophy]])
-- Wikimedia Commons images — source openly licensed portraits and event photos
-- Readability checks — measure whether the adaptive reading levels ([[Adaptive Content]]) actually differ, e.g. LIX scores per variant in CI
+- Wikimedia Commons images — source openly licensed portraits and event photos, and contribute back
+- Pulling more from Wikidata — the identifier resolution is done (`sync_wikidata.py`); the facts behind institution pages are next
 - New data sources — more partner feeds, conference calendars, funding databases
-- JSON endpoints — expose directory/results data for external apps (the site already generates `search.json`)
+- JSON endpoints — expose directory and results data for external apps; the site already generates `search.json` and `chat/knowledge.json`
+- The chat prototype at `/chat/` — retrieval quality, smaller models, evaluation. See [[Site Features]]
+- Visualisation — the research pulse and the soundscape are both open to being taken further
+
+Two earlier suggestions are now done and can serve as worked examples: the Wikidata connector (`sync_wikidata.py`) and the readability checks (`check_readability.py`, running in CI).
 
 Conventions for scripts: use the helpers in `scripts/directory_io.py` and `scripts/repo_paths.py`; add a `test_*.py` next to your script; never commit credentials (see [config/README.md](https://github.com/MishMash-Norway/mishmash-web/blob/main/config/README.md)).
 
 ## House rules (both tracks)
 
-1. Work on a branch, submit a pull request. `main` deploys straight to mishmash.no; the Web Quality Checks workflow must pass before merge.
+1. Work on a branch, submit a pull request. `main` deploys straight to mishmash.no. See [[Branches and Pull Requests]].
 2. Keep your work in your area — your theme folder, or your script plus its tests. Changes to shared files (`site/_layouts/`, `site/assets/css/custom.css`, sync scripts) need discussion in the PR.
 3. Styling lives in CSS files, not inline styles. Layout markup uses classes (`.wp-dropdown`, `.adaptive`, …) styled from `site/assets/css/`.
 4. Directory entries are folders with `index.md`, a `slug` matching the folder name, and a `permalink: /<section>/<slug>/` — the validator enforces this.

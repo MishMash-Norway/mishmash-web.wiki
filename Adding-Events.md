@@ -1,54 +1,112 @@
-Events are stored as Markdown files in `site/_events/`. Each file becomes a page at `/events/{slug}/`.
+An event is a Markdown file in `site/_events/`. It becomes a page at `/events/{slug}/`, appears in the events list and on the front page, and is added to the site's calendar feed automatically.
 
-## File naming
+Events have more settings than news posts, mostly because of dates and times. Work from the template and you will not have to think about it.
 
-```
-site/_events/YYYY-MM-DD-short-slug.md
-```
+If you have not made an edit before, do [[Your First Edit]] first.
 
-The date in the filename controls sorting. The slug becomes part of the URL unless overridden in frontmatter.
+## The quick recipe
 
-Example: `site/_events/2026-03-12-meshup07.md` → `/events/2026-03-12-meshup07/`
+1. Go to [`site/_events/`](https://github.com/MishMash-Norway/mishmash-web/tree/main/site/_events) in the repository.
+2. Open an existing event that resembles yours, and copy its contents. That is often faster than starting from scratch.
+3. Go back, click `Add file`, then `Create new file`.
+4. Name the file `2026-11-05-short-slug.md`, using the date of the event.
+5. Paste the template below and fill it in.
+6. Click `Commit changes...`, then `Commit changes` again.
 
-## Frontmatter fields
+The template:
 
 ```yaml
 ---
-title: "MeshUp #7 – Sports Media and AI"
-date: 2026-03-12 14:00:00 +01:00      # Required — event start (datetime + timezone)
-end_date: 2026-03-12 16:00:00 +01:00  # Optional — event end time
-location: "Zoom / University of Oslo"  # Optional — venue
+title: "MeshUp #12 — Machine listening"
+date: 2026-11-05 14:00:00 +01:00
+end_date: 2026-11-05 16:00:00 +01:00
+location: "Zoom / University of Oslo"
 layout: event
-categories: [MeshUp, WP7]             # Used for filtering; include the relevant WP here
-description: "Short summary shown in listings and meta tags."
-tags: [Sports Media, AI Production]   # Topic keywords (do NOT repeat WP tags here)
-image: "https://example.com/image.jpg" # Optional — thumbnail shown in listings
-slug: meshup07                         # Optional — overrides URL slug
-redirect_from:                         # Optional — old URLs that should redirect here
-  - /events/old-slug/
+categories: [MeshUp, WP3]
+tags: [Machine Listening, Music Information Retrieval]
+description: "One sentence about the event, shown in listings and link previews."
+image: /assets/images/bubbles/mishmash_bubbles_notext.svg
+slug: meshup12
 ---
+
+What the event is about, in a paragraph.
+
+## Programme
+
+- 14:00 Welcome
+- 14:15 First talk
+
+## Registration
+
+[Sign up here](https://example.com/)
 ```
 
-Key rules:
-- `date` must include time and timezone offset (`+01:00` for Oslo)
-- `categories` should include the WP (e.g. `WP7`) — this is the only place WPs belong
-- `tags` are topic keywords only; do not duplicate WP tags in `tags`
-- `layout: event` is required for proper rendering and iCalendar generation
+## The three things that go wrong
 
-## Body content
+Almost every broken event comes from one of these.
 
-Write the event description in Markdown below the frontmatter `---`. Images, links, speaker bios, and programme details all go here.
+The timezone offset is not optional. Write `date: 2026-11-05 14:00:00 +01:00`, not `date: 2026-11-05`. Use `+01:00` for Oslo in winter and `+02:00` for summer time, which runs from late March to late October. Without the offset the calendar entry is wrong for everyone who subscribes to it.
 
-## Checking whether events appear
+Work packages go in `categories`, never in `tags`. Write `categories: [MeshUp, WP3]`. A work package listed in `tags` will not show up on the work package page, which is usually the whole point of labelling it.
 
-Events with future dates are published because `future: true` is set in `_config.yml`. They will appear in the events listing and calendar automatically once the site is rebuilt.
+The title needs double quotes if it contains a colon. `title: "MeshUp: machine listening"` is fine. Without the quotes, YAML reads everything after the colon as a separate setting and the build fails.
 
-## Calendar integration
+## The fields
 
-The `event` layout automatically:
-- Adds a Google Calendar link on the event page
-- Includes the event in the ICS calendar feed at `/events/calendar.ics`
+| Field | Required | Notes |
+| --- | --- | --- |
+| `title` | Yes | In double quotes |
+| `date` | Yes | Start time with timezone offset. Sorts the event |
+| `end_date` | Yes in practice | Same format. All current events set it |
+| `location` | Yes | Venue, or `Zoom`, or both |
+| `layout` | Yes | Always `event`. Nothing else generates the calendar entry |
+| `categories` | Yes | Event type plus work package. See below |
+| `tags` | Recommended | Topic keywords only |
+| `description` | Yes | One sentence for listings and link previews |
+| `image` | Recommended | See [[Adding Images]] |
+| `slug` | Recommended | Shortens the web address |
+| `redirect_from` | Rarely | Old addresses that should redirect here |
 
-## WP-specific event listings
+## Categories and tags
 
-Each WP page can show its own filtered event list using the `events_wp_pages.html` include. The WP must be listed in the event's `categories` for it to appear there.
+Categories describe what kind of event it is and which work package owns it. Existing event types are `MeshUp`, `Conference` and `Webinar`; work packages are `WP1` through `WP7`. An event can belong to more than one work package, or to none.
+
+Tags are research topics: `Machine Listening`, `AI Ethics`, `Sports Media`. They feed search and topic filtering, and they are normalised across the whole site, so prefer an existing tag over a new spelling of one. See [[Tags and Keywords]].
+
+Never put `WP3` in `tags`. Never put a research topic in `categories`.
+
+## The slug and the address
+
+By default the whole filename becomes the address: `2026-11-05-machine-listening.md` gives `/events/2026-11-05-machine-listening/`.
+
+Setting `slug: meshup12` shortens that to `/events/meshup12/`, which is easier to put on a poster. Most events on the site do this.
+
+Keep slugs lowercase, hyphenated, ASCII only: `aa` for å, `oe` for ø, `ae` for æ.
+
+## Future events publish immediately
+
+The site is configured with `future: true`, so an event dated next year appears the moment you commit it. There is no scheduling step and no separate publish action.
+
+This also means a typo in the year hides your event at the bottom of the list, or puts it in the past. Check the date.
+
+## Where the event appears
+
+- On the front page, in the upcoming events list
+- In the full list at `/events/`
+- On the relevant work package page, if a `WPn` category is set
+- In the calendar feed at `/events/calendar.ics`, which people can subscribe to
+- On the event page itself, as an `Add to Google Calendar` link
+- In site search, indexed with type `event`
+
+The calendar entry and the Google Calendar link both come from `layout: event`. If you change the layout, they disappear.
+
+## Partner events
+
+Events run by partner institutions rather than by MishMash are handled differently. They are collected automatically into `site/_data/partner_events.yml` by a script that crawls partner websites, and shown in a separate list. Do not add them by hand as event files. See [[Scripts and Automation]].
+
+## Related
+
+- [[Adding Images]] — uploading and referencing pictures
+- [[Tags and Keywords]] — keeping topic tags consistent
+- [[Work Package Pages]] — how work package event lists are built
+- [[When Things Go Wrong]] — if the build fails

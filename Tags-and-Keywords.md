@@ -8,6 +8,8 @@ Tags describe research topics on person profiles, projects, and events. They pow
 | `site/_directory/projects/*/index.md` | `tags` |
 | `site/_events/*.md` | `tags` |
 | `site/_data/tag_groups.yml` | grouped tag lists for network display |
+| `site/_data/tag_list.yml` | the full normalised tag vocabulary, generated from the search index |
+| `site/_data/tag_clustering.yml` | how search and the people network cluster tags |
 
 `search_keywords` usually mirrors `tags` on person profiles (both are set by the NVA sync).
 
@@ -61,6 +63,12 @@ python3 scripts/merge_tags.py                 # apply mappings
 `site/_data/tag_groups.yml` maps specific tags to broader labels on the network page (e.g. "Music Technology" → "Music & sound"). Groups match by exact tag first, then substring `patterns`.
 
 When adding merge mappings, run `merge_tags.py` so `tag_groups.yml` stays consistent.
+
+## Tag vocabulary and clustering
+
+`site/_data/tag_list.yml` is the full normalised vocabulary, generated from the built search index by `scripts/tag_merge.py`. It should match the tags visible on `/search/` with clustering switched off. It is generated, not hand-maintained.
+
+`site/_data/tag_clustering.yml` controls how `/search/` and `/people/network/` group tags. Setting `source: offline` loads precomputed groups from the path in `offline_clusters_path`; `runtime` clusters in the browser instead.
 
 ## Event tags vs categories
 

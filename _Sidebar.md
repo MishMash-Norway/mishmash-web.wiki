@@ -1,18 +1,30 @@
 - [[Home]]
-- Site
-  - [[Web Philosophy]]
-  - [[Site Architecture]]
-  - [[Deployment]]
-  - [[Maintaining the Page]]
-  - [[Search]]
-- Adding content
-  - [[Adding Events]]
+- Getting started
+  - [[Start Here]]
+  - [[Your First Edit]]
+  - [[Markdown Basics]]
+- Everyday editing
   - [[Adding News]]
-  - [[Work Package Pages]]
+  - [[Adding Events]]
+  - [[Adding Images]]
+  - [[When Things Go Wrong]]
+- On your own machine
+  - [[Editing in VS Code]]
+  - [[Using GitHub Copilot]]
+  - [[Branches and Pull Requests]]
+  - [[Running the Site Locally]]
+- Reference
+  - [[Site Architecture]]
+  - [[Site Features]]
   - [[Directory]]
   - [[Tags and Keywords]]
-- Adaptive & experimental
+  - [[Work Package Pages]]
+  - [[Page Metadata]]
   - [[Adaptive Content]]
-  - [[Student Development]]
-- Tools
+  - [[Search]]
+  - [[Deployment]]
   - [[Scripts and Automation]]
+  - [[Maintaining the Page]]
+- Background
+  - [[Web Philosophy]]
+  - [[Student Development]]

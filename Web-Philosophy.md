@@ -71,7 +71,7 @@ The conceptual case — why this matters for an AI centre:
 3. Reproducibility. Anyone can rebuild the entire site from source. That is the same open-research value the centre applies to its science, applied to its own communication.
 4. A platform for human–machine co-creation. Pull requests put human editors, student developers, and AI assistance under one review process. The website can thereby be what the channel strategy calls "a development project in itself" — a running experiment in exactly the kind of human–machine collaboration MishMash studies.
 
-The honest trade-off: the entry barrier is higher than a CMS editing box. The mitigations are this wiki, the [student guides](Student-Development), the automation that removes most routine editing — and, transparently, AI assistance for the rest.
+The honest trade-off: the entry barrier is higher than a CMS editing box. The mitigations are this wiki, which now starts from no prior knowledge at [[Start Here]] and [[Your First Edit]], the automation that removes most routine editing — and, transparently, AI assistance for the rest ([[Using GitHub Copilot]]).
 
 ## The experiments, in one list
 
@@ -79,10 +79,12 @@ The honest trade-off: the entry barrier is higher than a CMS editing box. The mi
 | --- | --- | --- |
 | Adaptive reading levels | Live on the about page (EN + NO) | [[Adaptive Content]] |
 | Stretchtext + shared glossary | Live on the about page (EN + NO) | [[Adaptive Content]] |
-| AI-assisted site development (transparent) | Ongoing — declared on the [AI colophon](https://mishmash.no/about/ai-colophon/) | this page |
-| Student UI themes | Infrastructure in place (`themes/`, `scripts/ui`) | [[Student Development]] |
+| Per-page provenance footer | Live site-wide — last edited, licence, data sources, AI support | [[Page Metadata]] |
+| Publication stream as sound | Live at [/gallery/soundscape/](https://mishmash.no/gallery/soundscape/) | [[Site Features]] |
+| AI-assisted site development (transparent) | Ongoing — declared per page and aggregated on the [AI colophon](https://mishmash.no/about/ai-colophon/) | [[Page Metadata]] |
+| Student UI themes | Live — four themes published at [/ui/](https://mishmash.no/ui/) | [[Student Development]] |
 | NVA/ORCID/Wikipedia sync | In production, nightly | [[Directory]], [[Scripts and Automation]] |
-| Wikidata/Wikimedia integration | First step live: QIDs resolved for people (via ORCID) and institutions (via Wikipedia), facts pulled to `_data/wikidata_institutions.yml` | this page, [[Directory]] |
-| Chat interface over site content | Prototype (`site/chat/`) | [[Scripts and Automation]] |
+| Wikidata/Wikimedia integration | First step live: identifiers resolved for people (via ORCID) and institutions (via Wikipedia), facts pulled to `_data/wikidata_institutions.yml` | this page, [[Directory]] |
+| Chat interface over site content | Prototype live at [/chat/](https://mishmash.no/chat/), running in the browser | [[Site Features]] |
 
 Coordination happens through [the MishMash website project](https://mishmash.no/projects/the-mishmash-website/).

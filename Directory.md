@@ -1,6 +1,6 @@
 The directory is a Jekyll collection recording people, institutions, and projects associated with MishMash. Entries live under `site/_directory/` and are published at clean URLs (`/people/…`, `/institutions/…`, `/projects/…`).
 
-Current scale: 117 people, 36 institutions, 22 projects.
+Current scale: roughly 170 people, 40 institutions and 38 projects (August 2026). The people and project counts grow on their own, since the nightly sync adds entries.
 
 ## Structure
 
@@ -42,46 +42,73 @@ Links must be bidirectional: if an institution lists a person, that person must 
 
 ## Person entry (example)
 
+New entries start from `site/_directory/people/_template/`, which carries the full field list.
+
 ```yaml
 ---
+published: false                  # Remove or set true when the entry is ready
 type: person
 slug: alexander-refsum-jensenius
+permalink: /people/alexander-refsum-jensenius/
 name: Alexander Refsum Jensenius
+title: Alexander Refsum Jensenius
 position: Professor
+department:
 institution: university-of-oslo
 institutions:
   - university-of-oslo
+affiliation_units: []
+nva_affiliations: []
 projects: []
+wps: []
 roles:
   - Board Leader
 urls:
-  nva: https://nva.sikt.no/...
-  orcid: https://orcid.org/...
+  personal_website: ''
   institutional_website: https://www.uio.no/...
+  github:
+  linkedin:
+  orcid: https://orcid.org/...
+  nva: https://nva.sikt.no/...
+  wikidata:
+  youtube:
+  facebook:
+  mastodon:
+  instagram:
+aliases: []
 tags: []
 search_keywords: []
+selected_works: []
+source_mentions: []
 summary:
 layout: person
-permalink: /people/alexander-refsum-jensenius/
 redirect_from:
   - /directory/people/alexander-refsum-jensenius/
 ---
 ```
 
+`layout` is set automatically for everything under `_directory/people`, so it can be omitted.
+
+`published: false` keeps a draft entry out of the built site. The template ships with it set, so remove it or set it to `true` when the entry is ready.
+
+Entries may also carry an optional `page_about` block controlling the "About the page" footer. See [[Page Metadata]].
+
 ## Governance roles
 
-The `roles` field is manually curated and drives filters on `/people/network/`. Use these canonical labels:
+The `roles` field is curated by hand and drives the filters on `/people/network/`. The canonical list is defined in `scripts/validate_directory.py`, and it is Title Case throughout.
 
 | Role | Used for |
 | --- | --- |
-| `Member` | Consortium members (not WP leaders) |
-| `Work package leader` | All 21 WP leaders in `site/_data/work_packages.yml` |
-| `Council member` | Scientific council |
-| `Board member`, `Board Leader` | Board of directors |
-| `Director`, `Deputy director`, `Research advisor`, `Administrative coordinator` | Centre leadership |
-| `Associate member`, `Affiliate member` | External stakeholders |
+| `Member` | Consortium members who are not work package leaders |
+| `Work Package Leader` | The 21 leaders listed in `site/_data/work_packages.yml` |
+| `Council Member` | Scientific council |
+| `Board Member`, `Board Leader` | Board of directors |
+| `Director`, `Deputy Director`, `Research Advisor`, `Administrative Coordinator` | Centre leadership |
+| `Associate Member`, `Affiliate Member` | External stakeholders |
 
-Deprecated spellings (`Full member`, `Board Member`, `Work Package Leader Group member`) trigger validator warnings. WP leaders are identified from `work_packages.yml`, not only from the `roles` field — every listed WP leader should have `Work package leader` in `roles`.
+Lowercase second words are deprecated and produce a validator warning naming the replacement: `Work package leader`, `Council member`, `Board member`, `Deputy director`, `Research advisor`, `Administrative coordinator`, `Associate member` and `Affiliate member`. So are `Full member`, which becomes `Member`, and `Work Package Leader Group member`, which becomes `Work Package Leader`.
+
+Work package leaders are identified from `work_packages.yml` rather than from `roles` alone. Anyone listed there must also carry `Work Package Leader` in `roles`, or the validator warns.
 
 ## Institution entry (example)
 
@@ -158,9 +185,9 @@ The canonical WP leader membership list lives in `site/_data/work_packages.yml` 
 python3 scripts/validate_directory.py
 ```
 
-Errors (must fix before merge): required fields, slug/folder mismatch, unknown references, broken reciprocity.
+Errors (must fix before merge): missing required fields, slug and folder mismatch, references to entries that do not exist, broken reciprocity.
 
-Warnings (informational): deprecated or non-standard roles, missing NVA/ORCID (external profiles that won't auto-sync), path-style slug lists, WP leaders missing `Work package leader` role.
+Warnings (informational): deprecated or non-standard roles, missing NVA/ORCID (external profiles that won't auto-sync), path-style slug lists, work package leaders missing the `Work Package Leader` role.
 
 Fix reciprocity automatically:
 

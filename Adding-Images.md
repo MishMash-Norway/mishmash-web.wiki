@@ -1,0 +1,84 @@
+Pictures on mishmash.no are files in the repository, referenced by their address. There is no media library and no upload dialog beyond GitHub's own.
+
+## Where images go
+
+| Kind of image | Folder |
+| --- | --- |
+| Photographs for a news post | `site/assets/images/news/` |
+| Photographs for an event | `site/assets/images/events/` |
+| Portraits of people | `site/assets/images/portraits/` |
+| Institution logos | `site/assets/images/logos/` |
+| Drawings and diagrams | `site/assets/images/illustrations/` |
+| Icons | `site/assets/images/icons/` |
+| The MishMash bubbles | `site/assets/images/bubbles/` |
+
+For a set of photographs from one occasion, make a subfolder named after it, as the opening did with `site/assets/images/news/opening-2026-04-08/`. It keeps the folder navigable.
+
+Portraits are a special case. They are downloaded automatically from the national research archive by the nightly sync, so do not add them by hand unless the person has no entry there. See [[Directory]].
+
+## Uploading in the browser
+
+1. Open the folder you want in the repository, for example [`site/assets/images/news/`](https://github.com/MishMash-Norway/mishmash-web/tree/main/site/assets/images/news).
+2. Click `Add file`, then `Upload files`.
+3. Drag your images in.
+4. Write a short description of what you are adding, and click `Commit changes`.
+
+To create a subfolder at the same time, click `Add file`, then `Create new file`, and type `my-event-2026/placeholder.md` in the name box. GitHub makes the folder as you type the slash. Upload into it afterwards.
+
+## Referencing an image
+
+Two ways, depending on where it appears.
+
+As the thumbnail for a news post or event, in the frontmatter:
+
+```yaml
+image: /assets/images/news/opening-2026-04-08/L1006333_1920px.jpg
+```
+
+Inside the text of a page, in Markdown:
+
+```markdown
+![Participants in the Aula during the opening ceremony](/assets/images/news/opening-2026-04-08/L1006246_1920px.webp)
+```
+
+The path always starts with `/assets/`, never with `site/assets/` and never with `./`. The `site` folder is the root of the published website, so it disappears from the address.
+
+## Alternative text
+
+The text in square brackets is read aloud to people using screen readers, and shown if the image fails to load. Describe what is in the picture.
+
+```markdown
+![Four people on a panel stage in front of an audience](/assets/images/events/panel.jpg)
+```
+
+Not `![alt text]`, and not `![image]`. The accessibility scan in CI checks for this, and some existing pages fail it. Do not add more.
+
+For a purely decorative image that adds nothing to the meaning, leave the brackets empty: `![](/assets/images/illustrations/divider.png)`.
+
+## File names, formats and sizes
+
+Name files in lowercase with hyphens, no spaces and no Norwegian characters. `opening-ceremony-aula.jpg`, not `Opening Ceremony Ãula.JPG`. Spaces in image paths break in ways that are tedious to debug.
+
+Use `.jpg` for photographs, `.png` for screenshots and anything with sharp edges, `.svg` for logos and diagrams that should scale, `.webp` where you have it, since it is considerably smaller than JPEG at the same quality.
+
+Resize before uploading. Around 1920 pixels on the long edge is plenty for a full-width photograph, and 1000 is plenty for anything inline. The repository is public and cloned by students; a folder of ten-megabyte camera originals makes that slow for everyone, permanently, because Git keeps every version forever.
+
+There are helper scripts for bulk work — compressing oversized portraits, converting to greyscale, removing backgrounds. See [[Scripts and Automation]].
+
+## Permission to publish
+
+The site is public and licensed CC BY 4.0. Before uploading, be sure the picture may be published: that you or MishMash hold the rights, or that the licence permits it, and that identifiable people have agreed to appear.
+
+Where a photographer needs crediting, name them in the caption or in the post text.
+
+The longer-term ambition is to keep openly licensed images on Wikimedia Commons and embed them, rather than duplicating them here. See [[Web Philosophy]].
+
+## Galleries
+
+The `/gallery/` page collects artistic and scientific work from the MishMash community. It is built from `site/_data/gallery.yml` rather than from image frontmatter, and follows its own conventions. See [[Site Features]].
+
+## Related
+
+- [[Adding News]] and [[Adding Events]] — where the `image` field goes
+- [[Markdown Basics]] — image syntax alongside the rest
+- [[Directory]] — portraits, which are synced automatically

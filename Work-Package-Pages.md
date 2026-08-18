@@ -11,8 +11,11 @@ Minimal frontmatter:
 ---
 layout: page
 title: "WP1: AI for artistic performances"
+description: "One sentence, used in listings, search and link previews."
 ---
 ```
+
+The title contains a colon, so it must be in double quotes. See [[Markdown Basics]].
 
 Content is written in Markdown below. The page can include the `events_wp_pages.html` include to show WP-specific events:
 
@@ -32,7 +35,9 @@ title: "Internal – WP1: AI for artistic performances"
 ---
 ```
 
-The `internal` layout requires a password before showing content. The default password hash is stored in `_config.yml` as `internal_password_hash`. Pages can override this with a `password_hash` frontmatter field.
+The `internal` layout requires a password before showing content. The shared password hash is stored in the root `_config.yml` as `internal_password_hash`, with the current password recorded in a comment beside it. An individual page can override it with a `password_hash` frontmatter field.
+
+To rotate the shared password, compute a new hash with `echo -n 'newpassword' | sha256sum`, replace the value, and redeploy.
 
 ### How authentication works
 
@@ -40,9 +45,11 @@ The `internal` layout uses the browser's `SubtleCrypto` API to hash the user's i
 
 ## Internal section index
 
-Location: `internal/index.md`
+Location: `site/internal/index.md`
 
-The top-level internal page (`/internal/`) uses `layout: internal` and links to all internal WP pages, funding documents, and meeting minutes.
+The top-level internal page (`/internal/`) uses `layout: internal` and links to the other internal material: the work package pages, funding documents, the communication and channel strategies, MeshUp planning, and meeting minutes.
+
+Internal pages are excluded from `robots.txt` and from the sitemap, and stripped out of the student theme previews at `/ui/`.
 
 ## Board and council meetings
 
@@ -59,4 +66,10 @@ meeting_location: "University of Oslo"
 ---
 ```
 
-Board meetings are stored in `internal/` subfolders and listed via `_includes/board_meetings.html` and `_includes/council_meetings.html`.
+Board and council meetings are stored in subfolders under `site/internal/` and listed via `_includes/board_meetings.html` and `_includes/council_meetings.html`.
+
+## Related
+
+- [[Adding Events]] — work packages go in `categories`, which is what puts an event on the work package page
+- [[Directory]] — the `Work Package Leader` role and `site/_data/work_packages.yml`
+- [[Site Features]] — the rest of the internal section

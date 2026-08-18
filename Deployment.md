@@ -4,32 +4,54 @@ The site deploys automatically to GitHub Pages when changes merge to `main`.
 
 | Workflow | Trigger | What it does |
 | --- | --- | --- |
-| `pages.yml` | Push to `main`, manual | Builds Jekyll (`source: site`) and deploys to GitHub Pages |
-| `web-tests.yml` | PR, push to `main`, manual | Build, internal links, HTML validation, Pa11y accessibility |
-| `enrich-directory-people.yml` | Daily 05:00 UTC, manual | NVA/ORCID sync, results sync, reciprocity, tag merge, validation; may commit to `main` |
+| `pages.yml` | Push to `main`, manual | Builds the site and the theme previews, deploys to GitHub Pages |
+| `web-tests.yml` | Pull request, push to `main`, manual | Six quality checks |
+| `enrich-directory-people.yml` | Daily 05:00 UTC, manual | Nightly data sync; may commit to `main` |
 
-## Build process
+## Build and deploy (`pages.yml`)
 
-1. Push to `main` triggers `pages.yml`
-2. GitHub Actions installs Ruby gems (Jekyll, plugins)
-3. Jekyll builds `site/` into `_site/`
-4. Output deploys to GitHub Pages
-5. Live at [https://mishmash.no](https://mishmash.no) (via `CNAME`)
+On every push to `main`:
 
-`_site/` is gitignored and not committed.
+1. Check out the repository with full history, which the next step needs
+2. `scripts/generate_page_git_meta.py` — write last-edited dates for every content file into `site/_data/page_git_meta.yml`. See [[Page Metadata]]
+3. `scripts/generate_ai_colophon_stats.py` — regenerate the AI contribution statistics
+4. `bundle exec jekyll build --trace` — build `site/` into `_site/`
+5. Build every student UI theme into `_site/ui/<name>/`, stripping internal pages and the CNAME from each preview
+6. Upload and deploy to GitHub Pages, live at [mishmash.no](https://mishmash.no) via `CNAME`
+
+Deployment retries twice with a pause, because GitHub Pages intermittently fails while syncing files. A first attempt showing as failed is not necessarily a problem.
+
+`_site/` is gitignored and never committed.
+
+## Quality checks (`web-tests.yml`)
+
+Named "Web Quality Checks". Six jobs:
+
+| Job | Blocking | What it does |
+| --- | --- | --- |
+| Validate directory data | Yes | `validate_directory.py`, plus a non-blocking readability report (`check_readability.py --strict`) |
+| Build static site | Yes | `jekyll build --trace` |
+| Check links in generated HTML | Yes | htmlproofer, internal links only |
+| Validate HTML (Nu) | Yes | Nu HTML checker over `_site` |
+| Accessibility scan (Pa11y) | Yes | pa11y-ci against the built site |
+| External link audit | No | htmlproofer against external links, with an ignore list |
+
+These block a pull request from merging cleanly. They do not block a direct push to `main`, because `pages.yml` deploys independently of them. That asymmetry is the reason to use [[Branches and Pull Requests]] for anything substantial.
 
 ## Nightly directory sync
 
-`enrich-directory-people.yml` runs these steps in order:
+`enrich-directory-people.yml` runs daily at 05:00 UTC:
 
-1. Enrich people — `enrich_directory_from_nva.py` refreshes profiles from NVA/ORCID
+1. Enrich people — `enrich_directory_from_nva.py` refreshes profiles from NVA and ORCID
 2. Sync results — `sync_results_from_nva.py` updates `site/_data/mishmash_results.yml`
-3. Fix reciprocity — `sync_directory_reciprocity.py` ensures bidirectional cross-links
-4. Merge tags — `merge_tags.py` applies `config/tag_merge_map.yml`
-5. Validate — `validate_directory.py` checks directory integrity
-6. Commit — pushes to `main` if `site/_directory/`, `site/_data/`, or portraits changed
+3. Resolve Wikidata — `sync_wikidata.py` fills `urls.wikidata` and pulls institution facts
+4. Fix reciprocity — `sync_directory_reciprocity.py` repairs bidirectional cross-links
+5. Merge tags — `merge_tags.py` applies `config/tag_merge_map.yml`
+6. Generate artwork — `generate_daily_bubbles.py` regenerates the daily bubble images
+7. Validate — `validate_directory.py` checks directory integrity
+8. Commit and push to `main` if anything changed
 
-This workflow may push directly to `main` without a PR. Content editors should pull before starting work if they rely on up-to-date NVA data.
+This workflow pushes directly to `main` without a pull request. Pull before starting work if you rely on up-to-date directory data.
 
 Requires repository secrets: `NVA_CLIENT_ID`, `NVA_CLIENT_SECRET`.
 
@@ -41,16 +63,16 @@ bundle exec jekyll serve --livereload   # http://127.0.0.1:4000
 bundle exec jekyll build --trace        # output to _site/
 ```
 
+Full instructions: [[Running the Site Locally]].
+
 ## Notes
 
 - `future: true` — future-dated events and news are published immediately
 - `timezone: Europe/Oslo` — event dates use Oslo offset in front matter
 - `vendor/` contains gem cache — do not edit
 
-## PR workflow (content changes)
+## Publishing a change
 
-1. Branch from `main`
-2. Commit changes under `site/`
-3. Open pull request
-4. Wait for Web Quality Checks
-5. Merge → automatic deploy
+Committing to `main`, from the browser or from your machine, publishes within two to three minutes. See [[Your First Edit]].
+
+For anything larger than a small text fix, branch instead so the quality checks run before publication. See [[Branches and Pull Requests]].

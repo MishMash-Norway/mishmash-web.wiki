@@ -1,0 +1,106 @@
+Nothing you can do in the browser editor is unrecoverable. Every version of every file is kept forever, so the worst case is always "put it back the way it was". This page shows how.
+
+## Reading the signals
+
+After you commit, look at the [Actions tab](https://github.com/MishMash-Norway/mishmash-web/actions). Your change is at the top.
+
+| What you see | What it means |
+| --- | --- |
+| Yellow dot | Still running. Two to three minutes is normal |
+| Green checkmark | Done. Your change is live |
+| Red cross | Something failed. Read on |
+
+Two separate things run on every change, and they behave differently.
+
+`Deploy Jekyll site to Pages` builds and publishes the site. If this one fails, nothing is published and mishmash.no keeps showing the previous version. The live site is safe; your change simply is not on it.
+
+`Web Quality Checks` runs six checks on the result: directory data, the build, internal links, external links, HTML validity and accessibility. This one is a report, not a gate. When you commit directly to `main`, a failure here does not stop publication. The site goes live with the problem, and the red cross is telling you to go and fix it.
+
+That asymmetry is the main reason to use [[Branches and Pull Requests]] for anything larger than a sentence. On a pull request, the checks run before the change reaches the live site.
+
+## Finding out what actually broke
+
+Click the red cross, then the name of the failed job in the left-hand column, then the failed step. The log opens.
+
+The message you want is usually near the bottom, often a few lines above the end. Scroll up from the bottom rather than reading from the top.
+
+## The failures you will actually meet
+
+### The build failed and the page mentions YAML or frontmatter
+
+Nine times out of ten this is the frontmatter block at the top of the file.
+
+- A colon inside an unquoted title. `title: MeshUp: machine listening` breaks; `title: "MeshUp: machine listening"` is fine.
+- Indentation with tabs instead of spaces. YAML does not accept tabs.
+- A missing `---` line, or a blank line above the opening one. The block must be the very first thing in the file.
+- A stray quotation mark, or a smart quote pasted from Word. Straight quotes only.
+
+### Validate directory data failed
+
+Something is inconsistent in `site/_directory/`. The message says which entry and what is wrong. Usually a cross-link pointing at a person or institution that does not exist, or a link that is not reciprocal — if an institution lists a person, that person must list the institution.
+
+The full rules are in [[Directory]]. This check blocks nothing when you commit to `main`, but it should be fixed, because the nightly sync depends on the data being sound.
+
+### Check links in generated HTML failed
+
+An internal link points at a page that does not exist. The log names the source page and the broken address.
+
+Usual causes: a typo in the address, a missing or extra trailing slash, or a link written as `/about` when the page is at `/about/`. Note that this check ignores external links; those are covered by a separate, non-blocking audit.
+
+### Validate HTML failed
+
+Raw HTML in a page is malformed — most often a tag that was opened and not closed. If you have not written any HTML, look for an unclosed `<div>` in something you pasted.
+
+### Accessibility scan failed
+
+Usually a missing image description or insufficient colour contrast. See [[Adding Images]] for alternative text.
+
+## Undoing a change
+
+### Undo one commit
+
+This is the one to know.
+
+1. Open the [commit history](https://github.com/MishMash-Norway/mishmash-web/commits/main) of the repository.
+2. Find your commit and click its description.
+3. Click the `...` menu at the top right of the commit view.
+4. Choose `Revert`.
+5. GitHub offers to create a pull request that undoes exactly that change. Create it, then merge it.
+
+The original commit stays in the history — nothing is erased — and a new commit puts the files back as they were. Two minutes later the site is back to normal.
+
+### Go back to an earlier version of one file
+
+1. Open the file in the repository.
+2. Click `History` at the top right.
+3. Click the version you want.
+4. Click `View file` to see it as it was at that point.
+5. Copy what you need into the current version, or click the `...` menu and choose `Revert` on that commit.
+
+### Recover something you deleted
+
+Nothing is ever really gone. Find the commit that deleted it in the history and revert it, exactly as above.
+
+## Nothing failed, but the page looks wrong
+
+Check the green checkmark is against your commit and not an older one.
+
+Reload the page bypassing the cache: `Ctrl+Shift+R`, or `Cmd+Shift+R` on a Mac.
+
+If the whole page below a certain point has vanished, you probably deleted a line in curly braces such as `{% include events_wp_pages.html wp="WP1" %}`. That is Liquid, and it pulls in a section of the page. Revert and try again.
+
+If your text appears but the formatting is wrong, it is Markdown rather than the build. Check that you left a blank line between paragraphs and before lists. See [[Markdown Basics]].
+
+If an event does not show up, check the date, including the year, and check that the work package is in `categories` and not in `tags`. See [[Adding Events]].
+
+## When to ask instead
+
+Ask if the same check keeps failing after two attempts, if the failure is in a file you did not touch, or if you are about to change something shared such as a layout, `custom.css`, or `_config.yml`. Small mistakes there affect every page on the site.
+
+Open an issue in [the repository](https://github.com/MishMash-Norway/mishmash-web/issues) or write to contact@mishmash.no. Paste the error message and link the commit; that is usually enough for someone to see the problem immediately.
+
+## Related
+
+- [[Branches and Pull Requests]] — how to get the checks to run before publication
+- [[Running the Site Locally]] — catch build errors on your own machine first
+- [[Deployment]] — what the workflows do in full

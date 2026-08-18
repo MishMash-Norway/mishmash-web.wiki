@@ -4,7 +4,7 @@ How to author pages that adapt to different readers. For the thinking behind thi
 
 | File | Role |
 | --- | --- |
-| `site/_data/audiences.yml` | Defines the reading levels (key, labels EN/NB, description) and the default level |
+| `site/_data/audiences.yml` | Defines the three reading levels (key, labels EN/NB, description) and the default level |
 | `site/assets/css/adaptive.css` | Visibility rules (generated from the data file via Liquid), switcher and stretchtext styling |
 | `site/assets/js/adaptive.js` | Applies the chosen level, wires the switcher buttons and stretchtext toggles |
 | `site/_includes/audience-switcher.html` | The "Reading level:" control shown at the top of adaptive pages |
@@ -71,11 +71,11 @@ Use stretchtext most in the *simple* and *standard* variants — it lets plain-l
 
 Keep variants factually identical — same claims, different depth. When you update one variant, update them all; drift between variants is the main failure mode of this approach.
 
-CI runs `python3 scripts/check_readability.py` (non-blocking): it reports a LIX readability score per level per page, warns when a simpler level reads harder than a more advanced one, and warns when a heading section covers some levels but not all.
+CI runs `python3 scripts/check_readability.py --strict` (non-blocking): it reports a LIX readability score per level per page, warns when a simpler level reads harder than a more advanced one, and warns when a heading section covers some levels but not all.
 
 ## Current adaptive pages
 
-- [/about/description/](https://mishmash.no/about/description/) — the pilot page, all four levels
-- [/no/about/description/](https://mishmash.no/no/about/description/) — Norwegian mirror, all four levels
+- [/about/description/](https://mishmash.no/about/description/) — the pilot page, all three levels
+- [/no/about/description/](https://mishmash.no/no/about/description/) — Norwegian mirror, all three levels
 
 The mechanism is language-independent: level labels come from `audiences.yml` per language, and the switcher label follows `page.lang`.

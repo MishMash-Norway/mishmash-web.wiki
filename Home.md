@@ -1,60 +1,93 @@
-This wiki documents how the [mishmash.no](https://mishmash.no) website is built, what it contains, and how to add or update content.
+This wiki documents the [mishmash.no](https://mishmash.no) website: how to edit it, how it is built, and why it works the way it does.
 
-The MishMash site is a Jekyll static site for the MishMash Centre for AI and Creativity — a Norwegian research centre on AI and creativity (2025–2030). Source code: [github.com/MishMash-Norway/mishmash-web](https://github.com/MishMash-Norway/mishmash-web).
+The site belongs to the MishMash Centre for AI and Creativity, a Norwegian research consortium on AI and creativity running from 2025 to 2030. The source is at [github.com/MishMash-Norway/mishmash-web](https://github.com/MishMash-Norway/mishmash-web).
 
-## Wiki pages
+## Where to start
 
-- [[Web Philosophy]] — why the site works the way it does: single source of truth (NVA, ORCID, Wikipedia, towards Wikidata/Wikimedia), adaptive content, open development
-- [[Site Architecture]] — repo layout, Jekyll collections, layouts, data files
-- [[Adding Events]] — create event pages and calendar entries
-- [[Adding News]] — create news posts
-- [[Work Package Pages]] — public and internal WP pages
-- [[Directory]] — people, institutions, projects, NVA sync, roles, tags
-- [[Tags and Keywords]] — normalising research tags across the site
-- [[Adaptive Content]] — authoring reading levels and stretchtext
+New to GitHub, and want to change something on the website. Read [[Start Here]], then [[Your First Edit]]. Together they take about half an hour, and at the end of them you will have changed the live site. No software to install, no command line, no prior knowledge assumed.
+
+Comfortable editing in the browser, and want to add content. Go to [[Adding News]], [[Adding Events]] or [[Adding Images]]. Each begins with a template you can copy.
+
+Editing often, and want better tools. [[Editing in VS Code]] moves you onto your own machine, [[Using GitHub Copilot]] adds AI assistance free through GitHub Education, and [[Running the Site Locally]] lets you see the site as you write it.
+
+Building or maintaining the site. The reference section covers the architecture, the directory, the automation and the deployment pipeline.
+
+Wondering why any of this is set up as it is. [[Web Philosophy]] is the argument for a plain-text site in a public repository rather than a content management system.
+
+## Everyone should do this
+
+Sign up for [GitHub Education](https://github.com/education). It is free for academic staff and students, and it includes GitHub Copilot. Step 3 of [[Start Here]] has the detail.
+
+## All pages
+
+Getting started
+
+- [[Start Here]] — account, access, GitHub Education
+- [[Your First Edit]] — change something on the live site, click by click
+- [[Markdown Basics]] — the formatting you need, plus frontmatter
+
+Everyday editing
+
+- [[Adding News]] — write a news post
+- [[Adding Events]] — add an event and a calendar entry
+- [[Adding Images]] — upload and reference pictures
+- [[When Things Go Wrong]] — read the errors, undo a change
+
+Working on your own machine
+
+- [[Editing in VS Code]] — clone the site, edit and commit without the command line
+- [[Using GitHub Copilot]] — AI assistance, and how to declare it
+- [[Branches and Pull Requests]] — the safer way to make larger changes
+- [[Running the Site Locally]] — build and preview before you publish
+
+Reference
+
+- [[Site Architecture]] — repository layout, collections, layouts, data files
+- [[Site Features]] — gallery, FAQ, chat, pulse, soundscape, partner feeds
+- [[Directory]] — people, institutions, projects, roles, the nightly sync
+- [[Tags and Keywords]] — keeping research tags consistent
+- [[Work Package Pages]] — public and internal work package pages
+- [[Page Metadata]] — the "About the page" footer block
+- [[Adaptive Content]] — reading levels and stretchtext
+- [[Search]] — the search index and interface
+- [[Deployment]] — what runs when, and where it publishes
+- [[Scripts and Automation]] — the Python automation
+- [[Maintaining the Page]] — the maintenance runbook
+
+Background
+
+- [[Web Philosophy]] — why the site works this way
 - [[Student Development]] — student frontend themes and backend projects
-- [[Scripts and Automation]] — Python/Ruby helper scripts
-- [[Search]] — search index and UI
-- [[Deployment]] — GitHub Actions and GitHub Pages
-- [[Maintaining the Page]] — day-to-day checklist and validation
 
-## Quick reference — content types
+## Where content lives
 
-Paths below are under `site/` in the repository. Published URLs omit the `site/` prefix.
+Paths are relative to `site/` in the repository. Published addresses drop the `site/` prefix.
 
-| Content | Source | Published URL | Layout |
+| Content | Source | Published at | Layout |
 | --- | --- | --- | --- |
+| Pages | `**/index.md` | Follows the folder path | `page` or `default` |
 | Events | `_events/*.md` | `/events/{slug}/` | `event` |
-| News | `_news/*.md` | `/news/{slug}/` | `default` or `page` |
-| Work packages (public) | `wp1/` … `wp7/` | `/wp1/` … `/wp7/` | `page` |
-| Work packages (internal) | `internal/wp1/` … | `/internal/wp1/` … | `internal` |
+| News | `_news/*.md` | `/news/{slug}/` | `default` |
+| Work packages | `wp1/` … `wp7/` | `/wp1/` … `/wp7/` | `page` |
+| Work packages, internal | `internal/wp1/` … | `/internal/wp1/` … | `internal` |
 | People | `_directory/people/{slug}/` | `/people/{slug}/` | `person` |
 | Institutions | `_directory/institutions/{slug}/` | `/institutions/{slug}/` | `page` |
 | Projects | `_directory/projects/{slug}/` | `/projects/{slug}/` | `page` |
-| General pages | `**/index.md` | follows folder path | `page` or `default` |
 | Vacancies | `vacancies/index.md` | `/vacancies/` | `page` |
-| Results | `results/index.md` + `_data/mishmash_results.yml` | `/results/` | `page` |
-| People network | `people/network/index.html` | `/people/network/` | `default` |
+| Results | `results/index.md` and `_data/mishmash_results.yml` | `/results/` | `page` |
 
-Legacy `/directory/people/…` and `/directory/institutions/…` URLs redirect via `redirect_from` in front matter.
+Older `/directory/people/…` and `/directory/institutions/…` addresses redirect, through `redirect_from` in the frontmatter.
 
-## Directory scale (approx.)
+## Scale
 
-| Type | Count | Notes |
-| --- | --- | --- |
-| People | 117 | Includes board, council, WP leaders, members, associates |
-| Institutions | 36 | Partner universities, libraries, industry |
-| Projects | 22 | MishMash and related research projects |
+As of August 2026, the directory holds roughly 170 people, 40 institutions and 38 projects, alongside about 45 events. The people and project figures change on their own, since the nightly sync adds entries.
 
 ## Languages
 
-- English — default, site root (`/about/`, `/events/`, …)
-- Norwegian (Bokmål) — `site/no/…` with `lang: nb` and `translation_url` links
-- UI strings — `site/_data/translations.yml`
+- English is the default, at the root: `/about/`, `/events/` and so on
+- Norwegian bokmål lives under `site/no/…`, with `lang: nb` and `translation_url` linking the two
+- Interface strings for both are in `site/_data/translations.yml`
 
-## Key automation
+## Automation in one paragraph
 
-- Deploy: merge to `main` → GitHub Pages
-- Nightly sync: NVA people enrich → results sync → reciprocity fix → tag merge → validation (see [[Directory]] and [[Deployment]])
-- Directory validation: `python3 scripts/validate_directory.py` (errors block CI; warnings are advisory)
-- Tag normalisation: `python3 scripts/merge_tags.py` (see [[Tags and Keywords]]; runs nightly after NVA sync)
+Merging to `main` publishes the site. Every night at 05:00 UTC a workflow refreshes people and publications from the national research archive and ORCID, resolves Wikidata identifiers, repairs cross-links, normalises tags, regenerates the bubble artwork, validates the directory, and commits whatever changed. Directory validation and a set of quality checks also run on every pull request. See [[Deployment]].

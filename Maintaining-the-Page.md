@@ -1,4 +1,6 @@
-Day-to-day maintenance runbook for mishmash.no.
+Day-to-day maintenance runbook for mishmash.no. This page assumes you work locally and know the stack.
+
+If you are new, start at [[Start Here]] instead. For getting the site running on your own machine, see [[Running the Site Locally]].
 
 ## Stack
 
@@ -22,6 +24,8 @@ python3 -m venv venv && source venv/bin/activate
 pip install -r scripts/requirements.txt
 ```
 
+Full instructions, including installing Ruby: [[Running the Site Locally]].
+
 ## Content map
 
 | What | Where |
@@ -31,9 +35,9 @@ pip install -r scripts/requirements.txt
 | Work packages | `site/wp1/` … `site/wp7/`, `site/internal/wp*/` |
 | Events | `site/_events/` |
 | News | `site/_news/` |
-| People | `site/_directory/people/` (117 entries) |
-| Institutions | `site/_directory/institutions/` (36 entries) |
-| Projects | `site/_directory/projects/` (22 entries) |
+| People | `site/_directory/people/` (~170 entries) |
+| Institutions | `site/_directory/institutions/` (40 entries) |
+| Projects | `site/_directory/projects/` (38 entries) |
 | Vacancies | `site/vacancies/index.md` |
 | Results data | `site/_data/mishmash_results.yml` |
 | WP leader list | `site/_data/work_packages.yml` |
@@ -42,11 +46,14 @@ pip install -r scripts/requirements.txt
 
 ## Routine checklist
 
-1. Branch from `main`
-2. Edit the right collection or data file
-3. Build and validate locally
-4. Open PR, wait for Web Quality Checks
-5. Merge and confirm Pages deployment
+1. Pull `main`, since the nightly sync commits to it
+2. Branch from `main`
+3. Edit the right collection or data file
+4. Build and validate locally
+5. Open a pull request, wait for Web Quality Checks
+6. Merge and confirm the Pages deployment
+
+Small text fixes can go straight to `main`; the checks do not gate a direct push. See [[Branches and Pull Requests]].
 
 ## Local quality checks
 
@@ -70,18 +77,21 @@ npx --yes pa11y-ci@3 --config .pa11yci.json
 
 The nightly workflow (05:00 UTC) runs in order:
 
-1. `enrich_directory_from_nva.py` — refresh people from NVA/ORCID
+1. `enrich_directory_from_nva.py` — refresh people from NVA and ORCID
 2. `sync_results_from_nva.py` — update `mishmash_results.yml`
-3. `sync_directory_reciprocity.py` — fix bidirectional cross-links
-4. `merge_tags.py` — apply `config/tag_merge_map.yml`
-5. `validate_directory.py` — sanity check
-6. Commit and push to `main` if anything changed
+3. `sync_wikidata.py` — resolve Wikidata identifiers and institution facts
+4. `sync_directory_reciprocity.py` — fix bidirectional cross-links
+5. `merge_tags.py` — apply `config/tag_merge_map.yml`
+6. `generate_daily_bubbles.py` — regenerate the daily bubble artwork
+7. `validate_directory.py` — sanity check
+8. Commit and push to `main` if anything changed
 
 To run the same steps locally:
 
 ```bash
 python3 scripts/enrich_directory_from_nva.py --discover-nva --discover-nva-loose --max-works 10
 python3 scripts/sync_results_from_nva.py
+python3 scripts/sync_wikidata.py
 python3 scripts/sync_directory_reciprocity.py
 python3 scripts/merge_tags.py
 python3 scripts/validate_directory.py
@@ -97,12 +107,12 @@ python3 scripts/merge_tags.py --dry-run
 ## Directory conventions
 
 - Use slug references in cross-link lists, not `/people/…` paths
-- Use canonical roles (`Member`, `Work package leader`, `Board member`, …) — see [[Directory]]
+- Use canonical roles, which are Title Case: `Member`, `Work Package Leader`, `Board Member`, … — see [[Directory]]
 - WP leaders must appear in both `site/_data/work_packages.yml` and person `roles`
 
 ## Password-protected internal pages
 
-Internal WP pages use `internal_password_hash` in root `_config.yml`.
+Internal pages use `internal_password_hash` in the root `_config.yml`. The default password is recorded in a comment there.
 
 Rotate password:
 
@@ -125,4 +135,4 @@ Replace the hash value and redeploy.
 
 - Repo: [CONTRIBUTING.md](https://github.com/MishMash-Norway/mishmash-web/blob/main/CONTRIBUTING.md)
 - Scripts: [scripts/README.md](https://github.com/MishMash-Norway/mishmash-web/blob/main/scripts/README.md)
-- [[Directory]], [[Tags and Keywords]], [[Scripts and Automation]]
+- [[Directory]], [[Tags and Keywords]], [[Scripts and Automation]], [[Deployment]], [[Site Features]]

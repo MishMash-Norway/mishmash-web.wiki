@@ -20,19 +20,27 @@ Paths default to `site/` (see `scripts/repo_paths.py`). Full details: [scripts/R
 | `sync_directory_reciprocity.py` | Fix reciprocity in directory cross-links; normalise path-style slug lists |
 | `import_directory_survey_csv.py` | Import survey CSV into directory entries |
 | `merge_tags.py` | Merge similar tags using `config/tag_merge_map.yml` |
+| `tag_merge.py` | The merge logic used by `merge_tags.py` |
+| `sync_wikidata.py` | Resolve Wikidata identifiers and pull institution facts |
+| `generate_directory_entries.py` | Create directory entries in bulk |
+| `import_people_from_xlsx.py`, `import_people_from_xlsx_all.py` | Import people from spreadsheets |
+| `institution_short_names.py` | Derive institution short names |
+| `directory_io.py`, `repo_paths.py` | Shared helpers — import these rather than reimplementing paths |
 
 ### Nightly CI
 
-`.github/workflows/enrich-directory-people.yml` runs daily (05:00 UTC) and may push to `main`:
+`.github/workflows/enrich-directory-people.yml` runs daily at 05:00 UTC and may push to `main`:
 
 1. `enrich_directory_from_nva.py --discover-nva --discover-nva-loose --max-works 10`
 2. `sync_results_from_nva.py`
-3. `sync_directory_reciprocity.py`
-4. `merge_tags.py`
-5. `validate_directory.py`
-6. Commit changes under `site/_directory/`, `site/_data/`, and `site/assets/images/portraits/`
+3. `sync_wikidata.py`
+4. `sync_directory_reciprocity.py`
+5. `merge_tags.py`
+6. `generate_daily_bubbles.py`
+7. `validate_directory.py`
+8. Commit changes under `site/_directory/`, `site/_data/` and `site/assets/images/`
 
-NVA credentials: `config/README.md` — never commit JSON credential files. GitHub Actions uses repository secrets `NVA_CLIENT_ID` and `NVA_CLIENT_SECRET`.
+NVA credentials: `config/README.md` — never commit credential files. GitHub Actions uses the repository secrets `NVA_CLIENT_ID` and `NVA_CLIENT_SECRET`.
 
 ### Enrich behaviour highlights
 
@@ -56,7 +64,10 @@ NVA credentials: `config/README.md` — never commit JSON credential files. GitH
 | `sync_institution_wikipedia.py` | Wikipedia summaries for institutions |
 | `sync_institution_websites.py` | Institution website URLs |
 | `sync_institution_summaries.py` | Sync institution summary text |
-| `link_institution_logos.py` / `download_partner_logos.py` | Logo assets |
+| `link_institution_logos.py`, `download_partner_logos.py` | Logo assets |
+| `retry_failed_logos.py`, `cleanup_partner_logos.py` | Repair and tidy logo downloads |
+| `find_institutional_websites.py` | Locate institution websites |
+| `fetch_partner_og_data.py` | Fetch link preview data from partner sites |
 
 ## Images and assets
 
@@ -68,6 +79,9 @@ NVA credentials: `config/README.md` — never commit JSON credential files. GitH
 | `combine_image_slices.py` | Combine two images side by side |
 | `make_qr_code.py` | QR codes for internal pages |
 | `generate_bubble_gifs.sh` | Animated bubble logo variants |
+| `generate_daily_bubbles.py` | Daily bubble artwork, run by the nightly sync |
+| `make_drawings_of_portraits.py` | Drawing-style portrait variants |
+| `svg_to_ico.py`, `find_svg_ico.py` | Favicon generation |
 
 ## Chat / knowledge base
 
@@ -75,15 +89,50 @@ NVA credentials: `config/README.md` — never commit JSON credential files. GitH
 | --- | --- |
 | `build_knowledge_base.py` | Build JSON knowledge base for the AI chat interface |
 
+## Site metadata and quality
+
+| Script | Purpose |
+| --- | --- |
+| `generate_page_git_meta.py` | Last-edited dates from Git history → `site/_data/page_git_meta.yml`. Runs at deploy. See [[Page Metadata]] |
+| `generate_ai_colophon_stats.py` | AI contribution statistics → `site/_data/ai_colophon.yml`. Runs at deploy |
+| `check_readability.py` | LIX readability per reading level. Runs non-blocking in CI. See [[Adaptive Content]] |
+| `nva_result_types.py`, `nva_publication_contributors.py` | Shared NVA parsing helpers |
+
+## The `ui` theme switcher
+
+`scripts/ui` is a shell script, not Python:
+
+```bash
+./scripts/ui list
+./scripts/ui new group-a
+./scripts/ui serve techy
+./scripts/ui build artsy --baseurl /ui/artsy
+```
+
+The deploy workflow uses `list` and `build` to publish every theme at `/ui/<name>/`. See [[Student Development]].
+
 ## Tests
+
+Test files sit next to the scripts they cover, named `test_*.py`. Run one directly:
 
 ```bash
 python3 scripts/test_tag_merge.py
 python3 scripts/test_directory_sync.py
+python3 scripts/test_check_readability.py
+python3 scripts/test_sync_wikidata.py
+python3 scripts/test_page_git_meta.py
+python3 scripts/test_generate_ai_colophon_stats.py
 python3 scripts/test_nva_result_types.py
+python3 scripts/test_nva_selected_works.py
+python3 scripts/test_nva_enrich_person.py
+python3 scripts/test_nva_other_projects.py
+python3 scripts/test_nva_name_search.py
 python3 scripts/test_nva_publication_contributors.py
+python3 scripts/test_orcid_work_types.py
 python3 scripts/test_nva_api_auth.py   # requires NVA credentials
 ```
+
+New scripts should come with a `test_*.py` alongside them.
 
 ## Config files
 
