@@ -4,6 +4,8 @@ Events have more settings than news posts, mostly because of dates and times. Wo
 
 If you have not made an edit before, do [[Your First Edit]] first.
 
+If you use AI assistance, read the repository's [CONTENT_HANDOVER.yml](https://github.com/MishMash-Norway/mishmash-web/blob/main/CONTENT_HANDOVER.yml) before writing. It covers the shared style, MeshUp activity rules, partner-event routing, date and timezone conventions, and validation steps.
+
 ## The quick recipe
 
 1. Go to [`site/_events/`](https://github.com/MishMash-Norway/mishmash-web/tree/main/site/_events) in the repository.

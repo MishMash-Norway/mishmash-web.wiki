@@ -2,6 +2,8 @@ The directory is a Jekyll collection recording people, institutions, and project
 
 Current scale: roughly 170 people, 40 institutions and 38 projects (August 2026). The people and project counts grow on their own, since the nightly sync adds entries.
 
+For AI-assisted directory work, use the repository's [CONTENT_HANDOVER.yml](https://github.com/MishMash-Norway/mishmash-web/blob/main/CONTENT_HANDOVER.yml). It records the person-entry fields, slug and cross-link rules, fields overwritten by the nightly NVA/ORCID sync, and the relevant validation commands.
+
 ## Structure
 
 ```

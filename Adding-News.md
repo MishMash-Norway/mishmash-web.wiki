@@ -2,6 +2,8 @@ A news post is a Markdown file in `site/_news/`. It becomes a page at `/news/{sl
 
 If you have not made an edit before, do [[Your First Edit]] first. This page assumes you know how to edit a file in the browser and commit it.
 
+If you use AI assistance, read the repository's [CONTENT_HANDOVER.yml](https://github.com/MishMash-Norway/mishmash-web/blob/main/CONTENT_HANDOVER.yml) before writing. It defines the shared style: clear British English, active voice, short sentences, no em dashes or inline bold, and language that works first for a broad interdisciplinary audience.
+
 ## The quick recipe
 
 1. Go to [`site/_news/`](https://github.com/MishMash-Norway/mishmash-web/tree/main/site/_news) in the repository.
