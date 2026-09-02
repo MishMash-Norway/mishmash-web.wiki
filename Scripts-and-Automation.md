@@ -14,7 +14,9 @@ Paths default to `site/` (see `scripts/repo_paths.py`). Full details: [scripts/R
 | --- | --- |
 | `enrich_directory_from_nva.py` | Refresh people from NVA/ORCID (affiliation, tags, bio, publications, portrait, other projects) |
 | `sync_results_from_nva.py` | Sync MishMash publications to `site/_data/mishmash_results.yml` |
-| `fill_missing_nva_orcid.py` | Add missing `urls.nva` / `urls.orcid` only |
+| `fill_missing_nva_orcid.py` | Add missing `urls.nva` / `urls.orcid` from NVA only |
+| `discover_orcid_public_search.py` | Fill remaining missing `urls.orcid` via the public ORCID search API, only when institution history matches |
+| `assign_wps_from_mailing_lists.py` | Tag people with `wps` (WP1-WP7) from sympa mailing list dumps |
 | `validate_directory.py` | Validate directory entries, roles, and bidirectional cross-links |
 | `generate_directory_governance.py` | Generate people/institutions from board, council, WP leaders |
 | `sync_directory_reciprocity.py` | Fix reciprocity in directory cross-links; normalise path-style slug lists |

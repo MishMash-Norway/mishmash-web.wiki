@@ -171,6 +171,13 @@ python3 scripts/enrich_directory_from_nva.py --discover-nva --discover-nva-loose
 python3 scripts/enrich_directory_from_nva.py --slug some-person --dry-run
 ```
 
+`scripts/fill_missing_nva_orcid.py` fills `urls.nva` / `urls.orcid` for people who have neither, but it can only find an ORCID iD if it is already linked from an NVA profile. For people with no NVA profile, or an NVA profile without an ORCID identifier, run `scripts/discover_orcid_public_search.py`, which queries the public ORCID registry directly and only fills `urls.orcid` when a candidate's ORCID employment history overlaps the person's known institution or department. Ambiguous or unverifiable candidates are printed for manual review rather than applied.
+
+```bash
+python3 scripts/fill_missing_nva_orcid.py --discover-nva-loose
+python3 scripts/discover_orcid_public_search.py --dry-run
+```
+
 ## Governance generation
 
 Board, council, and WP leader lists can seed directory entries from organisation pages:
@@ -180,6 +187,19 @@ python3 scripts/generate_directory_governance.py
 ```
 
 The canonical WP leader membership list lives in `site/_data/work_packages.yml` (21 members across WP1–WP7).
+
+## Work package membership from mailing lists
+
+The `wps` field on a person entry (e.g. `wps: [WP1, WP3]`) records which work packages someone belongs to. This is separate from the `Work Package Leader` role and from `work_packages.yml`, which only track the 21 leaders.
+
+MishMash's WP1-WP7 sympa mailing lists are the closest thing to a source of truth for general WP membership. Export each list from sympa as `wp{N}@mishmash.no.txt` (one `email<TAB>Name` per line) into a folder such as `temp/` (gitignored), then run:
+
+```bash
+python3 scripts/assign_wps_from_mailing_lists.py --dumps-dir temp --dry-run
+python3 scripts/assign_wps_from_mailing_lists.py --dumps-dir temp
+```
+
+This matches each mailing list member to a person entry by normalised name, slug, or email local-part, and merges the matching `WPN` tag into `wps` (no duplicates). Entries that cannot be matched are printed as unmatched, since they're either not yet in the directory (worth contacting to fill in the directory survey) or matched under a sufficiently different name/nickname that manual review is needed.
 
 ## Validation
 
