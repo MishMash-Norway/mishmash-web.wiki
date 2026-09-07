@@ -48,13 +48,14 @@ NVA credentials: `config/README.md` — never commit credential files. GitHub Ac
 - `name` and `title` — never overwritten by sync
 - A failed NVA fetch skips the person (no ORCID fallback); expired access tokens are refreshed mid-run
 
-## Event fetching
+## Events and partner data
 
 | Script | Purpose |
 | --- | --- |
-| `fetch_uio_events.py` | Scrape UiO/Ritmo event pages → `site/_events/` |
-| `fetch_rss_to_events.py` | RSS feed → event Markdown |
-| `fetch_partner_ai_events.py` | Crawl partner sites → `site/_data/partner_events.yml` |
+| `import_meshups_from_xlsx.py` | MeshUp schedule spreadsheet → `site/_events/` (preview by default, `--write` to apply) |
+| `fetch_partner_og_data.py` | Fill `og_title`/`og_description`/`og_image` for hand-entered `site/_data/partner_events.yml` entries |
+
+Events and partner events are otherwise written by hand — see [[Adding Events]].
 
 ## Institution helpers
 
@@ -81,7 +82,7 @@ NVA credentials: `config/README.md` — never commit credential files. GitHub Ac
 
 | Script | Purpose |
 | --- | --- |
-| `build_knowledge_base.py` | Build JSON knowledge base for the AI chat interface |
+| `build_knowledge_base.py` | Build `site/chat/knowledge.json` for the chat page. Runs at every deploy (`pages.yml`) |
 
 ## Site metadata and quality
 

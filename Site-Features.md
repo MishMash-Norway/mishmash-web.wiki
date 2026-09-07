@@ -54,7 +54,7 @@ Filters for board, council, members and work package leaders. Tag display groups
 
 The model runs entirely in the visitor's browser through WebLLM, so nothing is sent to a server. It is downloaded once and cached. Visitors choose between several small models.
 
-The knowledge base is `site/chat/knowledge.json`, around a megabyte, built by `scripts/build_knowledge_base.py` from pages, news, events and the directory. Extra documents can be added by putting Markdown or text files in `site/chat/docs/` and rebuilding.
+The knowledge base is `site/chat/knowledge.json`, around a megabyte, built by `scripts/build_knowledge_base.py` from pages, news, events and the directory, and rebuilt automatically at every deploy. Extra documents can be added by putting Markdown or text files in `site/chat/docs/` and rebuilding.
 
 This is a prototype rather than a supported feature.
 
