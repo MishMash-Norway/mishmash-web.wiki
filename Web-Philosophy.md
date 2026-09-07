@@ -9,8 +9,8 @@ Current sources:
 | Source | What we pull | How |
 | --- | --- | --- |
 | [NVA](https://nva.sikt.no/) (Norwegian National Research Archive) | Publications/results, person data, projects, affiliations | Nightly sync (`scripts/enrich_directory_from_nva.py`, `scripts/sync_results_from_nva.py`) |
-| [ORCID](https://orcid.org/) | Person identifiers and works when NVA is missing | `scripts/fill_missing_nva_orcid.py` |
-| [Wikipedia](https://en.wikipedia.org/) | Institution summaries | `scripts/sync_institution_wikipedia.py` |
+| [ORCID](https://orcid.org/) | Person identifiers and works when NVA is missing | `scripts/enrich_directory_from_nva.py`, `scripts/discover_orcid_public_search.py` |
+| [Wikipedia](https://en.wikipedia.org/) | Institution summaries | `scripts/sync_institution_summaries.py`, `scripts/sync_wikidata.py` |
 | Partner RSS/web | Partner news and events | `scripts/fetch_rss_to_events.py`, `scripts/fetch_partner_ai_events.py` |
 
 Where this is heading — Wikidata and Wikimedia:

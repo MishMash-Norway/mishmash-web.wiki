@@ -12,20 +12,16 @@ Paths default to `site/` (see `scripts/repo_paths.py`). Full details: [scripts/R
 
 | Script | Purpose |
 | --- | --- |
-| `enrich_directory_from_nva.py` | Refresh people from NVA/ORCID (affiliation, tags, bio, publications, portrait, other projects) |
+| `enrich_directory_from_nva.py` | Refresh people from NVA/ORCID (affiliation, tags, bio, publications, portrait, other projects). NVA is authoritative; ORCID only for people without an NVA profile. Also discovers missing `urls.nva` (`--discover-nva`) |
 | `sync_results_from_nva.py` | Sync MishMash publications to `site/_data/mishmash_results.yml` |
-| `fill_missing_nva_orcid.py` | Add missing `urls.nva` / `urls.orcid` from NVA only |
 | `discover_orcid_public_search.py` | Fill remaining missing `urls.orcid` via the public ORCID search API, only when institution history matches |
 | `assign_wps_from_mailing_lists.py` | Tag people with `wps` (WP1-WP7) from sympa mailing list dumps |
 | `validate_directory.py` | Validate directory entries, roles, and bidirectional cross-links |
-| `generate_directory_governance.py` | Generate people/institutions from board, council, WP leaders |
 | `sync_directory_reciprocity.py` | Fix reciprocity in directory cross-links; normalise path-style slug lists |
-| `import_directory_survey_csv.py` | Legacy survey importer — **do not run**; kept only for two helpers used by `assign_wps_from_mailing_lists.py`. See scripts/README.md |
 | `merge_tags.py` | Merge similar tags using `config/tag_merge_map.yml` |
 | `tag_merge.py` | The merge logic used by `merge_tags.py` |
 | `sync_wikidata.py` | Resolve Wikidata identifiers and pull institution facts |
-| `generate_directory_entries.py` | Create directory entries in bulk |
-| `import_people_from_xlsx.py` (+ `import_people_xlsx_common.py`, `import_people_from_xlsx_all.py` wrapper) | Import people from the participation-form and directory-form XLSX exports: consent filter, URLs, work packages, position, department, institution (resolved via institution aliases), tags. `--dry-run` first. See [[Directory]] |
+| `import_people_from_xlsx.py` (+ `import_people_xlsx_common.py`) | Import people from the participation-form and directory-form XLSX exports: consent filter, URLs, work packages, position, department, institution (resolved via institution aliases), tags. `--dry-run` first. See [[Directory]] |
 | `institution_short_names.py` | Derive institution short names |
 | `directory_io.py`, `repo_paths.py` | Shared helpers — import these rather than reimplementing paths |
 
@@ -50,6 +46,7 @@ NVA credentials: `config/README.md` — never commit credential files. GitHub Ac
 - Selected works — excludes lectures, media, and works where the person is NVA role Supervisor
 - Other projects — active NVA projects only (ended projects filtered out)
 - `name` and `title` — never overwritten by sync
+- A failed NVA fetch skips the person (no ORCID fallback); expired access tokens are refreshed mid-run
 
 ## Event fetching
 
@@ -63,12 +60,9 @@ NVA credentials: `config/README.md` — never commit credential files. GitHub Ac
 
 | Script | Purpose |
 | --- | --- |
-| `sync_institution_wikipedia.py` | Wikipedia summaries for institutions |
-| `sync_institution_websites.py` | Institution website URLs |
-| `sync_institution_summaries.py` | Sync institution summary text |
-| `link_institution_logos.py`, `download_partner_logos.py` | Logo assets |
-| `retry_failed_logos.py`, `cleanup_partner_logos.py` | Repair and tidy logo downloads |
-| `find_institutional_websites.py` | Locate institution websites |
+| `sync_institution_summaries.py` | Fill empty institution summaries from the Wikipedia article in `urls.wikipedia` |
+| `link_institution_logos.py` | Copy a partner logo into `site/images/institutions/` and link it from the institution entry |
+| `cleanup_partner_logos.py` | Tidy logo filenames in `assets/images/logos/partners/` |
 | `fetch_partner_og_data.py` | Fetch link preview data from partner sites |
 
 ## Images and assets
@@ -76,14 +70,12 @@ NVA credentials: `config/README.md` — never commit credential files. GitHub Ac
 | Script | Purpose |
 | --- | --- |
 | `make_portraits_transparent.py` | Remove portrait backgrounds |
-| `convert_portraits_to_greyscale.py` | Greyscale portraits |
 | `compress_large_portraits.py` | Compress oversized portraits |
 | `combine_image_slices.py` | Combine two images side by side |
 | `make_qr_code.py` | QR codes for internal pages |
 | `generate_bubble_gifs.sh` | Animated bubble logo variants |
 | `generate_daily_bubbles.py` | Daily bubble artwork, run by the nightly sync |
-| `make_drawings_of_portraits.py` | Drawing-style portrait variants |
-| `svg_to_ico.py`, `find_svg_ico.py` | Favicon generation |
+| `svg_to_ico.py` | Favicon generation |
 
 ## Chat / knowledge base
 
@@ -115,7 +107,7 @@ The deploy workflow uses `list` and `build` to publish every theme at `/ui/<name
 
 ## Tests
 
-Test files sit next to the scripts they cover, named `test_*.py`. Run one directly:
+Test files sit next to the scripts they cover, named `test_*.py`. The Web Quality Checks workflow runs all of them (except the credential check) on every push. Run one directly:
 
 ```bash
 python3 scripts/test_tag_merge.py

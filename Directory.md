@@ -171,22 +171,15 @@ python3 scripts/enrich_directory_from_nva.py --discover-nva --discover-nva-loose
 python3 scripts/enrich_directory_from_nva.py --slug some-person --dry-run
 ```
 
-`scripts/fill_missing_nva_orcid.py` fills `urls.nva` / `urls.orcid` for people who have neither, but it can only find an ORCID iD if it is already linked from an NVA profile. For people with no NVA profile, or an NVA profile without an ORCID identifier, run `scripts/discover_orcid_public_search.py`, which queries the public ORCID registry directly and only fills `urls.orcid` when a candidate's ORCID employment history overlaps the person's known institution or department. Ambiguous or unverifiable candidates are printed for manual review rather than applied.
+The nightly enrich run discovers missing `urls.nva` by name and institution (`--discover-nva`) and copies the ORCID iD linked from the NVA profile. For people with no NVA profile, or an NVA profile without an ORCID identifier, run `scripts/discover_orcid_public_search.py`, which queries the public ORCID registry directly and only fills `urls.orcid` when a candidate's ORCID employment history overlaps the person's known institution or department. Ambiguous or unverifiable candidates are printed for manual review rather than applied.
 
 ```bash
-python3 scripts/fill_missing_nva_orcid.py --discover-nva-loose
 python3 scripts/discover_orcid_public_search.py --dry-run
 ```
 
-## Governance generation
+## Governance roles and WP leaders
 
-Board, council, and WP leader lists can seed directory entries from organisation pages:
-
-```bash
-python3 scripts/generate_directory_governance.py
-```
-
-The canonical WP leader membership list lives in `site/_data/work_packages.yml` (21 members across WP1–WP7).
+Board, council and WP-leader roles are maintained by hand in each person's `roles`. The canonical WP leader list lives in `site/_data/work_packages.yml` (21 members across WP1–WP7); the validator warns when a listed leader lacks the `Work Package Leader` role.
 
 ## Adding people from the participation form
 

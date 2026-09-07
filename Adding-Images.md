@@ -63,7 +63,7 @@ Use `.jpg` for photographs, `.png` for screenshots and anything with sharp edges
 
 Resize before uploading. Around 1920 pixels on the long edge is plenty for a full-width photograph, and 1000 is plenty for anything inline. The repository is public and cloned by students; a folder of ten-megabyte camera originals makes that slow for everyone, permanently, because Git keeps every version forever.
 
-There are helper scripts for bulk work — compressing oversized portraits, converting to greyscale, removing backgrounds. See [[Scripts and Automation]].
+There are helper scripts for bulk work — compressing oversized portraits (`compress_large_portraits.py`) and cropping them square with a size cap (`make_portraits_transparent.py`). See [[Scripts and Automation]].
 
 ## Permission to publish
 
