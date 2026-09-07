@@ -188,6 +188,29 @@ python3 scripts/generate_directory_governance.py
 
 The canonical WP leader membership list lives in `site/_data/work_packages.yml` (21 members across WP1–WP7).
 
+## Adding people from the participation form
+
+People join MishMash through the participation form (a Nettskjema). Export it as XLSX into `temp/` (gitignored) and run the importer with a dry run first:
+
+```bash
+python3 scripts/import_people_from_xlsx.py --xlsx temp/data-….xlsx --dry-run
+python3 scripts/import_people_from_xlsx.py --xlsx temp/data-….xlsx
+python3 scripts/sync_directory_reciprocity.py
+python3 scripts/validate_directory.py
+```
+
+Rules the importer enforces:
+
+- Only rows answering **Yes** to "Do you want to be added to the MishMash directory?" are imported. Rows without an answer (submitted before the question existed, spring 2026) are skipped and need a follow-up with the person.
+- New entries are created from `people/_template/` with `published: false`. Review them (position, department, tags, institution), then set `published: true`.
+- Existing entries are matched by slug or by `aliases`; URLs are filled, `wps` merged, and only *empty* position/department/institution/tags are filled. `roles` and the bio are never touched.
+- `institution` must be a slug. The importer matches the submitted institution name against `name`, `short_name`, `slug` and `aliases` of the institution entries and warns about anything it cannot resolve. Create the institution (copy `institutions/_template/`, fill `name`, `short_name`, `country`, `city`, `urls.website`) or add the spelling to an existing entry's `aliases`, then re-run — re-running is safe.
+- People with `urls.nva` get position, department, institution, tags and summary overwritten by the nightly NVA sync. Lasting fixes for them belong in NVA.
+
+Also make sure `wps` is set: the WP pages list every person whose `wps` contains the label, or who takes part in a seed-funding project tagged with it (`_includes/wp-directory-list.html`). WP leaders come from `site/_data/work_packages.yml` and are listed separately.
+
+Full script-by-script field ownership: [scripts/README.md](https://github.com/MishMash-Norway/mishmash-web/blob/main/scripts/README.md#adding-people-how-the-scripts-fit-together).
+
 ## Work package membership from mailing lists
 
 The `wps` field on a person entry (e.g. `wps: [WP1, WP3]`) records which work packages someone belongs to. This is separate from the `Work Package Leader` role and from `work_packages.yml`, which only track the 21 leaders.
@@ -239,4 +262,4 @@ Directory entries are indexed in `site/search.json` with `type` values `person`,
 
 ## Slug rules
 
-Lowercase ASCII letters, digits, and hyphens only. Norwegian characters: æ→ae, ø→oe, å→aa.
+Lowercase ASCII letters, digits, and hyphens only, as produced by `slugify()` in `scripts/import_people_xlsx_common.py`: accents are stripped and æ→ae, ø→o, å→a (so *Løken* becomes `loken`, *Årstein* becomes `arstein`). Existing slugs follow this rule; do not introduce `oe`/`aa` variants, which would create duplicate entries.

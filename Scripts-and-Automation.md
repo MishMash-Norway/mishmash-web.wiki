@@ -20,12 +20,12 @@ Paths default to `site/` (see `scripts/repo_paths.py`). Full details: [scripts/R
 | `validate_directory.py` | Validate directory entries, roles, and bidirectional cross-links |
 | `generate_directory_governance.py` | Generate people/institutions from board, council, WP leaders |
 | `sync_directory_reciprocity.py` | Fix reciprocity in directory cross-links; normalise path-style slug lists |
-| `import_directory_survey_csv.py` | Import survey CSV into directory entries |
+| `import_directory_survey_csv.py` | Legacy survey importer — **do not run**; kept only for two helpers used by `assign_wps_from_mailing_lists.py`. See scripts/README.md |
 | `merge_tags.py` | Merge similar tags using `config/tag_merge_map.yml` |
 | `tag_merge.py` | The merge logic used by `merge_tags.py` |
 | `sync_wikidata.py` | Resolve Wikidata identifiers and pull institution facts |
 | `generate_directory_entries.py` | Create directory entries in bulk |
-| `import_people_from_xlsx.py`, `import_people_from_xlsx_all.py` | Import people from spreadsheets |
+| `import_people_from_xlsx.py` (+ `import_people_xlsx_common.py`, `import_people_from_xlsx_all.py` wrapper) | Import people from the participation-form and directory-form XLSX exports: consent filter, URLs, work packages, position, department, institution (resolved via institution aliases), tags. `--dry-run` first. See [[Directory]] |
 | `institution_short_names.py` | Derive institution short names |
 | `directory_io.py`, `repo_paths.py` | Shared helpers — import these rather than reimplementing paths |
 
@@ -120,6 +120,7 @@ Test files sit next to the scripts they cover, named `test_*.py`. Run one direct
 ```bash
 python3 scripts/test_tag_merge.py
 python3 scripts/test_directory_sync.py
+python3 scripts/test_import_people_xlsx.py
 python3 scripts/test_check_readability.py
 python3 scripts/test_sync_wikidata.py
 python3 scripts/test_page_git_meta.py

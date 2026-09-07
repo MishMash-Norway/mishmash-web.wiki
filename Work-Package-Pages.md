@@ -17,11 +17,15 @@ description: "One sentence, used in listings, search and link previews."
 
 The title contains a colon, so it must be in double quotes. See [[Markdown Basics]].
 
-Content is written in Markdown below. The page can include the `events_wp_pages.html` include to show WP-specific events:
+Content is written in Markdown below. Three includes pull in directory and event data:
 
 ```liquid
+{% include wp-directory-list.html wp="WP1" section="members" %}
+{% include wp-directory-list.html wp="WP1" section="projects" %}
 {% include events_wp_pages.html wp="WP1" %}
 ```
+
+The members list contains every published person whose `wps` field contains the label, plus everyone taking part in a seed-funding project tagged with it. The three WP leaders (from `site/_data/work_packages.yml`) are written by hand at the top of the page and skipped by the include. If someone is missing from a WP page, add the label to `wps` in their directory entry — see [[Directory]].
 
 ## Internal WP pages
 
