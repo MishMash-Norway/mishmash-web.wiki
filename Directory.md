@@ -140,10 +140,12 @@ permalink: /institutions/university-of-oslo/
 Many person fields are refreshed nightly from [NVA](https://nva.sikt.no/) (and ORCID as fallback) by `scripts/enrich_directory_from_nva.py`. GitHub Actions workflow: `.github/workflows/enrich-directory-people.yml`.
 
 Overwritten when `urls.nva` is set:
-- `position`, `department`, `institution`, `institutions`, `nva_affiliations` (active affiliations only)
+- `position`, `department`, `institution`, `institutions`, `nva_affiliations` (active affiliations only; **guest and visiting roles are ignored**)
 - `tags`, `search_keywords`, `summary`, `selected_works`, `other_projects`
 - `urls.institutional_website`, `urls.nva`, `urls.orcid`
 - `image` (portrait download)
+
+Guest and visiting affiliations (NVA role labels containing *guest*, *gjest*, or *visiting*) are courtesy affiliations, not real ones. The script filters them out before choosing the primary affiliation and the institution list, and it removes stale guest data written by earlier imports: the guest entry in `nva_affiliations`, the guest institution from `institutions` (and from `institution`), the guest `position`/`department` when no real position replaces them, and the person from the guest institution's `people` list (otherwise `sync_directory_reciprocity.py` would copy the institution straight back). A person whose only NVA affiliation is a guest role therefore ends up with an empty `position` and `institution`; add the real employer by hand if it is known, NVA will not overwrite it. Tests: `scripts/test_nva_guest_affiliations.py`.
 
 Preserved for manual curation:
 - `name`, `title`, `slug`
