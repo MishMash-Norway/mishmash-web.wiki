@@ -25,11 +25,11 @@ Each group builds a theme in `themes/<group-name>/` that *shadows* files in `sit
 ./scripts/ui list               # what exists
 ./scripts/ui new group-a        # scaffold your theme
 ./scripts/ui serve group-a      # run the site with your UI (livereload)
-./scripts/ui serve techy        # try the existing themes: example, techy, artsy, sfa
+./scripts/ui serve techy        # try the existing themes: bubbles, example, techy, artsy, sfa
 ./scripts/ui serve default --port 4001   # the original, side by side
 ```
 
-Your theme is published. The deploy workflow builds every theme it finds into `/ui/<name>/` and lists it on the [theme gallery](https://mishmash.no/ui/), described by an entry in `site/_data/ui_themes.yml`. Internal pages are stripped from the previews. The main site is unaffected by what you do in your theme folder.
+Your theme is published. The deploy workflow builds every theme it finds into `/ui/<name>/` and lists it on the [theme gallery](https://mishmash.no/ui/), described by an entry in `site/_data/ui_themes.yml`. Internal pages are stripped from the previews. The main site is unaffected by what you do in your theme folder. If the consortium adopts a theme, it is promoted into `site/` with `./scripts/ui promote <name>` and the outgoing look is kept as a theme; see [[Visual Identity and Theming]].
 
 Full guide: [themes/README.md](https://github.com/MishMash-Norway/mishmash-web/blob/main/themes/README.md) in the repository. If your theme overrides `_layouts/default.html`, keep the `page.adaptive` blocks so adaptive pages ([[Adaptive Content]]) keep working, and keep the `page-about.html` include so the provenance footer survives ([[Page Metadata]]).
 

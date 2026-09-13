@@ -16,6 +16,7 @@
 - Reference
   - [[Site Architecture]]
   - [[Site Features]]
+  - [[Visual Identity and Theming]]
   - [[Directory]]
   - [[Tags and Keywords]]
   - [[Work Package Pages]]

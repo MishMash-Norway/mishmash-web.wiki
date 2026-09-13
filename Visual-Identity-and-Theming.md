@@ -1,0 +1,52 @@
+The website adopted the MishMash visual identity on 13 September 2026: a stacked MISH/MASH wordmark, four pastel surface colours with a matched wordmark colour for each, and a condensed bold typeface. This page says where the identity lives in the repository, how to use it when you add or change something, and how the site's whole look can be swapped.
+
+The identity is shown publicly at [mishmash.no/about/brand/](https://mishmash.no/about/brand/) (Norwegian: [/no/about/brand/](https://mishmash.no/no/about/brand/)), with the rules and the logo files for download. The reference for developers and automated tools is [`BRAND.md`](https://github.com/MishMash-Norway/mishmash-web/blob/main/BRAND.md) in the repository.
+
+## Where the identity lives
+
+| What | Where |
+| --- | --- |
+| Design tokens (colours, pairings, tints, fonts) | `site/assets/css/brand.css` |
+| The styling built from the tokens: header, wordmark, navigation, headings, links, brand page | `site/assets/css/identity.css` |
+| Site-wide components (footer, event lists, search, results cards, …) | `site/assets/css/custom.css`, using the tokens |
+| The rolling wordmark in the header: random pauses, directions and stagger; static under reduced motion | `site/assets/js/wordmark.js` |
+| Fonts: Inter, Raleway and Roboto Condensed, self-hosted | `site/assets/fonts/`, declared in `site/assets/css/fonts.css` |
+| The wordmark as an inline SVG, used by the layout | `site/_includes/mm-wordmark.svg` |
+| Logo files: wordmarks, animated SVG, colourway tiles, favicon, social image | `site/assets/images/logo/` |
+| The bubbles (news and event thumbnails, placeholder portraits), recoloured | `site/assets/images/bubbles/` |
+| Header, section colour, favicon and social image | `site/_layouts/default.html` |
+| Tagline and the "Visual identity" menu label, both languages | `identity_tagline`, `nav_about_brand` in `site/_data/translations.yml` |
+| The brand page | `site/about/brand/index.md`, `site/no/about/brand/index.md` |
+| Regenerating the animated wordmark and derived images | `scripts/build_identity_logo.py` (only if the wordmark changes) |
+| Social and contact icons: green tile, ink outline glyph (Tabler Icons, MIT) | `site/assets/images/icons/catalogue/`, built by `scripts/build_icons.py` |
+
+## Using it
+
+- **Colours**: use the `--mm-*` custom properties from `brand.css`. Green, purple, blue and pink are surfaces; text on them is always ink. Never use the pastels as a text colour on white. The old purple/green/dark palette (`#A7A1F4`, `#C1F7AE`, `#363644`) is superseded; do not reintroduce it.
+- **Sections**: each part of the site has a surface colour, chosen in the layout and set as a class on `<body>`: green for the front page and general pages, purple for work packages, blue for news and events, pink for the directory. The wordmark takes the paired colour: black, green, yellow, red.
+- **Type**: headings, tagline and navigation use Roboto Condensed 700 (the open-licence web stand-in for Acumin Condensed Bold, which is print-only). Body text is Inter. All fonts are served from the repository; never add a remote font service.
+- **Logo**: use the files in `site/assets/images/logo/` unaltered. The animated SVG works as a plain `<img>` with a fixed loop; the header uses the inline mark with `wordmark.js`, which keeps rolling at random. Both show the static mark to readers who prefer reduced motion.
+- **Images without a photograph**: the bubbles remain the default placeholder for news and events (`/assets/images/bubbles/mishmash_bubbles_notext.svg`), now in the new colours.
+
+## Themes and previews
+
+Alternative looks live in `themes/<name>/` and are published as live previews at `mishmash.no/ui/<name>/`, listed at [mishmash.no/ui/](https://mishmash.no/ui/). A theme shadows files in `site/` at build time and never affects the main site by itself. How to build one: [[Student Development]] and `themes/README.md`.
+
+The look the site had from launch until September 2026 is kept as the `bubbles` theme: [mishmash.no/ui/bubbles/](https://mishmash.no/ui/bubbles/).
+
+## Swapping the main look
+
+The main site's look is whatever is in `site/`. To make a theme the main look:
+
+```bash
+./scripts/ui promote my-theme --keep-as look-2025
+```
+
+The command saves the current versions of every file the theme overrides as a new theme (`themes/look-2025/`, so the outgoing look stays browsable on `/ui/`), copies the theme's files into `site/`, removes `themes/my-theme/` (a copy left behind would drift from `site/`), strips the theme badge, and swaps the gallery entries in `site/_data/ui_themes.yml`. Keys in the theme's `_config.yml` are printed for you to merge by hand. It refuses to run with uncommitted changes under `site/` or `themes/`, so the swap is one clean commit. Then build, check ([[Running the Site Locally]]), and commit `site/`, `themes/` and `_config.yml` together.
+
+Promotion copies files; it does not edit content or recolour images. When the identity was adopted, the bubble, icon and cube images in `site/assets/images/` were recoloured to the new palette in the same change, with the originals kept in `themes/bubbles/`.
+
+## History
+
+- Launch to 13 September 2026: the bubbles look (gradient header, two overlapping bubbles as emblem), now `themes/bubbles/`.
+- 13 September 2026: the 2026 visual identity, designed by an external agency and delivered in August 2026, became the main look. It was first published as a preview theme, then promoted.

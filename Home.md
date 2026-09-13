@@ -45,6 +45,7 @@ Working on your own machine
 Reference
 
 - [[Site Architecture]] — repository layout, collections, layouts, data files
+- [[Visual Identity and Theming]] — the 2026 identity, where it lives, and how to swap the site's look
 - [[Site Features]] — gallery, FAQ, chat, pulse, soundscape, partner feeds
 - [[Directory]] — people, institutions, projects, roles, the nightly sync
 - [[Tags and Keywords]] — keeping research tags consistent

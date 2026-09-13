@@ -133,7 +133,7 @@ Around thirty reusable snippets. The ones you are most likely to meet:
 | `institution_locations.yml` | Map coordinates for institutions |
 | `wikidata_institutions.yml` | Institution facts pulled from Wikidata |
 | `gallery.yml` | Curated gallery entries |
-| `ui_themes.yml` | Student themes listed at `/ui/` |
+| `ui_themes.yml` | Alternative UI themes listed at `/ui/`, including `bubbles`, the pre-2026 look |
 | `ai_colophon.yml` | Generated AI contribution statistics |
 | `page_about_defaults.yml` | Defaults for the "About the page" footer |
 | `page_git_meta.yml` | Last-edited dates, generated from Git history at deploy |
@@ -142,8 +142,10 @@ Around thirty reusable snippets. The ones you are most likely to meet:
 
 | File | Purpose |
 | --- | --- |
-| `custom.css` | Brand colours, typography, navigation, search badges, results cards |
-| `fonts.css` | Web font definitions |
+| `brand.css` | Design tokens of the visual identity: colours, pairings, tints, fonts. See [[Visual Identity and Theming]] |
+| `identity.css` | Header, wordmark, navigation, headings, links and the brand page, built from the tokens |
+| `custom.css` | Site-wide components: footer, event lists, search, results cards, forms |
+| `fonts.css` | Self-hosted web fonts (Inter, Raleway, Roboto Condensed) |
 | `icons.css` | Icon definitions |
 | `adaptive.css` | Adaptive content and stretchtext. See [[Adaptive Content]] |
 | `people-network.css` | The D3 people network graph |
@@ -151,19 +153,19 @@ Around thirty reusable snippets. The ones you are most likely to meet:
 | `chat.css` | The chat prototype |
 | `ui-gallery.css` | The student theme gallery at `/ui/` |
 
-Styling belongs in these files. Layouts use classes, not inline styles.
+Styling belongs in these files. Layouts use classes, not inline styles. Colours and fonts come from the `--mm-*` tokens in `brand.css`, never hard-coded values. Logo files are in `site/assets/images/logo/`.
 
 ## Adaptive content
 
 Pages with `adaptive: true` in front matter get the audience switcher and stretchtext support. Reading levels are defined in `site/_data/audiences.yml`; the assets are `adaptive.css`, `assets/js/adaptive.js`, and the `audience-switcher.html` / `stretch.html` includes. Authoring guide: [[Adaptive Content]].
 
-## Student UI themes (`themes/`, repo root)
+## Alternative UI themes (`themes/`, repo root)
 
-Alternative frontends built by student groups. Each `themes/<name>/` shadows files in `site/` at build time, driven by `scripts/ui` (list, new, serve, build). Current themes are `example`, `techy`, `artsy` and `sfa`.
+Alternative frontends, built by student groups or used to try out a new look. Each `themes/<name>/` shadows files in `site/` at build time, driven by `scripts/ui` (list, new, serve, build, promote). Current themes are `bubbles` (the look the site had until September 2026), `example`, `techy`, `artsy` and `sfa`.
 
-These are published. The deploy workflow builds every theme it finds into `/ui/<name>/` and lists them at `/ui/`, using `site/_data/ui_themes.yml`. Internal pages are excluded from the previews. The main site at the root is unaffected by them.
+These are published. The deploy workflow builds every theme it finds into `/ui/<name>/` and lists them at `/ui/`, using `site/_data/ui_themes.yml`. Internal pages are excluded from the previews. The main site at the root is unaffected by them until a theme is promoted with `./scripts/ui promote <name>`, which copies it into `site/` and saves the outgoing look as a theme.
 
-Guide: [[Student Development]] and `themes/README.md` in the repository.
+Guide: [[Visual Identity and Theming]], [[Student Development]] and `themes/README.md` in the repository.
 
 ## Multilingual support
 

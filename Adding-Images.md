@@ -10,7 +10,8 @@ Pictures on mishmash.no are files in the repository, referenced by their address
 | Institution logos | `site/assets/images/logos/` |
 | Drawings and diagrams | `site/assets/images/illustrations/` |
 | Icons | `site/assets/images/icons/` |
-| The MishMash bubbles | `site/assets/images/bubbles/` |
+| The MishMash logo (wordmark, favicon, social image) | `site/assets/images/logo/` — see [[Visual Identity and Theming]] |
+| The MishMash bubbles (placeholder thumbnails) | `site/assets/images/bubbles/` |
 
 For a set of photographs from one occasion, make a subfolder named after it, as the opening did with `site/assets/images/news/opening-2026-04-08/`. It keeps the folder navigable.
 

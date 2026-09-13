@@ -22,7 +22,7 @@ Curated artistic and scientific work from the MishMash community. Artistic resul
 
 Each entry has `title`, `url`, `kind`, `byline`, `description` and optionally `year` and `external`. Norwegian variants are `title_nb`, `kind_nb` and so on. Adding an entry means adding a block to the YAML file.
 
-Two sub-pages sit under it: `/gallery/bubbles/`, an interactive version of the centre's emblem, and `/gallery/soundscape/`.
+Two sub-pages sit under it: `/gallery/bubbles/`, an interactive version of the bubbles, the centre's emblem until 2026, and `/gallery/soundscape/`.
 
 ## Soundscape
 
