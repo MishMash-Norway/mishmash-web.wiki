@@ -22,6 +22,7 @@ Paths default to `site/` (see `scripts/repo_paths.py`). Full details: [scripts/R
 | `tag_merge.py` | The merge logic used by `merge_tags.py` |
 | `sync_wikidata.py` | Resolve Wikidata identifiers and pull institution facts |
 | `import_people_from_xlsx.py` (+ `import_people_xlsx_common.py`) | Import people from the participation-form and directory-form XLSX exports: consent filter, URLs, work packages, position, department, institution (resolved via institution aliases), tags. `--dry-run` first. See [[Directory]] |
+| `fetch_nettskjema_export.py` | Download a form's Excel report through the Nettskjema API (participation form 625226 or directory update form 635360) into `temp/`, optionally running the people import; needs an API client, see `config/README.md` |
 | `institution_short_names.py` | Derive institution short names |
 | `directory_io.py`, `repo_paths.py` | Shared helpers — import these rather than reimplementing paths |
 
