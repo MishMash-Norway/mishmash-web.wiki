@@ -84,7 +84,7 @@ Rendering result types consistently across archives takes a small system of its 
 
 `/ui/`, listing alternative frontends built by student groups, from `site/_data/ui_themes.yml`.
 
-Each theme lives in `themes/<name>/` at the repository root and shadows files in `site/` at build time. Current themes are `example`, `techy`, `artsy` and `sfa`.
+Each theme lives in `themes/<name>/` at the repository root and shadows files in `site/` at build time. Current themes are `bubbles` (the look the site had until September 2026), `example`, `techy` and `sfa`.
 
 These are published: the deploy workflow builds every theme it finds into `/ui/<name>/`, excluding internal pages. See [[Student Development]].
 

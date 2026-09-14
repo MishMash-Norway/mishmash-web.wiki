@@ -161,7 +161,7 @@ Pages with `adaptive: true` in front matter get the audience switcher and stretc
 
 ## Alternative UI themes (`themes/`, repo root)
 
-Alternative frontends, built by student groups or used to try out a new look. Each `themes/<name>/` shadows files in `site/` at build time, driven by `scripts/ui` (list, new, serve, build, promote). Current themes are `bubbles` (the look the site had until September 2026), `example`, `techy`, `artsy` and `sfa`.
+Alternative frontends, built by student groups or used to try out a new look. Each `themes/<name>/` shadows files in `site/` at build time, driven by `scripts/ui` (list, new, serve, build, promote). Current themes are `bubbles` (the look the site had until September 2026), `example`, `techy` and `sfa`.
 
 These are published. The deploy workflow builds every theme it finds into `/ui/<name>/` and lists them at `/ui/`, using `site/_data/ui_themes.yml`. Internal pages are excluded from the previews. The main site at the root is unaffected by them until a theme is promoted with `./scripts/ui promote <name>`, which copies it into `site/` and saves the outgoing look as a theme.
 

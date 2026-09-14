@@ -25,7 +25,7 @@ Each group builds a theme in `themes/<group-name>/` that *shadows* files in `sit
 ./scripts/ui list               # what exists
 ./scripts/ui new group-a        # scaffold your theme
 ./scripts/ui serve group-a      # run the site with your UI (livereload)
-./scripts/ui serve techy        # try the existing themes: bubbles, example, techy, artsy, sfa
+./scripts/ui serve techy        # try the existing themes: bubbles, example, techy, sfa
 ./scripts/ui serve default --port 4001   # the original, side by side
 ```
 

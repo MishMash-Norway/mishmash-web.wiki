@@ -102,7 +102,7 @@ Events and partner events are otherwise written by hand — see [[Adding Events]
 ./scripts/ui list
 ./scripts/ui new group-a
 ./scripts/ui serve techy
-./scripts/ui build artsy --baseurl /ui/artsy
+./scripts/ui build bubbles --baseurl /ui/bubbles
 ```
 
 The deploy workflow uses `list` and `build` to publish every theme at `/ui/<name>/`. See [[Student Development]].
