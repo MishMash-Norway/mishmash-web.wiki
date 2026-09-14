@@ -197,7 +197,7 @@ python3 scripts/validate_directory.py
 Rules the importer enforces:
 
 - Only rows answering **Yes** to "Do you want to be added to the MishMash directory?" are imported. Rows without an answer (submitted before the question existed, spring 2026) are skipped and need a follow-up with the person.
-- New entries are created from `people/_template/` with `published: false`. Review them (position, department, tags, institution), then set `published: true`.
+- New entries are created from `people/_template/` and published straight away, since the person consented on the form. Run `enrich_directory_from_nva.py --discover-nva --slug <slug>` for them afterwards, then check position, department, tags and institution.
 - Existing entries are matched by slug or by `aliases`; URLs are filled, `wps` merged, and only *empty* position/department/institution/tags are filled. `roles` and the bio are never touched.
 - `institution` must be a slug. The importer matches the submitted institution name against `name`, `short_name`, `slug` and `aliases` of the institution entries and warns about anything it cannot resolve. Create the institution (copy `institutions/_template/`, fill `name`, `short_name`, `country`, `city`, `urls.website`) or add the spelling to an existing entry's `aliases`, then re-run — re-running is safe.
 - People with `urls.nva` get position, department, institution, tags and summary overwritten by the nightly NVA sync. Lasting fixes for them belong in NVA.
