@@ -77,17 +77,20 @@ Each entry in `glossary.yml` carries one text per reading level, in English (`en
   advanced:
     en: "the input that conditions a generative model's output …"
     nb: "inndataene som styrer hva en generativ modell lager …"
-  canonical: "…"           # optional: the settled definition in the literature
-  source: "Author year"
-  source_url: "https://doi.org/…"
-  norsk: "«…»"             # optional: the Norwegian definition, quoted verbatim
-  norsk_source: "Teknologirådet 2026"
-  norsk_source_url: "https://teknologiradet.no/ordliste-for-kunstig-intelligens/"
+  references:               # optional; shown at the advanced level
+    - kind: literature      # literature | standard | policy | norsk
+      quote: "…"
+      source: "Author year" # or "ISO/IEC 22989:2022, 3.1.4", "EU AI Act, Art. 3(1)"
+      url: "https://doi.org/…"
+    - kind: norsk
+      quote: "«…»"
+      source: "Teknologirådet 2026"
+      url: "https://teknologiradet.no/ordliste-for-kunstig-intelligens/"
 ```
 
 - The level keys are the ones in `audiences.yml`. A missing level falls back to `standard`, but every entry should have all three — `scripts/check_readability.py` warns otherwise, and CI runs it.
 - Keep each text to a phrase or a sentence or two; `simple` is one concrete sentence with no jargon, `standard` is plain language, `advanced` is precise and may name references.
-- `canonical` and `norsk` are shown only at the advanced level on the glossary pages, under the definition, with their source. Quotation marks mean the source's own wording; without them it is a close paraphrase.
+- `references` are shown only at the advanced level on the glossary pages, under the definition, each with a label by `kind` (In the literature / In standards / In policy / Norwegian definition) and its source as the link text. Quotation marks mean the source's own wording; without them it is a close paraphrase. Prefer, in this order: an ISO/IEC or other standard, an EU/OECD/UNESCO definition, the field-defining paper or book, and the Norwegian definition.
 - Norwegian terms and definitions follow [Teknologirådet's *Ordliste for kunstig intelligens*](https://teknologiradet.no/ordliste-for-kunstig-intelligens/) (reviewed by Språkrådet, consolidated August 2026) and the [national AI strategy](https://www.regjeringen.no/contentassets/1febbbb2c4fd4b7d92c67ddd353b6ae8/no/pdfs/ki-strategi.pdf). When Teknologirådet has a term, use it (e.g. *instruks* for prompt, *KI-agent*, *stor språkmodell*) and quote its definition in `norsk`.
 
 Use stretchtext most in the *simple* and *standard* variants — it lets plain-language text carry its own glossary.
