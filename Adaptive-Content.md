@@ -53,13 +53,44 @@ Inline terms that unfold an explanation in place. Definitions live in `site/_dat
 {% include stretch.html text="LCA" more="life-cycle assessment of environmental impact" %}
 ```
 
-- `term` — key in `glossary.yml`; the visible text and definition follow the page language.
+- `term` — key in `glossary.yml`; the visible text and definition follow the page language **and the reader's reading level**.
 - `text` — overrides the visible text (plural, case), or with `more` defines a one-off explanation that does not belong in the glossary.
 - The toggle renders with a dotted underline only (no extra markers).
-- Requires `adaptive: true` on the page (that is what loads the CSS/JS).
-- Without JavaScript, the extra detail is simply shown.
+- Requires `adaptive: true` or `stretchtext: true` on the page (that is what loads the CSS/JS).
+- Without JavaScript, the extra detail is simply shown, at the default level.
 
-Use stretchtext most in the *simple* and *standard* variants — it lets plain-language text carry its own glossary. Keep the `more` text to a phrase or a sentence; anything longer deserves its own paragraph or page.
+### Glossary entries
+
+Each entry in `glossary.yml` carries one text per reading level, in English (`en`) and Norwegian (`nb`):
+
+```yaml
+- key: prompt
+  term:
+    en: "prompt"
+    nb: "instruks (prompt)"
+  simple:
+    en: "what you tell an AI to do, usually by typing"
+    nb: "det du ber en KI om å gjøre, som regel ved å skrive"
+  standard:
+    en: "the text, command or other input you give a generative AI system …"
+    nb: "teksten, kommandoen eller annen informasjon du gir …"
+  advanced:
+    en: "the input that conditions a generative model's output …"
+    nb: "inndataene som styrer hva en generativ modell lager …"
+  canonical: "…"           # optional: the settled definition in the literature
+  source: "Author year"
+  source_url: "https://doi.org/…"
+  norsk: "«…»"             # optional: the Norwegian definition, quoted verbatim
+  norsk_source: "Teknologirådet 2026"
+  norsk_source_url: "https://teknologiradet.no/ordliste-for-kunstig-intelligens/"
+```
+
+- The level keys are the ones in `audiences.yml`. A missing level falls back to `standard`, but every entry should have all three — `scripts/check_readability.py` warns otherwise, and CI runs it.
+- Keep each text to a phrase or a sentence or two; `simple` is one concrete sentence with no jargon, `standard` is plain language, `advanced` is precise and may name references.
+- `canonical` and `norsk` are shown only at the advanced level on the glossary pages, under the definition, with their source. Quotation marks mean the source's own wording; without them it is a close paraphrase.
+- Norwegian terms and definitions follow [Teknologirådet's *Ordliste for kunstig intelligens*](https://teknologiradet.no/ordliste-for-kunstig-intelligens/) (reviewed by Språkrådet, consolidated August 2026) and the [national AI strategy](https://www.regjeringen.no/contentassets/1febbbb2c4fd4b7d92c67ddd353b6ae8/no/pdfs/ki-strategi.pdf). When Teknologirådet has a term, use it (e.g. *instruks* for prompt, *KI-agent*, *stor språkmodell*) and quote its definition in `norsk`.
+
+Use stretchtext most in the *simple* and *standard* variants — it lets plain-language text carry its own glossary.
 
 ## Writing the variants
 
@@ -77,5 +108,6 @@ CI runs `python3 scripts/check_readability.py --strict` (non-blocking): it repor
 
 - [/about/description/](https://mishmash.no/about/description/) — the pilot page, all three levels
 - [/no/about/description/](https://mishmash.no/no/about/description/) — Norwegian mirror, all three levels
+- [/about/glossary/](https://mishmash.no/about/glossary/) and [/no/about/glossary/](https://mishmash.no/no/about/glossary/) — every entry at all three levels, generated from `glossary.yml`
 
 The mechanism is language-independent: level labels come from `audiences.yml` per language, and the switcher label follows `page.lang`.
