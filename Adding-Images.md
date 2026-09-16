@@ -74,6 +74,25 @@ Where a photographer needs crediting, name them in the caption or in the post te
 
 The longer-term ambition is to keep openly licensed images on Wikimedia Commons and embed them, rather than duplicating them here. See [[Web Philosophy]].
 
+## Rotating photo galleries in a post
+
+For a set of photographs from one occasion, a post can show a rotating gallery instead of a column of images. List the photos in the post's frontmatter and place the include where the gallery should appear:
+
+```yaml
+galleries:
+  evening:
+    caption: "The reception on Monday evening. Photos: Name of photographer."
+    images:
+      - src: /assets/images/news/my-event-2026/reception-01.jpg
+        alt: "Guests talking in the foyer"
+```
+
+```liquid
+{% include photo-carousel.html name="evening" %}
+```
+
+The gallery advances by itself every few seconds, stops when the reader hovers, focuses or presses Pause, stays still for readers who ask their system for reduced motion, and shows the photos one after another when JavaScript is off. Every photo needs `alt` text. See `/news/opening-conference/` for an example.
+
 ## Galleries
 
 The `/gallery/` page collects artistic and scientific work from the MishMash community. It is built from `site/_data/gallery.yml` rather than from image frontmatter, and follows its own conventions. See [[Site Features]].
