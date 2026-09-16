@@ -145,3 +145,12 @@ New scripts should come with a `test_*.py` alongside them.
 ## Form issues to pull requests
 
 `scripts/issue_to_pr.py <issue>` turns a news, event or MeshUp form issue into a branch and pull request; `--dry-run` prints the file it would write. It needs the GitHub CLI logged in. Anything it could not parse is left as a `CHECK` comment in the front matter for the maintainer.
+
+## Reports against the web of knowledge
+
+Two read-only scripts write Markdown reports and change nothing:
+
+- `scripts/report_wikidata_diff.py` compares every person and institution that has a Wikidata item with Wikidata: facts that differ, facts Wikidata has that the site could pull, and facts the site has that a reviewed bot could write back.
+- `scripts/report_openalex.py` takes every DOI in the results list and reports what OpenAlex (open-access status, citations, abstracts, topics) and Crossref (licences) would add.
+
+Both take `--out file.md`.
