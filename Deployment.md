@@ -35,6 +35,7 @@ Named "Web Quality Checks". Six jobs:
 | Validate HTML (Nu) | Yes | Nu HTML checker over `_site` |
 | Accessibility scan (Pa11y) | Yes | pa11y-ci with the axe-core and HTML CodeSniffer engines against the pages listed in `.pa11yci.json`, in both languages; any error fails |
 | External link audit | No | htmlproofer against external links, with an ignore list |
+| Lighthouse | No | Performance, accessibility, best-practice and SEO scores on four pages; reports kept as a workflow artifact |
 
 These block a pull request from merging cleanly. They do not block a direct push to `main`, because `pages.yml` deploys independently of them. That asymmetry is the reason to use [[Branches and Pull Requests]] for anything substantial.
 

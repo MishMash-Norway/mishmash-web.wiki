@@ -74,6 +74,14 @@ Where a photographer needs crediting, name them in the caption or in the post te
 
 The longer-term ambition is to keep openly licensed images on Wikimedia Commons and embed them, rather than duplicating them here. See [[Web Philosophy]].
 
+## Sounds from Freesound
+
+A sound on [Freesound](https://freesound.org/) can be embedded by its numeric ID; the player is Freesound's own and links to the licence and author:
+
+```liquid
+{% include freesound.html id="123456" title="Rain on a tin roof" %}
+```
+
 ## Rotating photo galleries in a post
 
 For a set of photographs from one occasion, a post can show a rotating gallery instead of a column of images. List the photos in the post's frontmatter and place the include where the gallery should appear:
