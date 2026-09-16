@@ -20,7 +20,7 @@ The template:
 title: "Your headline here"
 date: 2026-08-18
 author: "Your Name"
-layout: default
+layout: page
 categories: [Announcement]
 description: "One sentence summarising the post. This is what shows up in listings and link previews."
 image: /assets/images/bubbles/mishmash_bubbles_notext.svg
@@ -44,7 +44,7 @@ Two to three minutes after you commit, the post is live at `/news/` and on the f
 | `title` | Yes | In double quotes. Sentence case, no full stop |
 | `date` | Yes | `YYYY-MM-DD`. Sorts the post and shows on the page |
 | `author` | Recommended | Your full name, in double quotes |
-| `layout` | Yes | Use `default`. All current news posts do |
+| `layout` | Yes | Use `page`, which shows the title as the page heading. All current news posts do |
 | `categories` | Recommended | See below |
 | `description` | Yes | One sentence. Used in listings, search results, and link previews |
 | `image` | Recommended | Leading slash, no `site` prefix. See [[Adding Images]] |
