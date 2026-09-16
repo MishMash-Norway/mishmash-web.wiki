@@ -33,7 +33,7 @@ Named "Web Quality Checks". Six jobs:
 | Build static site | Yes | `jekyll build --trace` |
 | Check links in generated HTML | Yes | htmlproofer, internal links only |
 | Validate HTML (Nu) | Yes | Nu HTML checker over `_site` |
-| Accessibility scan (Pa11y) | Yes | pa11y-ci against the built site |
+| Accessibility scan (Pa11y) | Yes | pa11y-ci with the axe-core and HTML CodeSniffer engines against the pages listed in `.pa11yci.json`, in both languages; any error fails |
 | External link audit | No | htmlproofer against external links, with an ignore list |
 
 These block a pull request from merging cleanly. They do not block a direct push to `main`, because `pages.yml` deploys independently of them. That asymmetry is the reason to use [[Branches and Pull Requests]] for anything substantial.

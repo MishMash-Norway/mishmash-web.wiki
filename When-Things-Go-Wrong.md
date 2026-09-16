@@ -53,7 +53,7 @@ Raw HTML in a page is malformed — most often a tag that was opened and not clo
 
 ### Accessibility scan failed
 
-Usually a missing image description or insufficient colour contrast. See [[Adding Images]] for alternative text.
+Usually a missing image description or insufficient colour contrast. See [[Adding Images]] for alternative text. The log names the page, the rule and the element. The scan runs two engines (axe-core and HTML CodeSniffer) on the pages listed in `.pa11yci.json`, and a single error fails it: the site is required to meet WCAG 2.1 level AA, so the threshold is not something to raise. If a new kind of page is added, add one example of it to the list.
 
 ## Undoing a change
 

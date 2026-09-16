@@ -102,7 +102,7 @@ These are published: the deploy workflow builds every theme it finds into `/ui/<
 
 ## Legal and information pages
 
-`/privacy/`, `/accessibility/` and their Norwegian counterparts. Hand-edited. The accessibility statement should be kept in step with what the Pa11y scan actually reports.
+`/privacy/`, `/accessibility/` and their Norwegian counterparts. Hand-edited. The accessibility page describes what the site does, how it is checked and its known limitations; keep it in step with `.pa11yci.json` and with what the Pa11y scan actually reports.
 
 ## Related
 
