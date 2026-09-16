@@ -137,3 +137,7 @@ New scripts should come with a `test_*.py` alongside them.
 | --- | --- |
 | `config/tag_merge_map.yml` | Canonical tag names and variants to merge |
 | `config/nva-credentials.prod.json` | NVA API credentials (gitignored) |
+
+## Listing thumbnails
+
+`scripts/build_thumbnails.py` writes square WebP thumbnails for news, event and portrait images into `site/assets/images/thumbs/`; see [[Adding Images]]. It runs nightly after the directory sync.

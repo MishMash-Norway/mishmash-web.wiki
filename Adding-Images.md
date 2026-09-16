@@ -74,6 +74,10 @@ Where a photographer needs crediting, name them in the caption or in the post te
 
 The longer-term ambition is to keep openly licensed images on Wikimedia Commons and embed them, rather than duplicating them here. See [[Web Philosophy]].
 
+## Thumbnails in listings
+
+The front page and the news and events listings show a small square thumbnail. `scripts/build_thumbnails.py` builds a 240 px WebP for every image in the news, events and portraits folders into `site/assets/images/thumbs/`, and the listings use it when it exists. The nightly workflow runs the script, so a new photograph gets its thumbnail by the next morning; run the script yourself to have it at once.
+
 ## Sounds from Freesound
 
 A sound on [Freesound](https://freesound.org/) can be embedded by its numeric ID; the player is Freesound's own and links to the licence and author:
