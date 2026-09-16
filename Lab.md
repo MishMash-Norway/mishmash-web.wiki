@@ -18,6 +18,17 @@ The `lab` block is shown at the top of the page. `data` says what the piece draw
 
 `search: false` in the frontmatter keeps a piece out of the site search.
 
+## Showing a heritage object
+
+Any page, not only a lab page, can show an object from a Norwegian collection in place:
+
+```liquid
+{% include heritage.html source="nb" id="3ab035574c80dd3baa18330fc9b3bc66" %}
+{% include heritage.html source="dimu" id="3df10c96-b33b-45c1-92bf-d9211ce574c8" caption="Optional caption instead of the object's title" %}
+```
+
+`nb` takes the item id from the National Library's catalogue (the last part of an nb.no/items/ address); `dimu` takes the artifact uuid from DigitaltMuseum's API, which also serves the National Museum. The reader's browser fetches the metadata and image from the collection, the rights statement is shown as the collection gives it, and a link leads back to the source. See [mishmash.no/lab/heritage/](https://mishmash.no/lab/heritage/) for three examples.
+
 ## Related
 
 - [[Site Features]] for the pieces that exist
