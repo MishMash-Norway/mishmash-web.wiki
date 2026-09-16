@@ -73,6 +73,18 @@ npx --yes wait-on@7 http://127.0.0.1:4000/
 npx --yes pa11y-ci@4 --config .pa11yci.json
 ```
 
+## After changing the look
+
+The visual regression check compares seven pages with the screenshots in `tests/visual/baselines`. After an intended change to layouts or CSS, refresh them from a local build and commit the new images with the change:
+
+```bash
+npm ci && npx playwright install chromium
+python3 -m http.server 4000 --directory _site &
+npm run visual:update
+```
+
+`npm run visual` runs the comparison without updating. The pages and the masks are listed in `tests/visual/visual.spec.js`.
+
 ## After NVA sync
 
 The nightly workflow (05:00 UTC) runs in order:
