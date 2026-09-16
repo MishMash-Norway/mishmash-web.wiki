@@ -22,6 +22,7 @@
   - [[Work Package Pages]]
   - [[Page Metadata]]
   - [[Adaptive Content]]
+  - [[Lab]]
   - [[Search]]
   - [[Deployment]]
   - [[Scripts and Automation]]

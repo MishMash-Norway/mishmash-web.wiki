@@ -22,11 +22,15 @@ Curated artistic and scientific work from the MishMash community. Artistic resul
 
 Each entry has `title`, `url`, `kind`, `byline`, `description` and optionally `year` and `external`. Norwegian variants are `title_nb`, `kind_nb` and so on. Adding an entry means adding a block to the YAML file.
 
-Two sub-pages sit under it: `/gallery/bubbles/`, an interactive version of the bubbles, the centre's emblem until 2026, and `/gallery/soundscape/`.
+Two sub-pages sit under it: `/gallery/bubbles/`, an interactive version of the bubbles, the centre's emblem until 2026, and `/lab/soundscape/`.
+
+## Lab
+
+`/lab/` collects the browser experiments: each page with the `lab` layout is listed with its authors, data note and AI note. The soundscape and the people network live there. How to add one: [[Lab]].
 
 ## Soundscape
 
-`/gallery/soundscape/`, rendered by `_includes/soundscape.html` with `assets/css/soundscape.css`.
+`/lab/soundscape/`, rendered by `_includes/soundscape.html` with `assets/css/soundscape.css`.
 
 The centre's publication stream as sound. Every result in the national research archive becomes a note played in chronological order: the result type sets the timbre, the number of contributors builds the chord, and the institution picks the pitch. Because the data is synced nightly, the piece changes from day to day.
 
@@ -40,7 +44,7 @@ Visualisations of centre activity drawn from the nightly research results sync a
 
 ## People network
 
-`/people/network/`, an interactive graph of researchers connected by shared institutions, research tags, or work packages.
+`/lab/people-network/`, an interactive graph of researchers connected by shared institutions, research tags, or work packages.
 
 Filters for board, council, members and work package leaders. Tag display groups come from `site/_data/tag_groups.yml`. See [[Directory]] and [[Tags and Keywords]].
 
