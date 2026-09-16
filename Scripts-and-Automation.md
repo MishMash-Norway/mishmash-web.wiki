@@ -141,3 +141,7 @@ New scripts should come with a `test_*.py` alongside them.
 ## Listing thumbnails
 
 `scripts/build_thumbnails.py` writes square WebP thumbnails for news, event and portrait images into `site/assets/images/thumbs/`; see [[Adding Images]]. It runs nightly after the directory sync.
+
+## Form issues to pull requests
+
+`scripts/issue_to_pr.py <issue>` turns a news, event or MeshUp form issue into a branch and pull request; `--dry-run` prints the file it would write. It needs the GitHub CLI logged in. Anything it could not parse is left as a `CHECK` comment in the front matter for the maintainer.

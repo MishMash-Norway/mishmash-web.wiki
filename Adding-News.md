@@ -4,6 +4,10 @@ If you have not made an edit before, do [[Your First Edit]] first. This page ass
 
 If you use AI assistance, read the repository's [CONTENT_HANDOVER.yml](https://github.com/MishMash-Norway/mishmash-web/blob/main/CONTENT_HANDOVER.yml) before writing. It defines the shared style: clear British English, active voice, short sentences, no em dashes or inline bold, and language that works first for a broad interdisciplinary audience.
 
+## Without git: the form
+
+If you would rather not edit files, [submit the post through the form](https://github.com/MishMash-Norway/mishmash-web/issues/new?template=news.yml). A maintainer reads it and publishes it with `python3 scripts/issue_to_pr.py <issue number>`, which writes the file and opens a pull request. There are forms for events and MeshUp talks too.
+
 ## The quick recipe
 
 1. Go to [`site/_news/`](https://github.com/MishMash-Norway/mishmash-web/tree/main/site/_news) in the repository.
