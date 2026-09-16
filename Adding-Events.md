@@ -68,6 +68,8 @@ The title needs double quotes if it contains a colon. `title: "MeshUp: machine l
 | `image` | Recommended | See [[Adding Images]] |
 | `slug` | Recommended | Shortens the web address |
 | `redirect_from` | Rarely | Old addresses that should redirect here |
+| `subpage` | Rarely | `true` on a sub-page of a larger event. See below |
+| `permalink` | Rarely | Only on sub-pages, to nest them under the event |
 
 ## Categories and tags
 
@@ -84,6 +86,29 @@ By default the whole filename becomes the address: `2026-11-05-machine-listening
 Setting `slug: meshup12` shortens that to `/events/meshup12/`, which is easier to put on a poster. Most events on the site do this.
 
 Keep slugs lowercase, hyphenated, ASCII only: `aa` for å, `oe` for ø, `ae` for æ.
+
+## Larger events: a folder with sub-pages and files
+
+A conference usually grows beyond one page: a programme, a list of speakers, a book of abstracts, photos afterwards. For those, give the event its own folder instead of a single file.
+
+The event page itself is `site/_events/{slug}/index.md`, for example [`site/_events/kristiania2027/index.md`](https://github.com/MishMash-Norway/mishmash-web/blob/main/site/_events/kristiania2027/index.md). The front matter is the same as for any event, including `slug`. The date in the filename is not needed, because the `date` field is what sorts the event.
+
+Sub-pages go in the same folder as ordinary Markdown files. They need three extra settings so that they nest under the event and stay out of the event listings, feed and calendar:
+
+```yaml
+---
+title: "Programme"
+layout: page
+subpage: true
+permalink: /events/kristiania2027/programme/
+---
+```
+
+Without `subpage: true` the sub-page is treated as an event of its own. Without `permalink` it is published at `/events/programme/` instead of under the event. Sub-pages are still indexed by site search.
+
+PDFs and images do **not** go in the event folder. Jekyll would publish them at the root of the site, not next to the event. Put them in one folder per event under `site/assets/events/`, for example `site/assets/events/kristiansand2026/`, and link to them with an absolute path such as `/assets/events/kristiansand2026/book-of-abstracts.pdf`.
+
+Videos, and any file larger than about 10 MB, should not be committed to the repository at all. Embed videos from Vimeo or YouTube, as other pages on the site do, and link to institutional storage for large documents.
 
 ## Future events publish immediately
 
