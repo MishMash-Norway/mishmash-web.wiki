@@ -166,3 +166,7 @@ Both take `--out file.md`.
 ## Zenodo deposits
 
 `scripts/sync_results_from_zenodo.py` runs nightly after the NVA sync and writes `site/_data/zenodo_records.yml`: every record in the [MishMash community on Zenodo](https://zenodo.org/communities/mishmash/) and every deposit that names the Research Council grant 357438, deduplicated by DOI and marked when NVA already lists it. The results page shows them under datasets and software, and the open data results file includes them. To be listed, a member deposits in the community or fills in the grant in Zenodo's funding field.
+
+## Provenance markers on generated images
+
+Images the site generates are listed in `site/_data/generated_images.yml` with their IPTC digital source type (`algorithmicMedia` for script-drawn images, `trainedAlgorithmicMedia` for anything an AI model makes). `scripts/image_provenance.py --mark` writes the marker, the creator, the licence and the terms link into each file (SVG directly, raster files through exiftool); `--check` runs in the quality checks and fails when a listed file lacks its marker. The daily bubbles generator embeds the marker itself. Add a row to the list whenever a new generated image joins the site.
