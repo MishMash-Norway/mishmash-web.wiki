@@ -83,7 +83,7 @@ python3 -m http.server 4000 --directory _site &
 npm run visual:update
 ```
 
-`npm run visual` runs the comparison without updating. The pages and the masks are listed in `tests/visual/visual.spec.js`.
+`npm run visual` runs the comparison without updating. The student themes have their own spec: build the previews as `pages.yml` does, then `npm run visual:themes` or `npm run visual:themes:update`. The pages and the masks are listed in `tests/visual/visual.spec.js`.
 
 ## After NVA sync
 

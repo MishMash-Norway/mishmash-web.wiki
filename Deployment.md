@@ -35,6 +35,7 @@ Named "Web Quality Checks". Six jobs:
 | Validate HTML (Nu) | Yes | Nu HTML checker over `_site` |
 | Accessibility scan (Pa11y) | Yes | pa11y-ci with the axe-core and HTML CodeSniffer engines against the pages listed in `.pa11yci.json`, in both languages; any error fails |
 | External link audit | No | htmlproofer against external links, with an ignore list |
+| Student themes | No | Builds the theme previews, scans each theme's front and about pages for accessibility, and compares the front pages with `tests/visual/baselines/theme-*.png` |
 | Visual regression | No | Playwright screenshots of seven stable pages compared with `tests/visual/baselines`; report and diffs kept as an artifact |
 | Lighthouse | No | Performance, accessibility, best-practice and SEO scores on four pages; reports kept as a workflow artifact |
 
