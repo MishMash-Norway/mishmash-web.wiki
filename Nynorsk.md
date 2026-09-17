@@ -16,6 +16,14 @@ A generated page stays marked as automatic until someone who writes Nynorsk has 
 
 Start with the front page and the about pages.
 
+## The languages list
+
+`site/_data/languages.yml` lists the site's languages in the order the switch shows them, with each language's code, label, own name, path prefix, front page and, for a generated mirror, the language it is made from. The layout computes every page's versions from this list, so the switch, the hreflang links and the section colours follow it. Adding a language means one row here, a folder of pages under its prefix, and a `translations_<code>.yml` with its UI strings (or a section in `translations.yml`).
+
+## The share of each language
+
+`scripts/measure_languages.py` counts the words of every paragraph in the page sources by detected language before each build and writes `site/_data/language_share.yml`, shown on [/about/languages/](https://mishmash.no/about/languages/). It lists pages whose detected language disagrees with the declared one, which is worth a look now and then.
+
 ## The glossary
 
 `site/_data/nynorsk_glossary.yml` has two lists. `keep` holds names and terms the translator must not touch (MishMash, MeshUp, Freesound, Wikidata). `replace` holds substitutions applied to the output when the centre wants one fixed form (Forskingsrådet). Add to it when a review finds the same mistake twice.
