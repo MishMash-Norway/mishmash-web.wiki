@@ -162,3 +162,7 @@ Both take `--out file.md`.
 ## Open data files
 
 `scripts/build_open_data.py` writes the JSON and CSV files under `site/data/` before every build; the files are ignored by git. `scripts/measure_languages.py` writes the language share used on `/about/languages/`. Both run in the same CI step as the Nynorsk generator.
+
+## Zenodo deposits
+
+`scripts/sync_results_from_zenodo.py` runs nightly after the NVA sync and writes `site/_data/zenodo_records.yml`: every record in the [MishMash community on Zenodo](https://zenodo.org/communities/mishmash/) and every deposit that names the Research Council grant 357438, deduplicated by DOI and marked when NVA already lists it. The results page shows them under datasets and software, and the open data results file includes them. To be listed, a member deposits in the community or fills in the grant in Zenodo's funding field.
