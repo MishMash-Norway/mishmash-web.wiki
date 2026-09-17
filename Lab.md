@@ -27,7 +27,7 @@ Any page, not only a lab page, can show an object from a Norwegian collection in
 {% include heritage.html source="dimu" id="3df10c96-b33b-45c1-92bf-d9211ce574c8" caption="Optional caption instead of the object's title" %}
 ```
 
-`nb` takes the item id from the National Library's catalogue (the last part of an nb.no/items/ address); `dimu` takes the artifact uuid from DigitaltMuseum's API, which also serves the National Museum. The reader's browser fetches the metadata and image from the collection, the rights statement is shown as the collection gives it, and a link leads back to the source. See [mishmash.no/lab/heritage/](https://mishmash.no/lab/heritage/) for three examples.
+`nb` takes the item id from the National Library's catalogue (the last part of an nb.no/items/ address); `dimu` takes the artifact uuid from DigitaltMuseum's API, which also serves the National Museum; `europeana` takes a Europeana record id such as `/502/_011023280005`; `kulturnav` takes the uuid of a KulturNav authority (a person, place or term) and shows its description instead of an image. The reader's browser fetches the metadata and image from the collection, the rights statement is shown as the collection gives it, and a link leads back to the source. See [mishmash.no/lab/heritage/](https://mishmash.no/lab/heritage/) for three examples.
 
 ## Related
 

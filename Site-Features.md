@@ -116,6 +116,10 @@ Every page footer has a "Suggest a change" link that opens a GitHub issue form w
 
 The site has a web manifest and a small service worker (`site/sw.js`). Pages a reader has opened stay readable without coverage, and the site can be installed on a phone. Internal pages, the chat and the search data are never cached. The cache is keyed by the build revision, so a deploy replaces it.
 
+## In the media
+
+`/news/in-the-media/` lists the media contributions registered in NVA for the centre, with links to the programme or article and the contributors, refreshed nightly with the results; in the news menu in both languages.
+
 ## Datasets and software from Zenodo
 
 The results page lists deposits from the MishMash community on Zenodo and deposits that name the centre's Research Council grant, synced nightly; see [[Scripts and Automation]].
