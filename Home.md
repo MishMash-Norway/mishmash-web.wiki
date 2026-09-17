@@ -1,6 +1,6 @@
 This wiki documents the [mishmash.no](https://mishmash.no) website: how to edit it, how it is built, and why it works the way it does.
 
-The site belongs to the MishMash Centre for AI and Creativity, a Norwegian research consortium on AI and creativity running from 2025 to 2030. The source is at [github.com/MishMash-Norway/mishmash-web](https://github.com/MishMash-Norway/mishmash-web).
+The site belongs to the MishMash Centre for AI and Creativity, a Norwegian research consortium on AI and creativity running from 2025 to 2030. It is published in English, Bokmål and Nynorsk. The source is at [github.com/MishMash-Norway/mishmash-web](https://github.com/MishMash-Norway/mishmash-web).
 
 ## Where to start
 
@@ -12,7 +12,7 @@ Editing often, and want better tools. [[Editing in VS Code]] moves you onto your
 
 Using AI to help edit the site. See the repository's [CONTENT_HANDOVER.yml](https://github.com/MishMash-Norway/mishmash-web/blob/main/CONTENT_HANDOVER.yml) for machine-readable content rules, source paths, automation warnings, validation commands, and writing style. It includes guidance for news, events, MeshUps, partner content, and directory people.
 
-Building or maintaining the site. The reference section covers the architecture, the directory, the automation and the deployment pipeline.
+Building or maintaining the site. The reference section covers the architecture, the directory, the automation and the deployment pipeline. [[Nynorsk]] explains the third language version, and [[Lab]] how to publish a browser experiment.
 
 Wondering why any of this is set up as it is. [[Web Philosophy]] is the argument for a plain-text site in a public repository rather than a content management system.
 
@@ -46,15 +46,17 @@ Reference
 
 - [[Site Architecture]] — repository layout, collections, layouts, data files
 - [[Visual Identity and Theming]] — the 2026 identity, where it lives, and how to swap the site's look
-- [[Site Features]] — gallery, FAQ, chat, pulse, soundscape, partner feeds
+- [[Site Features]] — gallery, FAQ, chat, pulse, lab, open data, partner feeds
 - [[Directory]] — people, institutions, projects, roles, the nightly sync
 - [[Tags and Keywords]] — keeping research tags consistent
 - [[Work Package Pages]] — public and internal work package pages
 - [[Page Metadata]] — the "About the page" footer block
 - [[Adaptive Content]] — reading levels and stretchtext
+- [[Nynorsk]] — the third language version and how to review it
+- [[Lab]] — browser experiments and heritage objects
 - [[Search]] — the search index and interface
 - [[Deployment]] — what runs when, and where it publishes
-- [[Scripts and Automation]] — the Python automation
+- [[Scripts and Automation]] — the Python and Node automation
 - [[Maintaining the Page]] — the maintenance runbook
 
 Background

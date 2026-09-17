@@ -97,7 +97,7 @@ Entries may also carry an optional `page_about` block controlling the "About the
 
 ## Governance roles
 
-The `roles` field is curated by hand and drives the filters on `/people/network/`. The canonical list is defined in `scripts/validate_directory.py`, and it is Title Case throughout.
+The `roles` field is curated by hand and drives the filters on `/lab/people-network/`. The canonical list is defined in `scripts/validate_directory.py`, and it is Title Case throughout.
 
 | Role | Used for |
 | --- | --- |
@@ -241,7 +241,7 @@ Research tags appear in `tags` and `search_keywords` on profiles and events. NVA
 
 ## People network
 
-`/people/network/` visualises connections by institution, tag, or work package.
+`/lab/people-network/` visualises connections by institution, tag, or work package.
 
 Role filters:
 - Board — roles containing "Board"

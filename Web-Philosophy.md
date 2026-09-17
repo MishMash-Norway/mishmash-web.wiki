@@ -17,10 +17,10 @@ Where this is heading — Wikidata and Wikimedia:
 
 The same philosophy points towards the linked-data ecosystem. Planned directions (good student projects — see [[Student Development]]):
 
-- Wikidata identifiers for people, institutions, and projects (`urls.wikidata` alongside `urls.nva`/`urls.orcid`), so entities on mishmash.no are unambiguously linked to the global knowledge graph. *Done for people (matched exactly via ORCID) and institutions (via Wikipedia) — `scripts/sync_wikidata.py`.*
-- Pulling facts from Wikidata (institution data, logos, coordinates) instead of scraping or hand-maintaining them.
+- Wikidata identifiers for people, institutions, and projects (`urls.wikidata` alongside `urls.nva`/`urls.orcid`), so entities on mishmash.no are unambiguously linked to the global knowledge graph. *Done for people (matched exactly via ORCID) and institutions (via Wikipedia) — `scripts/sync_wikidata.py`. The identifiers are exposed as `sameAs` in each page's structured data, and `scripts/report_wikidata_diff.py` reports where the directory and Wikidata disagree.*
+- Pulling facts from Wikidata (institution data, logos, coordinates) instead of scraping or hand-maintaining them. *Done: ROR identifiers, short names, official websites, coordinates and Commons logos.*
 - Wikimedia Commons as the preferred home for openly licensed images (portraits, event photos), embedded rather than duplicated.
-- Contributing back: as a publicly funded centre, MishMash should enrich the commons it draws from — e.g. ensuring researchers and partner institutions have correct Wikidata entries.
+- Contributing back: as a publicly funded centre, MishMash should enrich the commons it draws from — e.g. ensuring researchers and partner institutions have correct Wikidata entries. *The difference report lists the candidates; the write-back waits for a bot account.*
 
 The rule of thumb for any new content type: *find the authoritative source, link to it, sync from it — and if no authoritative open source exists, consider making our data citable and reusable so it can become one.*
 
@@ -80,11 +80,17 @@ The honest trade-off: the entry barrier is higher than a CMS editing box. The mi
 | Adaptive reading levels | Live on the about page (EN + NO) | [[Adaptive Content]] |
 | Stretchtext + shared glossary | Live on the about page (EN + NO) | [[Adaptive Content]] |
 | Per-page provenance footer | Live site-wide — last edited, licence, data sources, AI support | [[Page Metadata]] |
-| Publication stream as sound | Live at [/gallery/soundscape/](https://mishmash.no/gallery/soundscape/) | [[Site Features]] |
+| Publication stream as sound | Live at [/lab/soundscape/](https://mishmash.no/lab/soundscape/) | [[Site Features]] |
 | AI-assisted site development (transparent) | Ongoing — declared per page and aggregated on the [AI colophon](https://mishmash.no/about/ai-colophon/) | [[Page Metadata]] |
 | Student UI themes | Live — four themes published at [/ui/](https://mishmash.no/ui/) | [[Student Development]] |
 | NVA/ORCID/Wikipedia sync | In production, nightly | [[Directory]], [[Scripts and Automation]] |
-| Wikidata/Wikimedia integration | First step live: identifiers resolved for people (via ORCID) and institutions (via Wikipedia), facts pulled to `_data/wikidata_institutions.yml` | this page, [[Directory]] |
+| Wikidata/Wikimedia integration | Live: identifiers resolved for people (via ORCID) and institutions (via Wikipedia); ROR identifiers, short names, websites, coordinates and Commons logos pulled into the directory; every entity page carries `sameAs` | this page, [[Directory]] |
 | Chat interface over site content | Prototype live at [/chat/](https://mishmash.no/chat/), running in the browser | [[Site Features]] |
+| Semantic search on the reader's device | Experiment live at [/lab/semantic-search/](https://mishmash.no/lab/semantic-search/): the index is embedded at deploy, the query in the browser, nothing sent anywhere | [[Site Features]] |
+| Nynorsk mirror generated at build time | Live at `/nn/`, with a review path and the share measured on [/about/languages/](https://mishmash.no/about/languages/) | [[Nynorsk]] |
+| Heritage objects in place | Live at [/lab/heritage/](https://mishmash.no/lab/heritage/): the National Library, DigitaltMuseum, Europeana and KulturNav through their open APIs | [[Lab]] |
+| The site as open data | Live at [/data/](https://mishmash.no/data/): people, institutions, projects, results and events as JSON and CSV with their licences | [[Site Features]] |
+| Provenance on generated images | Live: IPTC digital source type written at build and checked in CI | [[Scripts and Automation]] |
+| The site's own measurements published | Live: language share, page weight and carbon estimate, accessibility and Lighthouse scores | [[Deployment]] |
 
 Coordination happens through [the MishMash website project](https://mishmash.no/projects/the-mishmash-website/).

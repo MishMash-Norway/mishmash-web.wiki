@@ -15,9 +15,13 @@ On every push to `main`:
 1. Check out the repository with full history, which the next step needs
 2. `scripts/generate_page_git_meta.py` — write last-edited dates for every content file into `site/_data/page_git_meta.yml`. See [[Page Metadata]]
 3. `scripts/generate_ai_colophon_stats.py` — regenerate the AI contribution statistics
-4. `bundle exec jekyll build --trace` — build `site/` into `_site/`
-5. Build every student UI theme into `_site/ui/<name>/`, stripping internal pages and the CNAME from each preview
-6. Upload and deploy to GitHub Pages, live at [mishmash.no](https://mishmash.no) via `CNAME`
+4. `scripts/build_knowledge_base.py` — rebuild the chat knowledge base
+5. Install Apertium, then in one step: `build_nynorsk.py` (the Nynorsk mirror), `measure_languages.py` (the language share), `build_open_data.py` (the JSON and CSV at `/data/`) and `build_avif.py` (AVIF variants of large photographs). See [[Nynorsk]]
+6. `bundle exec jekyll build --trace` — build `site/` into `_site/`
+7. `scripts/measure_page_weight.py` — weigh a set of pages and estimate the carbon per visit, written to `/data/page-weight.json` and shown on the AI colophon
+8. `node scripts/build_embeddings.mjs` — embed the search index for the on-device [semantic search](https://mishmash.no/lab/semantic-search/); the model is cached between runs
+9. Build every student UI theme into `_site/ui/<name>/`, stripping internal pages and the CNAME from each preview
+10. Upload and deploy to GitHub Pages, live at [mishmash.no](https://mishmash.no) via `CNAME`
 
 Deployment retries twice with a pause, because GitHub Pages intermittently fails while syncing files. A first attempt showing as failed is not necessarily a problem.
 
@@ -25,11 +29,11 @@ Deployment retries twice with a pause, because GitHub Pages intermittently fails
 
 ## Quality checks (`web-tests.yml`)
 
-Named "Web Quality Checks". Six jobs:
+Named "Web Quality Checks". Nine jobs, four of them blocking:
 
 | Job | Blocking | What it does |
 | --- | --- | --- |
-| Validate directory data | Yes | `validate_directory.py`, plus a non-blocking readability report (`check_readability.py --strict`) |
+| Validate directory data | Yes | `validate_directory.py`, the script unit tests, a provenance check on generated images, plus a non-blocking readability report (`check_readability.py --strict`) |
 | Build static site | Yes | Apertium is installed and `build_nynorsk.py` generates the Nynorsk mirror, then `jekyll build --trace` |
 | Check links in generated HTML | Yes | htmlproofer, internal links only |
 | Validate HTML (Nu) | Yes | Nu HTML checker over `_site` |
@@ -50,9 +54,12 @@ These block a pull request from merging cleanly. They do not block a direct push
 3. Resolve Wikidata — `sync_wikidata.py` fills `urls.wikidata` and pulls institution facts
 4. Fix reciprocity — `sync_directory_reciprocity.py` repairs bidirectional cross-links
 5. Merge tags — `merge_tags.py` applies `config/tag_merge_map.yml`
-6. Generate artwork — `generate_daily_bubbles.py` regenerates the daily bubble images
-7. Validate — `validate_directory.py` checks directory integrity
-8. Commit and push to `main` if anything changed
+6. Sync Zenodo — `sync_results_from_zenodo.py` collects deposits from the MishMash community and the grant
+7. Generate artwork — `generate_daily_bubbles.py` regenerates the daily bubble images, with their provenance marker
+8. Mark provenance — `image_provenance.py --mark` refreshes the IPTC markers on generated images
+9. Build thumbnails — `build_thumbnails.py` makes the square WebP thumbnails for listings
+10. Validate — `validate_directory.py` checks directory integrity
+11. Commit and push to `main` if anything changed
 
 This workflow pushes directly to `main` without a pull request. Pull before starting work if you rely on up-to-date directory data.
 

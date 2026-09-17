@@ -68,7 +68,7 @@ When adding merge mappings, run `merge_tags.py` so `tag_groups.yml` stays consis
 
 `site/_data/tag_list.yml` is the full normalised vocabulary, generated from the built search index by `scripts/tag_merge.py`. It should match the tags visible on `/search/` with clustering switched off. It is generated, not hand-maintained.
 
-`site/_data/tag_clustering.yml` controls how `/search/` and `/people/network/` group tags. Setting `source: offline` loads precomputed groups from the path in `offline_clusters_path`; `runtime` clusters in the browser instead.
+`site/_data/tag_clustering.yml` controls how `/search/` and `/lab/people-network/` group tags. Setting `source: offline` loads precomputed groups from the path in `offline_clusters_path`; `runtime` clusters in the browser instead.
 
 ## Event tags vs categories
 

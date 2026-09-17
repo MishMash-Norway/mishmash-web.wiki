@@ -8,9 +8,13 @@ Jekyll is configured with `source: site` in the root `_config.yml`. The repo is 
 mishmash-web/
 ├── _config.yml              # Jekyll config (points source at site/)
 ├── Gemfile                  # Ruby dependencies
+├── package.json             # Node tooling: visual regression, embeddings
 ├── .github/workflows/       # CI, deploy, nightly sync
+├── .github/ISSUE_TEMPLATE/  # Forms for corrections, news, events, MeshUps
 ├── config/                  # Local credentials, tag_merge_map.yml
-├── scripts/                 # Python automation and the ui theme switcher
+├── plans/                   # Internal plans, git-ignored, not published
+├── scripts/                 # Python and Node automation, the ui theme switcher
+├── tests/visual/            # Playwright screenshots and their baselines
 ├── themes/                  # Student UI themes, published at /ui/<name>/
 └── site/                    # ← all published site content
     ├── _data/               # YAML data (translations, results, glossary, …)
@@ -19,18 +23,23 @@ mishmash-web/
     ├── _news/               # news collection
     ├── _includes/           # reusable HTML snippets
     ├── _layouts/            # page templates
-    ├── about/               # about & organisation pages
+    ├── _sass/               # shadows the theme's stylesheet (no Google Fonts)
+    ├── .well-known/         # tdmrep.json: text and data mining terms
+    ├── about/               # about, organisation, terms, languages, colophon
     ├── accessibility/       # accessibility statement
-    ├── assets/              # CSS, JS, images, portraits, logos
+    ├── assets/              # CSS, JS, images, portraits, logos, fonts
     ├── chat/                # in-browser chat prototype + knowledge.json
+    ├── data/                # open data page; the JSON and CSV are built at deploy
     ├── events/              # events index, ICS calendar
     ├── faq/                 # frequently asked questions
-    ├── gallery/             # gallery, bubbles, soundscape
+    ├── gallery/             # gallery index and bubbles
     ├── images/              # institution images
-    ├── internal/            # password-protected pages
-    ├── news/                # news index, partner news
-    ├── no/                  # Norwegian pages
-    ├── people/network/      # interactive people network graph
+    ├── internal/            # password-protected pages, incl. brand and surveys
+    ├── kiosk/               # full-screen lobby screen
+    ├── lab/                 # browser experiments (soundscape, network, …)
+    ├── news/                # news index, partner news, in the media
+    ├── nn/                  # reviewed Nynorsk pages (generated ones are nn-auto/)
+    ├── no/                  # Norwegian pages, Bokmål
     ├── privacy/             # privacy statement
     ├── results/             # results list and research pulse
     ├── search/              # search interface
@@ -40,9 +49,15 @@ mishmash-web/
     ├── 404.html
     ├── CNAME
     ├── index.md             # front page
+    ├── llms.txt             # short description for language models
+    ├── manifest.webmanifest # installable web app
     ├── robots.txt
-    └── search.json          # Liquid template → search index
+    ├── search.json          # Liquid template → search index
+    └── sw.js                # service worker for offline reading
 ```
+
+Folders built at deploy and ignored by git: `site/nn-auto/` (the generated Nynorsk mirror), `site/data/*.json` and `*.csv` (open data), `site/assets/images/thumbs/` (listing thumbnails), `*.avif` variants, and `site/_data/translations_nn.yml`, `language_share.yml` and `nynorsk_status.yml`.
+
 
 Build output goes to `_site/` at the repo root (gitignored).
 
@@ -51,7 +66,7 @@ Build output goes to `_site/` at the repo root (gitignored).
 ```yaml
 source: site
 destination: _site
-include: [CNAME]
+include: [CNAME, .well-known]
 markdown: kramdown
 remote_theme: pages-themes/cayman@v0.2.0
 url: "https://mishmash.no"
@@ -92,6 +107,7 @@ Directory entries set explicit permalinks, e.g. `/people/{slug}/`, `/institution
 | `event.html` | Event metadata, iCalendar generation |
 | `internal.html` | Password-gated pages (client-side SHA-256) |
 | `meeting.html` | Board/council meeting pages |
+| `lab.html` | Lab experiments: adds the authors, data and AI note |
 
 ## Includes (`site/_includes/`)
 
@@ -111,7 +127,13 @@ Around thirty reusable snippets. The ones you are most likely to meet:
 | `page-about.html` | The "About the page" footer. See [[Page Metadata]] |
 | `ai-colophon-commits.html` | Commit statistics on the AI colophon |
 | `board_meetings.html`, `council_meetings.html` | Meeting lists |
-| `lang-switcher.html` | English ↔ Norwegian switcher |
+| `lang-switcher.html` | Language drop-down, driven by `_data/languages.yml` |
+| `lab-meta.html` | The lab header line. See [[Lab]] |
+| `heritage.html` | An object from a heritage collection. See [[Lab]] |
+| `photo-carousel.html` | A rotating photo gallery. See [[Adding Images]] |
+| `freesound.html` | A sound from Freesound |
+| `zenodo-list.html` | Deposits from Zenodo on the results page |
+| `nynorsk-note.html` | The notice on generated Nynorsk pages |
 | `audience-switcher.html`, `stretch.html` | Adaptive content. See [[Adaptive Content]] |
 | `gallery-list.html`, `soundscape.html`, `research-pulse.html` | See [[Site Features]] |
 | `institution-map.html` | Map of partner institutions |
@@ -136,6 +158,11 @@ Around thirty reusable snippets. The ones you are most likely to meet:
 | `ui_themes.yml` | Alternative UI themes listed at `/ui/`, including `bubbles`, the pre-2026 look |
 | `ai_colophon.yml` | Generated AI contribution statistics |
 | `page_about_defaults.yml` | Defaults for the "About the page" footer |
+| `languages.yml` | The site's languages, in switch order. See [[Nynorsk]] |
+| `nynorsk_glossary.yml` | Names and terms the Nynorsk translator must not touch |
+| `generated_images.yml` | Generated images and their IPTC digital source type |
+| `zenodo_records.yml` | Deposits from Zenodo (nightly sync) |
+| `translations_nn.yml`, `language_share.yml`, `nynorsk_status.yml` | Generated at build; not in git |
 | `page_git_meta.yml` | Last-edited dates, generated from Git history at deploy |
 
 ## CSS (`site/assets/css/`)
@@ -167,17 +194,13 @@ These are published. The deploy workflow builds every theme it finds into `/ui/<
 
 Guide: [[Visual Identity and Theming]], [[Student Development]] and `themes/README.md` in the repository.
 
-## Multilingual support
+## Languages
 
-- Default: English (`en`)
-- Norwegian: `site/no/` (e.g. `site/no/about/description/index.md`)
-- Set `lang: nb` in Norwegian front matter
-- Link EN ↔ NO with `translation_url`
-- Prefer absolute asset paths (`/assets/...`) in shared includes
+Three versions: English (the source), Bokmål under `/no/`, written by hand, and Nynorsk under `/nn/`, generated from the Bokmål pages at every build. `site/_data/languages.yml` lists them in switch order with each language's code, label, own name, path prefix and front page; the layout computes every page's versions from that list, so the drop-down switch, the `hreflang` links and the section colours follow it. Adding a language means one row, a folder of pages and a strings file. See [[Nynorsk]] for how the mirror is made and reviewed, and `/about/languages/` for the measured share of each language.
 
 ## People network
 
-`site/people/network/index.html` renders an interactive D3 graph of researchers connected by shared institutions, tags, or work packages.
+`site/lab/people-network/index.html` renders an interactive D3 graph of researchers connected by shared institutions, tags, or work packages.
 
 - Connection modes: institutions, tags, work packages (from `site/_data/work_packages.yml`)
 - Role filters: Board, Council, Members (`Member` role), WP Leaders (slugs in `work_packages.yml`)
