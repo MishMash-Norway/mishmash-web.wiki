@@ -74,10 +74,16 @@ urls:
   nva: https://nva.sikt.no/...
   wikidata:
   youtube:
-  facebook:
   mastodon:
   instagram:
 aliases: []
+# Opt in to the member blogs page at /news/member-blogs/
+feeds: []
+# Consent to appear in the directory; the membership form counts for the
+# basic scope, a portrait needs a separate yes
+consent:
+  date:
+  scope: directory
 tags: []
 search_keywords: []
 selected_works: []
@@ -126,6 +132,8 @@ projects: []
 urls:
   website: https://www.uio.no/english/
   wikipedia: https://en.wikipedia.org/wiki/University_of_Oslo
+  wikidata: https://www.wikidata.org/wiki/Q486156
+  ror: https://ror.org/01xtthb56
 layout: page
 permalink: /institutions/university-of-oslo/
 ---
@@ -258,3 +266,7 @@ Directory entries are indexed in `site/search.json` with `type` values `person`,
 ## Slug rules
 
 Lowercase ASCII letters, digits, and hyphens only, as produced by `slugify()` in `scripts/import_people_xlsx_common.py`: accents are stripped and æ→ae, ø→o, å→a (so *Løken* becomes `loken`, *Årstein* becomes `arstein`). Existing slugs follow this rule; do not introduce `oe`/`aa` variants, which would create duplicate entries.
+
+## What a person entry holds, and what may be published
+
+The published fields are professional only: name, position and department, institution and work packages, roles, identifiers (ORCID, NVA, Wikidata), the results synced from NVA, a short bio, the links the person gave, and a portrait where they agreed to one. No private contact details are stored. `consent` records the scope, and the `facebook` field was dropped in September 2026. The [privacy notice](https://mishmash.no/privacy/) states this publicly, along with the rule that the nightly sync never overwrites the hand-entered fields, and how an entry is corrected or unpublished. The same fields, and only those, go into the open data at [/data/](https://mishmash.no/data/).
