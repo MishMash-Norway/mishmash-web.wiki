@@ -120,6 +120,10 @@ The site has a web manifest and a small service worker (`site/sw.js`). Pages a r
 
 `/lab/semantic-search/` searches the site by meaning. `scripts/build_embeddings.mjs` embeds the search index at deploy with a small multilingual sentence model and writes `/data/embeddings.bin` and `.json`; the page runs the same model in the browser (fetched from a content network on first use, about 30 MB) to embed the query and rank items by similarity. Queries never leave the device. Node dependencies are in `package.json`; the deploy workflow caches the model.
 
+## Member blogs
+
+`/news/member-blogs/` gathers the latest posts from members who have opted in, with a link to the source; nothing is copied. A member opts in by having a `feeds` list added to their directory entry, and `scripts/fetch_member_feeds.py` collects the posts nightly. The same script's `--discover` reports which members' personal websites already publish a feed, so they can be invited.
+
 ## In the media
 
 `/news/in-the-media/` lists the media contributions registered in NVA for the centre, with links to the programme or article and the contributors, refreshed nightly with the results; in the news menu in both languages.
