@@ -116,6 +116,10 @@ Every page footer has a "Suggest a change" link that opens a GitHub issue form w
 
 The site has a web manifest and a small service worker (`site/sw.js`). Pages a reader has opened stay readable without coverage, and the site can be installed on a phone. Internal pages, the chat and the search data are never cached. The cache is keyed by the build revision, so a deploy replaces it.
 
+## Semantic search (lab)
+
+`/lab/semantic-search/` searches the site by meaning. `scripts/build_embeddings.mjs` embeds the search index at deploy with a small multilingual sentence model and writes `/data/embeddings.bin` and `.json`; the page runs the same model in the browser (fetched from a content network on first use, about 30 MB) to embed the query and rank items by similarity. Queries never leave the device. Node dependencies are in `package.json`; the deploy workflow caches the model.
+
 ## In the media
 
 `/news/in-the-media/` lists the media contributions registered in NVA for the centre, with links to the programme or article and the contributors, refreshed nightly with the results; in the news menu in both languages.
