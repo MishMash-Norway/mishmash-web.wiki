@@ -158,3 +158,7 @@ Both take `--out file.md`.
 ## Nynorsk mirror
 
 `scripts/build_nynorsk.py` generates the `/nn/` pages from `site/no/` with Apertium before every build; see [[Nynorsk]].
+
+## Open data files
+
+`scripts/build_open_data.py` writes the JSON and CSV files under `site/data/` before every build; the files are ignored by git. `scripts/measure_languages.py` writes the language share used on `/about/languages/`. Both run in the same CI step as the Nynorsk generator.
