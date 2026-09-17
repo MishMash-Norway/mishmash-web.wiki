@@ -5,7 +5,7 @@ The site deploys automatically to GitHub Pages when changes merge to `main`.
 | Workflow | Trigger | What it does |
 | --- | --- | --- |
 | `pages.yml` | Push to `main`, manual | Builds the site and the theme previews, deploys to GitHub Pages |
-| `web-tests.yml` | Pull request, push to `main`, manual | Six quality checks |
+| `web-tests.yml` | Pull request, push to `main`, manual | Nine quality checks, four blocking |
 | `enrich-directory-people.yml` | Daily 05:00 UTC, manual | Nightly data sync; may commit to `main` |
 
 ## Build and deploy (`pages.yml`)

@@ -42,6 +42,9 @@ On the pull request page, the checks appear at the bottom and take a few minutes
 | Validate HTML (Nu) | Yes | The generated HTML is well formed |
 | Accessibility scan (Pa11y) | Yes | Contrast, image descriptions, keyboard access |
 | External link audit | No | Links to other websites still resolve |
+| Student themes | No | The themes build, and their front pages are scanned and screenshotted |
+| Visual regression | No | Seven stable pages still look as they did |
+| Lighthouse | No | Performance, accessibility and best practice scores |
 
 A red cross means click through to the log and fix it. Push another commit to the same branch and the checks run again. There is no limit on attempts, and nothing is published while you iterate.
 

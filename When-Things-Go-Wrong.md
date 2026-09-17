@@ -14,7 +14,7 @@ Two separate things run on every change, and they behave differently.
 
 `Deploy Jekyll site to Pages` builds and publishes the site. If this one fails, nothing is published and mishmash.no keeps showing the previous version. The live site is safe; your change simply is not on it.
 
-`Web Quality Checks` runs six checks on the result: directory data, the build, internal links, external links, HTML validity and accessibility. This one is a report, not a gate. When you commit directly to `main`, a failure here does not stop publication. The site goes live with the problem, and the red cross is telling you to go and fix it.
+`Web Quality Checks` runs nine checks on the result: directory data (with the script tests and the image provenance check), the build, internal links, HTML validity, accessibility, and, without blocking, external links, the student themes, visual regression and Lighthouse. This one is a report, not a gate. When you commit directly to `main`, a failure here does not stop publication. The site goes live with the problem, and the red cross is telling you to go and fix it.
 
 That asymmetry is the main reason to use [[Branches and Pull Requests]] for anything larger than a sentence. On a pull request, the checks run before the change reaches the live site.
 
