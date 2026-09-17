@@ -154,3 +154,7 @@ Two read-only scripts write Markdown reports and change nothing:
 - `scripts/report_openalex.py` takes every DOI in the results list and reports what OpenAlex (open-access status, citations, abstracts, topics) and Crossref (licences) would add.
 
 Both take `--out file.md`.
+
+## Nynorsk mirror
+
+`scripts/build_nynorsk.py` generates the `/nn/` pages from `site/no/` with Apertium before every build; see [[Nynorsk]].

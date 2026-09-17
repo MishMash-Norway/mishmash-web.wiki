@@ -30,7 +30,7 @@ Named "Web Quality Checks". Six jobs:
 | Job | Blocking | What it does |
 | --- | --- | --- |
 | Validate directory data | Yes | `validate_directory.py`, plus a non-blocking readability report (`check_readability.py --strict`) |
-| Build static site | Yes | `jekyll build --trace` |
+| Build static site | Yes | Apertium is installed and `build_nynorsk.py` generates the Nynorsk mirror, then `jekyll build --trace` |
 | Check links in generated HTML | Yes | htmlproofer, internal links only |
 | Validate HTML (Nu) | Yes | Nu HTML checker over `_site` |
 | Accessibility scan (Pa11y) | Yes | pa11y-ci with the axe-core and HTML CodeSniffer engines against the pages listed in `.pa11yci.json`, in both languages; any error fails |

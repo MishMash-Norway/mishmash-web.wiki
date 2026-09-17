@@ -23,6 +23,7 @@
   - [[Page Metadata]]
   - [[Adaptive Content]]
   - [[Lab]]
+  - [[Nynorsk]]
   - [[Search]]
   - [[Deployment]]
   - [[Scripts and Automation]]
