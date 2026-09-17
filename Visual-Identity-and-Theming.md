@@ -1,6 +1,6 @@
 The website adopted the MishMash visual identity on 13 September 2026: a stacked MISH/MASH wordmark, four pastel surface colours with a matched wordmark colour for each, and a condensed bold typeface. This page says where the identity lives in the repository, how to use it when you add or change something, and how the site's whole look can be swapped.
 
-The identity is shown publicly at [mishmash.no/about/brand/](https://mishmash.no/about/brand/) (Norwegian: [/no/about/brand/](https://mishmash.no/no/about/brand/)), with the rules and the logo files for download. The reference for developers and automated tools is [`BRAND.md`](https://github.com/MishMash-Norway/mishmash-web/blob/main/BRAND.md) in the repository.
+The identity is shown on the internal page [mishmash.no/internal/brand/](https://mishmash.no/internal/brand/) (Norwegian: [/no/about/brand/](https://mishmash.no/no/about/brand/)), with the rules and the logo files for download. The reference for developers and automated tools is [`BRAND.md`](https://github.com/MishMash-Norway/mishmash-web/blob/main/BRAND.md) in the repository.
 
 ## Where the identity lives
 
@@ -16,7 +16,7 @@ The identity is shown publicly at [mishmash.no/about/brand/](https://mishmash.no
 | The bubbles (news and event thumbnails, placeholder portraits), recoloured | `site/assets/images/bubbles/` |
 | Header, section colour, favicon and social image | `site/_layouts/default.html` |
 | Tagline and the "Visual identity" menu label, both languages | `identity_tagline`, `nav_about_brand` in `site/_data/translations.yml` |
-| The brand page | `site/about/brand/index.md`, `site/no/about/brand/index.md` |
+| The brand page | `site/internal/brand/index.md` (Norwegian: `site/no/internal/brand/index.md`), `site/no/about/brand/index.md` |
 | Regenerating the animated wordmark and derived images | `scripts/build_identity_logo.py` (only if the wordmark changes) |
 | Social and contact icons: green tile, ink outline glyph (Tabler Icons, MIT) | `site/assets/images/icons/catalogue/`, built by `scripts/build_icons.py` |
 
