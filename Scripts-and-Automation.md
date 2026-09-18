@@ -22,6 +22,7 @@ Paths default to `site/` (see `scripts/repo_paths.py`). Full details: [scripts/R
 | `tag_merge.py` | The merge logic used by `merge_tags.py` |
 | `sync_wikidata.py` | Resolve Wikidata identifiers; pull institution facts (coordinates, logo, website, ROR, short name) and fill `urls.ror` and `urls.website` where an entry has none |
 | `sync_results_from_zenodo.py` | Collect deposits from the [MishMash community on Zenodo](https://zenodo.org/communities/mishmash/) and from deposits naming the Research Council grant, into `site/_data/zenodo_records.yml`. Nightly |
+| `sync_research_catalogue.py` | Harvest 12 Research Catalogue portals over OAI-PMH, match exposition creators against the directory by name and alias, enrich each hit through the portal search JSON, and write `site/_data/research_catalogue.yml`. Cover images are downloaded to `site/assets/images/expositions/` only when the work carries a Creative Commons licence. Nightly |
 | `report_wikidata_diff.py` | Read-only report: where the directory and Wikidata disagree, and what each side lacks |
 | `report_openalex.py` | Read-only report: what OpenAlex and Crossref would add to the results that carry a DOI |
 | `import_people_from_xlsx.py` (+ `import_people_xlsx_common.py`) | Import people from the participation-form and directory-form XLSX exports: consent filter, URLs, work packages, position, department, institution (resolved via institution aliases), tags. `--dry-run` first. See [[Directory]] |
@@ -35,12 +36,13 @@ Paths default to `site/` (see `scripts/repo_paths.py`). Full details: [scripts/R
 
 1. `enrich_directory_from_nva.py --discover-nva --discover-nva-loose --max-works 10`
 2. `sync_results_from_nva.py`
-3. `sync_wikidata.py`
-4. `sync_directory_reciprocity.py`
-5. `merge_tags.py`
-6. `generate_daily_bubbles.py`
-7. `validate_directory.py`
-8. Commit changes under `site/_directory/`, `site/_data/` and `site/assets/images/`
+3. `sync_results_from_zenodo.py`, then `sync_research_catalogue.py`, then `fetch_member_feeds.py`
+4. `sync_wikidata.py`
+5. `sync_directory_reciprocity.py`
+6. `merge_tags.py`
+7. `generate_daily_bubbles.py`
+8. `validate_directory.py`
+9. Commit changes under `site/_directory/`, `site/_data/`, `site/_events/` and the portrait, daily-bubble and exposition image folders; the job refuses to push anything outside those paths
 
 NVA credentials: `config/README.md` — never commit credential files. GitHub Actions uses the repository secrets `NVA_CLIENT_ID` and `NVA_CLIENT_SECRET`.
 

@@ -16,11 +16,13 @@ Written by hand, using HTML `<details>` elements so each answer expands. To add 
 
 ## Gallery
 
-`/gallery/`, built from `site/_data/gallery.yml` by `_includes/gallery-list.html`.
+`/gallery/`, built by `_includes/gallery-list.html` from two sources.
 
-Curated artistic and scientific work from the MishMash community. Artistic results registered in the national research archive — exhibitions, performances — are added automatically; the data file is for work that lives elsewhere and deserves a place in the overview.
+The main list is the expositions published by members in the [Research Catalogue](https://www.researchcatalogue.net/), in `site/_data/research_catalogue.yml`, harvested nightly by `sync_research_catalogue.py` and rendered by `_includes/exposition-list.html`. Each card shows the cover image where the work's licence allows it, the title linked to the exposition, the authors with directory members linked to their pages, the abstract and a line giving year, portal, licence and DOI. Nothing there is edited by hand.
 
-Each entry has `title`, `url`, `kind`, `byline`, `description` and optionally `year` and `external`. Norwegian variants are `title_nb`, `kind_nb` and so on. Adding an entry means adding a block to the YAML file.
+Under "Selected works" comes the curated file `site/_data/gallery.yml`, for artistic work that lives outside the Research Catalogue. Each entry has `title`, `url`, `kind`, `byline`, `description` and optionally `year` and `external`. Norwegian variants are `title_nb`, `kind_nb` and so on. Adding an entry means adding a block to the YAML file. The heading only appears when the file has entries.
+
+Artistic results registered in the national research archive stay in the [results list](https://mishmash.no/results/), where the metadata belongs; the gallery shows works, not records.
 
 The site's own pieces are not here: the bubbles, the daily artwork, the soundscape, the people network, the heritage viewer and the semantic search are in the [[Lab]], and alternative interfaces at `/ui/`. The gallery is for artistic work from the network.
 
