@@ -77,7 +77,8 @@ urls:
   mastodon:
   instagram:
 aliases: []
-# Give a feed and the newest posts appear on your own directory page
+# Give a feed and the five newest posts appear on your own directory page,
+# collected nightly; a Hugo site usually has one at /index.xml
 feeds: []
 # Consent to appear in the directory; the membership form counts for the
 # basic scope, a portrait needs a separate yes

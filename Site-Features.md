@@ -146,7 +146,7 @@ The site has a web manifest and a small service worker (`site/sw.js`). Pages a r
 
 ## Posts from members' own sites
 
-A member who gives a feed gets their latest posts on their own directory page, under "Latest posts", with a link to each post and to the feed; nothing is copied beyond a title, a date and a line. A member opts in by having a `feeds` list added to their directory entry, and `scripts/fetch_member_feeds.py` collects the posts nightly into `site/_data/member_posts.yml`, which `_includes/member-posts.html` reads. The same script's `--discover` reports which members' personal websites already publish a feed, so they can be invited.
+A member who gives a feed gets their five most recent posts on their own directory page, under "Latest posts", with a link to each post and to the feed; nothing is copied beyond a title, a date and a line. A member opts in by having a `feeds` list added to their directory entry, and `scripts/fetch_member_feeds.py` collects the posts nightly into `site/_data/member_posts.yml`, which is committed by the nightly job and read by `_includes/member-posts.html`. Keeping the file in git means a feed that is down for a night does not empty a page. The same script's `--discover` reports which members' personal websites already publish a feed, so they can be invited.
 
 The page that used to gather all of these in one place is gone; its address redirects to the people directory. Project pages use the generic page layout and do not show posts, although the script collects them for projects too.
 
