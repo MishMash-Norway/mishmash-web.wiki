@@ -14,6 +14,19 @@ Editing the front page usually means editing the data behind one of those blocks
 
 Written by hand, using HTML `<details>` elements so each answer expands. To add a question, copy the pattern from a neighbouring entry, including the `id` attribute, which makes individual questions linkable.
 
+## The about pages
+
+Written by hand, in English under `site/about/` and in Bokmål under `site/no/about/`, and listed on `/about/`. Both versions must be edited together; the Nynorsk edition is generated.
+
+- **Description** carries the argument of the centre: why, how, what, what it has undertaken, when and who. It uses reading levels, so a change usually has to be made at each level.
+- **Organisation** says how each body is composed and how often it meets; the subpages list the members.
+- **Open research** states how the centre publishes, shares data and releases code, and why it says open research rather than open science. Link here rather than restating the rules on another page.
+- **Research training** covers doctoral fellows, the micro courses at the symposia, students, and lifelong learning.
+- **Code of conduct** says what the centre expects of everyone taking part and how to raise a concern. It is revised with the members at the symposia, so expect it to change.
+- **Terms**, **glossary**, **languages** and the **AI colophon** are described in their own sections below.
+
+Each work package page ends with a short sustainability section naming the UN Sustainable Development Goals its work serves, and pointing to the open research page.
+
 ## Gallery
 
 `/gallery/`, built by `_includes/gallery-list.html` from two sources.
