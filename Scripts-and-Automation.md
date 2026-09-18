@@ -103,7 +103,7 @@ Events and partner events are otherwise written by hand — see [[Adding Events]
 | `nva_result_types.py`, `nva_publication_contributors.py` | Shared NVA parsing helpers |
 | `measure_languages.py` | Count the words per language in the page sources → `site/_data/language_share.yml`, shown on `/about/languages/` |
 | `subset_fonts.py` | Rewrite the font files inside `_site` with only the characters the built site uses, read from the HTML, the search index and the open data, plus a safety set for Norwegian, Sami and Kven letters and common punctuation. 450 kB to 201 kB. The sources under `site/assets/fonts/` are never touched. At deploy, after the build |
-| `measure_page_weight.py` | Weigh a set of built pages and estimate the carbon per visit → `_site/data/page-weight.json`, shown on the AI colophon. Counts the HTML and the assets a page links, including preloaded fonts, not fonts a browser finds inside a stylesheet |
+| `measure_page_weight.mjs` | Weigh a set of built pages in a headless browser with an empty cache, against a server that compresses text as GitHub Pages does, and estimate the carbon per visit → `_site/data/page-weight.json`, shown on the AI colophon. Counts everything a reader of the whole page is sent, but not the slides a carousel keeps hidden and not pictures hotlinked from other sites. Needs Playwright and its Chromium |
 | `build_open_data.py` | Build the JSON and CSV files at `/data/` from the directory, results and events |
 | `build_embeddings.mjs` | Embed the search index for the on-device semantic search (Node, not Python) |
 | `build_nynorsk.py` | Generate the Nynorsk mirror from the Bokmål pages. See [[Nynorsk]] |
@@ -144,7 +144,6 @@ python3 scripts/test_orcid_work_types.py
 python3 scripts/test_build_nynorsk.py
 python3 scripts/test_measure_languages.py
 python3 scripts/test_build_open_data.py
-python3 scripts/test_measure_page_weight.py
 python3 scripts/test_subset_fonts.py
 python3 scripts/test_sync_research_catalogue.py
 python3 scripts/test_image_provenance.py
@@ -173,7 +172,7 @@ python3 scripts/build_open_data.py      # the JSON and CSV at /data/
 python3 scripts/build_avif.py           # AVIF variants of large photographs
 bundle exec jekyll build --trace
 python3 scripts/subset_fonts.py         # cut the fonts in _site to the characters used
-python3 scripts/measure_page_weight.py  # page weight and carbon, after the build
+node scripts/measure_page_weight.mjs    # page weight and carbon, after the build
 node scripts/build_embeddings.mjs       # embeddings for /lab/semantic-search/ (npm ci first)
 ```
 

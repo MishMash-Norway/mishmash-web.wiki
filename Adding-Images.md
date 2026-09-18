@@ -103,7 +103,7 @@ galleries:
 {% include photo-carousel.html name="evening" %}
 ```
 
-The gallery advances by itself every few seconds, stops when the reader hovers, focuses or presses Pause, stays still for readers who ask their system for reduced motion, and shows the photos one after another when JavaScript is off. Every photo needs `alt` text. See `/news/opening-conference/` for an example.
+The gallery advances by itself every few seconds, stops when the reader hovers, focuses or presses Pause, stays still for readers who ask their system for reduced motion, and shows the photos one after another when JavaScript is off. Only the first photo is sent to a reader who arrives; the rest are fetched as the gallery reaches them, so a gallery of twenty photos costs a visit one. Every photo needs `alt` text. See `/news/opening-conference/` for an example.
 
 ## Galleries
 
