@@ -18,7 +18,7 @@ On every push to `main`:
 4. `scripts/build_knowledge_base.py` — rebuild the chat knowledge base
 5. Install Apertium, then in one step: `build_nynorsk.py` (the Nynorsk mirror), `measure_languages.py` (the language share), `build_open_data.py` (the JSON and CSV at `/data/`) and `build_avif.py` (AVIF variants of large photographs). See [[Nynorsk]]
 6. `bundle exec jekyll build --trace` — build `site/` into `_site/`
-7. `scripts/measure_page_weight.py` — weigh a set of pages and estimate the carbon per visit, written to `/data/page-weight.json` and shown on the AI colophon
+7. `scripts/subset_fonts.py` — cut the font files in the build down to the characters the site uses, then `scripts/measure_page_weight.py` — weigh a set of pages and estimate the carbon per visit, written to `/data/page-weight.json` and shown on the AI colophon
 8. `node scripts/build_embeddings.mjs` — embed the search index for the on-device [semantic search](https://mishmash.no/lab/semantic-search/); the model is cached between runs
 9. Build every student UI theme into `_site/ui/<name>/`, stripping internal pages and the CNAME from each preview
 10. Upload and deploy to GitHub Pages, live at [mishmash.no](https://mishmash.no) via `CNAME`
