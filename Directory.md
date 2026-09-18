@@ -77,7 +77,7 @@ urls:
   mastodon:
   instagram:
 aliases: []
-# Opt in to the member blogs page at /news/member-blogs/
+# Give a feed and the newest posts appear on your own directory page
 feeds: []
 # Consent to appear in the directory; the membership form counts for the
 # basic scope, a portrait needs a separate yes
