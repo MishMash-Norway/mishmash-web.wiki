@@ -105,6 +105,16 @@ galleries:
 
 The gallery advances by itself every few seconds, stops when the reader hovers, focuses or presses Pause, stays still for readers who ask their system for reduced motion, and shows the photos one after another when JavaScript is off. Only the first photo is sent to a reader who arrives; the rest are fetched as the gallery reaches them, so a gallery of twenty photos costs a visit one. Every photo needs `alt` text. See `/news/opening-conference/` for an example.
 
+## Video
+
+A video on YouTube goes in through an include, never as an `<iframe>`:
+
+```liquid
+{% include youtube.html id="rq8UnZlzYk4" title="The opening ceremony" %}
+```
+
+The page then shows a poster and a button. Nothing reaches YouTube until a reader presses it, and the player that appears loads from the no-cookie domain. Add `lang="nb"` on a Bokmål page so the note under the button is in Norwegian. The privacy page describes this, so an embedded player pasted straight into a post would make that description untrue.
+
 ## Galleries
 
 The `/gallery/` page collects artistic and scientific work from the MishMash community. It is built from `site/_data/gallery.yml` rather than from image frontmatter, and follows its own conventions. See [[Site Features]].
