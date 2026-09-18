@@ -22,11 +22,11 @@ Curated artistic and scientific work from the MishMash community. Artistic resul
 
 Each entry has `title`, `url`, `kind`, `byline`, `description` and optionally `year` and `external`. Norwegian variants are `title_nb`, `kind_nb` and so on. Adding an entry means adding a block to the YAML file.
 
-Two sub-pages sit under it: `/gallery/bubbles/`, an interactive version of the bubbles, the centre's emblem until 2026, and `/lab/soundscape/`.
+The site's own pieces are not here: the bubbles, the daily artwork, the soundscape, the people network, the heritage viewer and the semantic search are in the [[Lab]], and alternative interfaces at `/ui/`. The gallery is for artistic work from the network.
 
 ## Lab
 
-`/lab/` collects the browser experiments: each page with the `lab` layout is listed with its authors, data note and AI note. The soundscape and the people network live there. How to add one: [[Lab]].
+`/lab/` collects the browser experiments, shown as cards: every page with the `lab` layout is listed with its authors, data note and AI note. Six pieces live there: the [interactive bubbles](https://mishmash.no/lab/bubbles/), [today's generated artwork](https://mishmash.no/lab/daily-bubbles/), the [research soundscape](https://mishmash.no/lab/soundscape/), the [people network](https://mishmash.no/lab/people-network/), [heritage objects](https://mishmash.no/lab/heritage/) and [semantic search](https://mishmash.no/lab/semantic-search/). How to add one: [[Lab]].
 
 ## Soundscape
 
