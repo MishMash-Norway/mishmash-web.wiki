@@ -86,6 +86,9 @@ See [[Page Metadata]] for the per-page half of the same idea.
 
 Rendering result types consistently across archives takes a small system of its own: `site/_data/result_type_normalize.yml` and `result_type_order.yml`, plus the `nva-*` includes that normalise, order, resolve and render each card. Do not hand-edit the results data. See [[Directory]] and [[Scripts and Automation]].
 
+A result that carries a DOI also says whether a reader without a subscription can open it. The status comes from OpenAlex and the licence from Crossref, collected nightly into `site/_data/results_openalex.yml`; a card with a free version shows a mark, the Creative Commons licence where there is one, and a link to that version.
+
+
 ## Student UI themes
 
 `/ui/`, listing alternative frontends built by student groups, from `site/_data/ui_themes.yml`.
