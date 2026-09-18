@@ -54,15 +54,19 @@ Filters for board, council, members and work package leaders. Tag display groups
 
 `_includes/institution-map.html`, with coordinates in `site/_data/institution_locations.yml`. Coordinates are also pulled from Wikidata into `site/_data/wikidata_institutions.yml`.
 
-## Chat
+## Ask MishMash
 
-`/chat/`, an experimental interface for asking questions about the site's content.
+`/chat/`, where a reader asks a question and gets an answer written from this site's pages.
 
-The model runs entirely in the visitor's browser through WebLLM, so nothing is sent to a server. It is downloaded once and cached. Visitors choose between several small models.
+The model runs in the reader's browser through WebLLM, so the question and the answer stay on their machine. Two things come from elsewhere on a first visit: the model, from its public host, and the runtime, from a package mirror. If the mirror cannot be reached the page says so and the knowledge base still loads.
 
-The knowledge base is `site/chat/knowledge.json`, around a megabyte, built by `scripts/build_knowledge_base.py` from pages, news, events and the directory, and rebuilt automatically at every deploy. Extra documents can be added by putting Markdown or text files in `site/chat/docs/` and rebuilding.
+The assistant answers only from the passages it is given, says so when they do not cover the question, and every answer lists the pages it used, as links: each passage carries the address of its page.
 
-This is a prototype rather than a supported feature.
+The knowledge base is `site/chat/knowledge.json`, around a megabyte, built by `scripts/build_knowledge_base.py` from pages, news, events and the directory, and rebuilt at every deploy. The generated Nynorsk pages and the Bokmål ones are skipped, since they repeat the English content. Extra documents can be added by putting Markdown or text files in `site/chat/docs/` and rebuilding; those have no page to link to, so they appear as a name without a link.
+
+Retrieval lives in `site/assets/js/chat-retrieval.js` rather than in the page, so that it can be measured. `tests/chat/questions.json` holds questions with the page that should answer each, and a CI job (`scripts/eval_chat_retrieval.mjs`) fails when fewer than 85 per cent of them find their page among the four passages retrieved. Add a question whenever a real one comes in. The same job checks that the JavaScript tokenizer still agrees with the Python one that builds the index, against `tests/chat/tokenizer-cases.json`.
+
+The answers are written by a small model and can be wrong; the pages it names are the record.
 
 ## Partner news and partner events
 

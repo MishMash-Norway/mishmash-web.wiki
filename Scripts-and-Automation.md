@@ -92,7 +92,8 @@ Events and partner events are otherwise written by hand — see [[Adding Events]
 
 | Script | Purpose |
 | --- | --- |
-| `build_knowledge_base.py` | Build `site/chat/knowledge.json` for the chat page. Runs at every deploy (`pages.yml`) |
+| `build_knowledge_base.py` | Build `site/chat/knowledge.json` for Ask MishMash: one passage per section, each with the address of the page it comes from. Runs at every deploy (`pages.yml`) |
+| `eval_chat_retrieval.mjs` | Score the retrieval against `tests/chat/questions.json` and check the two tokenizers still agree. Fails below 85 per cent. Runs in the quality checks |
 
 ## Site metadata and quality
 
