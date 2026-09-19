@@ -33,6 +33,12 @@ A Europeana record of type sound or video gets a player instead of a picture, wi
 
 See [mishmash.no/lab/heritage/](https://mishmash.no/lab/heritage/) for the examples: three pictures, an authority, a recording and a film.
 
+## Publishing an analysis rather than a recording
+
+`/lab/opening-ceremony/` is the pattern for a piece built on a recording. The analysis runs locally with [avsegmenter](https://github.com/fourMs/avsegmenter) in the event's own folder; what the site gets is a small extract, 14 kB of JSON under `site/assets/data/`, holding the parts, the sound kinds, the speaker turns and a loudness curve. The recording itself stays where it was published, and the page fetches nothing from it until a reader presses play.
+
+Two habits go with it. Say what the analysis missed, on the page, in the same voice as what it found. And keep speaker clusters unnamed unless a person has checked them: the pipeline says "this sounds like the same voice", not who it is.
+
 ## Related
 
 - [[Site Features]] for the pieces that exist
