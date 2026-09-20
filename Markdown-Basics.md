@@ -31,11 +31,21 @@ Leave a blank line before a list. Without it the list gets absorbed into the par
 
 ## House style
 
-Two conventions on this site, both visible if you read a few existing pages:
+Three conventions on this site, all visible if you read a few existing pages:
 
 Write plain prose. Avoid bold in the middle of sentences; if a point needs emphasis, structure the sentence so it lands on its own. Backticks for filenames and literal on-screen labels are fine and encouraged.
 
 Write for a reader who is not in your field. This is a centre spanning music, informatics, media studies, law and library science, and the site is read by the public.
+
+No dashes with spaces around them. A sentence broken by ` — ` is the clearest sign that a paragraph came out of a language model, and the site is written by people. Use a comma, a colon or a full stop, and where you want a dash pair, a pair of commas does the same job:
+
+| Instead of | Write |
+| --- | --- |
+| `Yes — the site is a playground` | `Yes. The site is a playground` |
+| `three levels — Simple, Standard and Advanced — and you choose` | `three levels, Simple, Standard and Advanced, and you choose` |
+| `- [Glossary](/about/glossary/) — key terms` | `- [Glossary](/about/glossary/): key terms` |
+
+An en dash with no spaces is correct where it joins two things, and stays: `13–14 April`, `nob–nno`. So is any dash inside somebody else's words, such as the title of a talk, a partner's own name or a speaker's abstract. `scripts/check_dashes.py` runs on every push and reports the rest; it lists the accepted exceptions with the reason for each.
 
 ## Frontmatter
 
