@@ -93,6 +93,24 @@ If your text appears but the formatting is wrong, it is Markdown rather than the
 
 If an event does not show up, check the date, including the year, and check that the work package is in `categories` and not in `tags`. See [[Adding Events]].
 
+If part of a page is missing and you are editing a template rather than content, suspect the condition that decides whether to show it. Liquid has no operator precedence and no brackets: it reads a chain of `and` and `or` from the right, one operator at a time. A chain of only `and`, or only `or`, behaves as you would expect. A chain that mixes them does not:
+
+```liquid
+{% if a and a != '' or b and b != '' %}
+```
+
+means `a and (a != '' or (b and b != ''))`, so it demands `a` before it will look at `b`. The institution pages carried exactly that for a while, asking for a summary or a website or a Wikipedia link, and actually requiring the summary. Institutions with no description lost their links too.
+
+Write one test per line instead, and combine the results:
+
+```liquid
+{% assign has_summary = false %}{% if page.summary and page.summary != '' %}{% assign has_summary = true %}{% endif %}
+{% assign has_website = false %}{% if page.urls.website and page.urls.website != '' %}{% assign has_website = true %}{% endif %}
+{% if has_summary or has_website %}
+```
+
+`scripts/check_liquid_conditions.py` reports any condition that mixes the two operators, and runs on every push.
+
 ## When to ask instead
 
 Ask if the same check keeps failing after two attempts, if the failure is in a file you did not touch, or if you are about to change something shared such as a layout, `custom.css`, or `_config.yml`. Small mistakes there affect every page on the site.
