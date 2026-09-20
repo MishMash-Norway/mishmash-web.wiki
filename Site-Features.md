@@ -41,7 +41,7 @@ The site's own pieces are not here: the bubbles, the daily artwork, the soundsca
 
 ## Lab
 
-`/lab/` collects the browser experiments, shown as cards: every page with the `lab` layout is listed with its authors, data note and AI note. Seven pieces live there: the [interactive bubbles](https://mishmash.no/lab/bubbles/), [today's generated artwork](https://mishmash.no/lab/daily-bubbles/), the [research soundscape](https://mishmash.no/lab/soundscape/), the [people network](https://mishmash.no/lab/people-network/), [heritage objects](https://mishmash.no/lab/heritage/), [semantic search](https://mishmash.no/lab/semantic-search/) and [the opening ceremony as a machine heard it](https://mishmash.no/lab/opening-ceremony/). How to add one: [[Lab]].
+`/lab/` collects the browser experiments, shown as cards: every page with the `lab` layout is listed with its authors, data note and AI note. Eight pieces live there: the [interactive bubbles](https://mishmash.no/lab/bubbles/), [today's generated artwork](https://mishmash.no/lab/daily-bubbles/), the [research soundscape](https://mishmash.no/lab/soundscape/), the [people network](https://mishmash.no/lab/people-network/), [heritage objects](https://mishmash.no/lab/heritage/), [semantic search](https://mishmash.no/lab/semantic-search/) [the opening ceremony as a machine heard it](https://mishmash.no/lab/opening-ceremony/) and [two sounds from Freesound convolved](https://mishmash.no/lab/sound-actions/). How to add one: [[Lab]].
 
 ## Soundscape
 
