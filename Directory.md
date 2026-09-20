@@ -26,7 +26,7 @@ Each entry is a Markdown file with YAML front matter. Body content is optional.
 | --- | --- | --- |
 | Person | `/people/{slug}/` | `/directory/people/{slug}/` |
 | Institution | `/institutions/{slug}/` | `/directory/institutions/{slug}/` |
-| Project | `/projects/{slug}/` | — |
+| Project | `/projects/{slug}/` | none |
 
 ## Cross-links
 
@@ -135,6 +135,7 @@ urls:
   wikipedia: https://en.wikipedia.org/wiki/University_of_Oslo
   wikidata: https://www.wikidata.org/wiki/Q486156
   ror: https://ror.org/01xtthb56
+  brreg: https://virksomhet.brreg.no/nb/oppslag/enheter/971035854
 layout: page
 permalink: /institutions/university-of-oslo/
 ---
@@ -142,7 +143,17 @@ permalink: /institutions/university-of-oslo/
 
 ## Wikidata
 
-`python3 scripts/sync_wikidata.py` resolves Wikidata QIDs into `urls.wikidata` — people matched exactly via ORCID (P496), institutions via their English Wikipedia article — and pulls basic institution facts (coordinates, logo, website, inception) into `site/_data/wikidata_institutions.yml`. Ambiguous ORCID matches (duplicate Wikidata items) are skipped with a warning. Person pages show a Wikidata icon; institution pages link Wikidata next to Wikipedia.
+`python3 scripts/sync_wikidata.py` resolves Wikidata QIDs into `urls.wikidata`, with people matched exactly via ORCID (P496) and institutions via their English Wikipedia article, and pulls basic institution facts (coordinates, logo, website, inception) into `site/_data/wikidata_institutions.yml`. Ambiguous ORCID matches (duplicate Wikidata items) are skipped with a warning. Person pages show a Wikidata icon; institution pages link Wikidata next to Wikipedia.
+
+## Register identifiers
+
+An institution page carries four pointers beside its website: Wikipedia, Wikidata, ROR and, for a Norwegian body, Enhetsregisteret. `python3 scripts/sync_institution_registers.py` fills the last three from Wikidata, which already records the Norwegian organisation number as property P2333 for most of them, along with the country.
+
+Two things to know before running it.
+
+Searching Enhetsregisteret by name does not work. It returned an unrelated company registered that year for one centre, and a chamber choir for a festival. The script never matches on name; it takes the number from Wikidata and then checks that the register's own website agrees with the directory's.
+
+Wikidata records the number of a **legal entity**. A research centre inside a university or a foundation is not one, so the number recorded against it may be its parent's. Two entries here are in that position, and the check flags them instead of filing a centre under its owner. Anything the script cannot confirm is printed for a person rather than written.
 
 ## NVA and ORCID sync
 
@@ -208,7 +219,7 @@ Rules the importer enforces:
 - Only rows answering **Yes** to "Do you want to be added to the MishMash directory?" are imported. Rows without an answer (submitted before the question existed, spring 2026) are skipped and need a follow-up with the person.
 - New entries are created from `people/_template/` and published straight away, since the person consented on the form. Run `enrich_directory_from_nva.py --discover-nva --slug <slug>` for them afterwards, then check position, department, tags and institution.
 - Existing entries are matched by slug or by `aliases`; URLs are filled, `wps` merged, and only *empty* position/department/institution/tags are filled. `roles` and the bio are never touched.
-- `institution` must be a slug. The importer matches the submitted institution name against `name`, `short_name`, `slug` and `aliases` of the institution entries and warns about anything it cannot resolve. Create the institution (copy `institutions/_template/`, fill `name`, `short_name`, `country`, `city`, `urls.website`) or add the spelling to an existing entry's `aliases`, then re-run — re-running is safe.
+- `institution` must be a slug. The importer matches the submitted institution name against `name`, `short_name`, `slug` and `aliases` of the institution entries and warns about anything it cannot resolve. Create the institution (copy `institutions/_template/`, fill `name`, `short_name`, `country`, `city`, `urls.website`) or add the spelling to an existing entry's `aliases`, then re-run, which is safe to repeat.
 - People with `urls.nva` get position, department, institution, tags and summary overwritten by the nightly NVA sync. Lasting fixes for them belong in NVA.
 
 Also make sure `wps` is set: the WP pages list every person whose `wps` contains the label, or who takes part in a seed-funding project tagged with it (`_includes/wp-directory-list.html`). WP leaders come from `site/_data/work_packages.yml` and are listed separately.
@@ -246,17 +257,17 @@ python3 scripts/sync_directory_reciprocity.py
 
 ## Tags
 
-Research tags appear in `tags` and `search_keywords` on profiles and events. NVA import can introduce spelling variants. Normalise with the tag merge tooling — see [[Tags and Keywords]]. The nightly CI runs `merge_tags.py` after each NVA sync.
+Research tags appear in `tags` and `search_keywords` on profiles and events. NVA import can introduce spelling variants. Normalise with the tag merge tooling; see [[Tags and Keywords]]. The nightly CI runs `merge_tags.py` after each NVA sync.
 
 ## People network
 
 `/lab/people-network/` visualises connections by institution, tag, or work package.
 
 Role filters:
-- Board — roles containing "Board"
-- Council — roles containing "Council"
-- Members — exact role `Member`
-- WP Leaders — slugs listed in `site/_data/work_packages.yml` (all 21)
+- Board: roles containing "Board"
+- Council: roles containing "Council"
+- Members: exact role `Member`
+- WP Leaders: slugs listed in `site/_data/work_packages.yml` (all 21)
 
 Tag display groups are defined in `site/_data/tag_groups.yml`.
 

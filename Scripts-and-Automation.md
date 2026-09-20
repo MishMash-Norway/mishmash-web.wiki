@@ -29,7 +29,7 @@ Paths default to `site/` (see `scripts/repo_paths.py`). Full details: [scripts/R
 | `import_people_from_xlsx.py` (+ `import_people_xlsx_common.py`) | Import people from the participation-form and directory-form XLSX exports: consent filter, URLs, work packages, position, department, institution (resolved via institution aliases), tags. `--dry-run` first. See [[Directory]] |
 | `fetch_nettskjema_export.py` | Download a form's Excel report through the Nettskjema API (participation form 625226 or directory update form 635360) into `temp/`, optionally running the people import; needs an API client, see `config/README.md` |
 | `institution_short_names.py` | Derive institution short names |
-| `directory_io.py`, `repo_paths.py` | Shared helpers — import these rather than reimplementing paths |
+| `directory_io.py`, `repo_paths.py` | Shared helpers: import these rather than reimplementing paths |
 
 ### Nightly CI
 
@@ -45,14 +45,14 @@ Paths default to `site/` (see `scripts/repo_paths.py`). Full details: [scripts/R
 8. `validate_directory.py`
 9. Commit changes under `site/_directory/`, `site/_data/`, `site/_events/` and the portrait, daily-bubble and exposition image folders; the job refuses to push anything outside those paths
 
-NVA credentials: `config/README.md` — never commit credential files. GitHub Actions uses the repository secrets `NVA_CLIENT_ID` and `NVA_CLIENT_SECRET`.
+NVA credentials: `config/README.md`. Never commit credential files. GitHub Actions uses the repository secrets `NVA_CLIENT_ID` and `NVA_CLIENT_SECRET`.
 
 ### Enrich behaviour highlights
 
-- Active affiliations only — inactive NVA affiliations are ignored
-- Selected works — excludes lectures, media, and works where the person is NVA role Supervisor
-- Other projects — active NVA projects only (ended projects filtered out)
-- `name` and `title` — never overwritten by sync
+- Active affiliations only: inactive NVA affiliations are ignored
+- Selected works: excludes lectures, media, and works where the person is NVA role Supervisor
+- Other projects: active NVA projects only (ended projects filtered out)
+- `name` and `title`: never overwritten by sync
 - A failed NVA fetch skips the person (no ORCID fallback); expired access tokens are refreshed mid-run
 
 ## Events and partner data
@@ -62,13 +62,14 @@ NVA credentials: `config/README.md` — never commit credential files. GitHub Ac
 | `import_meshups_from_xlsx.py` | MeshUp schedule spreadsheet → `site/_events/` (preview by default, `--write` to apply) |
 | `fetch_partner_og_data.py` | Fill `og_title`/`og_description`/`og_image` for hand-entered `site/_data/partner_events.yml` entries |
 
-Events and partner events are otherwise written by hand — see [[Adding Events]].
+Events and partner events are otherwise written by hand; see [[Adding Events]].
 
 ## Institution helpers
 
 | Script | Purpose |
 | --- | --- |
-| `sync_institution_summaries.py` | Fill empty institution summaries from the Wikipedia article in `urls.wikipedia` |
+| `sync_institution_summaries.py` | Fill empty institution summaries from the Wikipedia article in `urls.wikipedia`. It skips an entry that already has a summary, which protects hand-written text and also means a one-line stub blocks the real article for ever. Pass `--force --slug <slug>` to replace a stub |
+| `sync_institution_registers.py` | Take the register identifiers that already exist: the Norwegian organisation number and the ROR identifier from Wikidata, and the country. Writes `urls.brreg` only when Enhetsregisteret's own website agrees with the directory's, compared on the organisation's own label so that `ntnu.no` and `ntnu.edu` are one body while `simula.no` and `simulamet.no` are two. Wikidata records the number of a legal entity, and a centre inside a university or a foundation is not one, so anything it cannot confirm is printed for a person |
 | `link_institution_logos.py` | Copy a partner logo into `site/images/institutions/` and link it from the institution entry |
 | `cleanup_partner_logos.py` | Tidy logo filenames in `assets/images/logos/partners/` |
 | `fetch_partner_og_data.py` | Fetch link preview data from partner sites |
@@ -102,6 +103,8 @@ Events and partner events are otherwise written by hand — see [[Adding Events]
 | `generate_page_git_meta.py` | Last-edited dates from Git history → `site/_data/page_git_meta.yml`. Runs at deploy. See [[Page Metadata]] |
 | `generate_ai_colophon_stats.py` | AI contribution statistics → `site/_data/ai_colophon.yml`. Runs at deploy |
 | `check_readability.py` | LIX readability per reading level. Runs non-blocking in CI. See [[Adaptive Content]] |
+| `check_dashes.py` | Report spaced dashes and lone em dashes in the site's own prose, which is the clearest sign a paragraph was drafted by a machine. Decodes `&mdash;` first, ignores quoted titles and synced records, and lists its accepted exceptions with a reason for each. Blocking in CI. See [[Markdown Basics]] |
+| `check_liquid_conditions.py` | Report a condition that mixes `and` with `or`, which Liquid reads from the right and does not mean what it looks like, and a `where_exp` filter written with a boolean. Blocking in CI. See [[When Things Go Wrong]] |
 | `nva_result_types.py`, `nva_publication_contributors.py` | Shared NVA parsing helpers |
 | `measure_languages.py` | Count the words per language in the page sources → `site/_data/language_share.yml`, shown on `/about/languages/` |
 | `subset_fonts.py` | Rewrite the font files inside `_site` with only the characters the built site uses, read from the HTML, the search index and the open data, plus a safety set for Norwegian, Sami and Kven letters and common punctuation. 450 kB to 201 kB. The sources under `site/assets/fonts/` are never touched. At deploy, after the build |
@@ -181,9 +184,18 @@ node scripts/build_embeddings.mjs       # embeddings for /lab/semantic-search/ (
 
 Details of each are in the tables above and in [[Nynorsk]], [[Lab]] and [[Deployment]].
 
+## Lab pieces with a build step
+
+| Script | Purpose |
+| --- | --- |
+| `sync_freesound.py` | Collect the facts about a set of Freesound sounds without an API key, into `site/_data/freesound.yml`. It also decodes each preview once with ffmpeg and stores 128 peaks and a duration, so `/lab/sound-actions/` can draw a waveform from numbers it already holds and Freesound learns nothing about a reader who only looks |
+| `build_opening_analysis.py` | Take what `/lab/opening-ceremony/` needs from the avsegmenter output, which lives outside this repository because the recording and its caches are several gigabytes. Reduces every measured track to one point per ten seconds on a shared time axis, writes the three strips at one common height, and leaves a curve that never moves out of the plots rather than drawing a straight line where a reader expects a measurement. `--report` prints what the curves say per part, which is where the page's numbers come from |
+
 ## Reports that change nothing
 
 `report_wikidata_diff.py` and `report_openalex.py` only read. Both take `--out file.md` and write Markdown; their findings from September 2026 are in the comments on issues #45 and #49.
+
+`report_nb_media_access.py` asks what a page on another site can actually get from the National Library. Plain, it counts what is freely viewable per media type and reads one IIIF manifest each. `--rights` asks whether a recording is ever marked as out of copyright, which so far it never is. `--list-old-music` writes every music record the catalogue dates before 1930, walked a year at a time because a single query for four decades stops paging part way through. The browser half of the question is `tests/nb-media-access.mjs`. Findings are in the comments on issue #74.
 
 ## Provenance on generated images
 

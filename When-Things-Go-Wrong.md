@@ -37,7 +37,7 @@ Nine times out of ten this is the frontmatter block at the top of the file.
 
 ### Validate directory data failed
 
-Something is inconsistent in `site/_directory/`. The message says which entry and what is wrong. Usually a cross-link pointing at a person or institution that does not exist, or a link that is not reciprocal — if an institution lists a person, that person must list the institution.
+Something is inconsistent in `site/_directory/`. The message says which entry and what is wrong. Usually a cross-link pointing at a person or institution that does not exist, or a link that is not reciprocal: if an institution lists a person, that person must list the institution.
 
 The full rules are in [[Directory]]. This check blocks nothing when you commit to `main`, but it should be fixed, because the nightly sync depends on the data being sound.
 
@@ -49,7 +49,7 @@ Usual causes: a typo in the address, a missing or extra trailing slash, or a lin
 
 ### Validate HTML failed
 
-Raw HTML in a page is malformed — most often a tag that was opened and not closed. If you have not written any HTML, look for an unclosed `<div>` in something you pasted.
+Raw HTML in a page is malformed, most often a tag that was opened and not closed. If you have not written any HTML, look for an unclosed `<div>` in something you pasted.
 
 ### Accessibility scan failed
 
@@ -67,7 +67,7 @@ This is the one to know.
 4. Choose `Revert`.
 5. GitHub offers to create a pull request that undoes exactly that change. Create it, then merge it.
 
-The original commit stays in the history — nothing is erased — and a new commit puts the files back as they were. Two minutes later the site is back to normal.
+The original commit stays in the history, nothing is erased, and a new commit puts the files back as they were. Two minutes later the site is back to normal.
 
 ### Go back to an earlier version of one file
 
@@ -119,6 +119,6 @@ Open an issue in [the repository](https://github.com/MishMash-Norway/mishmash-we
 
 ## Related
 
-- [[Branches and Pull Requests]] — how to get the checks to run before publication
-- [[Running the Site Locally]] — catch build errors on your own machine first
-- [[Deployment]] — what the workflows do in full
+- [[Branches and Pull Requests]]: how to get the checks to run before publication
+- [[Running the Site Locally]]: catch build errors on your own machine first
+- [[Deployment]]: what the workflows do in full
