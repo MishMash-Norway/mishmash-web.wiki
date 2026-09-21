@@ -28,7 +28,7 @@ Markdown is a way of writing formatted text using ordinary characters. You write
 
 You do not need to learn Git, the command line, or anything about programming to do useful work here.
 
-## Step 1 — create a GitHub account
+## Step 1: create a GitHub account
 
 Go to [github.com/signup](https://github.com/signup) and create an account.
 
@@ -38,7 +38,7 @@ A few tips that will save you trouble later:
 - Pick a username you are happy to be seen publicly. Every change you make to the website is recorded under it, and the repository is public.
 - Turn on two-factor authentication when GitHub asks. It is required for the organisation, so you will have to do it sooner or later.
 
-## Step 2 — get access to the website
+## Step 2: get access to the website
 
 Having an account is not the same as being allowed to edit our website. Someone has to add you to the MishMash-Norway organisation on GitHub.
 
@@ -48,7 +48,7 @@ You can check whether it worked: open [the repository](https://github.com/MishMa
 
 Do not go ahead and fork it. Wait for the invitation, otherwise your edits will end up in a personal copy of the site that nobody looks at.
 
-## Step 3 — sign up for GitHub Education
+## Step 3: sign up for GitHub Education
 
 GitHub Education gives academic staff and students a free upgrade to their GitHub account. The part that matters for us is GitHub Copilot, an AI assistant that writes and explains text and code inside your editor. Paid separately it is not cheap, and through Education it costs nothing.
 
@@ -61,7 +61,7 @@ Everyone working on this website should sign up.
 
 You do not need to wait for approval to continue. Everything up to [[Editing in VS Code]] works without it. Copilot enters the picture in [[Using GitHub Copilot]], which is where you will want it.
 
-## Step 4 — make your first edit
+## Step 4: make your first edit
 
 That is the setup finished. Go to [[Your First Edit]] and change something on the live website.
 

@@ -13,11 +13,11 @@ You should be comfortable with [[Your First Edit]] before starting here.
 - A live preview of the site, once you add [[Running the Site Locally]]
 - GitHub Copilot, which is the subject of [[Using GitHub Copilot]]
 
-## Step 1 — install VS Code
+## Step 1: install VS Code
 
 Download it from [code.visualstudio.com](https://code.visualstudio.com/) and install it. It is free, and it runs on Windows, macOS and Linux.
 
-## Step 2 — install Git
+## Step 2: install Git
 
 VS Code needs Git underneath to talk to GitHub.
 
@@ -29,13 +29,13 @@ On Linux, use your package manager, for example `sudo apt install git`.
 
 Restart VS Code afterwards so it notices.
 
-## Step 3 — sign in to GitHub
+## Step 3: sign in to GitHub
 
 In VS Code, click the accounts icon at the bottom of the narrow left-hand bar, then `Sign in with GitHub`. Your browser opens, you approve, and it hands control back.
 
 This saves you from typing passwords or juggling access tokens later.
 
-## Step 4 — get a copy of the website
+## Step 4: get a copy of the website
 
 In VS Code, press `Ctrl+Shift+P`, or `Cmd+Shift+P` on a Mac. This opens the command palette, which is how you reach everything in VS Code.
 
@@ -49,12 +49,12 @@ Choose a folder to keep it in. VS Code downloads the site, which takes a minute,
 
 You now have the entire website on your machine. Cloning is a one-off; from here on you update the copy rather than downloading it again.
 
-## Step 5 — install two useful extensions
+## Step 5: install two useful extensions
 
 Click the extensions icon in the left-hand bar and search for these:
 
-- `Markdown All in One` — preview, table formatting, list continuation
-- `YAML` — catches frontmatter mistakes as you type, which is the most common cause of a failed build
+- `Markdown All in One`: preview, table formatting, list continuation
+- `YAML`: catches frontmatter mistakes as you type, which is the most common cause of a failed build
 
 Neither is required, and both save time.
 
@@ -92,7 +92,7 @@ Two minutes later it is live, exactly as with the browser editor.
 
 Everything above commits straight to `main`, which means straight to the live site.
 
-That is a reasonable default for text fixes. For anything larger — a new page, a restructured section, a change to a layout or to CSS — switch to a branch so the quality checks run before publication. VS Code makes this two clicks, and [[Branches and Pull Requests]] shows how.
+That is a reasonable default for text fixes. For anything larger, such as a new page, a restructured section or a change to a layout or to CSS, switch to a branch so the quality checks run before publication. VS Code makes this two clicks, and [[Branches and Pull Requests]] shows how.
 
 ## If something looks alarming
 
@@ -102,6 +102,6 @@ If you get stuck badly, nothing is lost: the version on GitHub is intact. You ca
 
 ## Next
 
-- [[Using GitHub Copilot]] — AI assistance, free through GitHub Education
-- [[Running the Site Locally]] — see the site as you write it
-- [[Branches and Pull Requests]] — the safer way to make larger changes
+- [[Using GitHub Copilot]]: AI assistance, free through GitHub Education
+- [[Running the Site Locally]]: see the site as you write it
+- [[Branches and Pull Requests]]: the safer way to make larger changes

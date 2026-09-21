@@ -2,8 +2,8 @@ Full-text client-side search backed by a Jekyll-generated JSON index.
 
 ## How it works
 
-1. Index — `site/search.json` is a Liquid template rendered at build time into a JSON array of all indexable content.
-2. UI — `site/search/index.html` fetches the index and filters in JavaScript as the user types.
+1. Index: `site/search.json` is a Liquid template rendered at build time into a JSON array of all indexable content.
+2. UI: `site/search/index.html` fetches the index and filters in JavaScript as the user types.
 
 ## What is indexed
 
@@ -53,4 +53,4 @@ Type badges use classes in `site/assets/css/custom.css`:
 
 ## Tags and search
 
-Person `tags` and `search_keywords` are indexed. Entries marked `draft` are excluded. Keep tags normalised with `scripts/merge_tags.py` so search and filters stay consistent — see [[Tags and Keywords]].
+Person `tags` and `search_keywords` are indexed. Entries marked `draft` are excluded. Keep tags normalised with `scripts/merge_tags.py` so search and filters stay consistent. See [[Tags and Keywords]].

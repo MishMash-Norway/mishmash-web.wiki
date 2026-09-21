@@ -61,7 +61,7 @@ Folders built at deploy and ignored by git: `site/nn-auto/` (the generated Nynor
 
 Build output goes to `_site/` at the repo root (gitignored).
 
-## Key configuration — `_config.yml`
+## Key configuration: `_config.yml`
 
 ```yaml
 source: site
@@ -79,11 +79,11 @@ internal_password_hash: "…"   # SHA-256, for the internal pages
 
 Plugins:
 
-- `jekyll-remote-theme` — the Cayman base theme
-- `jekyll-feed` — RSS and Atom feeds for news and events
-- `jekyll-redirect-from` — supports `redirect_from` in frontmatter
-- `jekyll-sitemap` — generates `sitemap.xml`, with internal pages excluded
-- `jekyll-seo-tag` — page metadata for search engines and link previews
+- `jekyll-remote-theme`: the Cayman base theme
+- `jekyll-feed`: RSS and Atom feeds for news and events
+- `jekyll-redirect-from`: supports `redirect_from` in frontmatter
+- `jekyll-sitemap`: generates `sitemap.xml`, with internal pages excluded
+- `jekyll-seo-tag`: page metadata for search engines and link previews
 
 The `defaults` block sets layouts per directory collection, so person, institution and project entries need no `layout` field of their own. It also marks everything under `no/` as an automatic translation, and keeps internal pages out of the sitemap.
 
@@ -101,7 +101,7 @@ Directory entries set explicit permalinks, e.g. `/people/{slug}/`, `/institution
 
 | File | Purpose |
 | --- | --- |
-| `default.html` | Base layout — header, navigation, footer, language switcher, SEO |
+| `default.html` | Base layout: header, navigation, footer, language switcher, SEO |
 | `page.html` | Simple content wrapper for about/WP/institution pages |
 | `person.html` | Person profile with affiliations, tags, publications |
 | `event.html` | Event metadata, iCalendar generation |

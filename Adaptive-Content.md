@@ -15,7 +15,7 @@ The chosen level is stored in `localStorage` under `mishmash-audience` and appli
 
 ## Reading levels
 
-Defined in `site/_data/audiences.yml` — currently `simple`, `standard` (default), `advanced`. The levels describe text complexity only; reader roles are deliberately kept out of the ladder (who typically reads at which level lives in the [communication strategy](https://mishmash.no/internal/communication-strategy/)). Add or change levels only in the data file; the CSS and switcher are generated from it.
+Defined in `site/_data/audiences.yml`, currently `simple`, `standard` (default), `advanced`. The levels describe text complexity only; reader roles are deliberately kept out of the ladder (who typically reads at which level lives in the [communication strategy](https://mishmash.no/internal/communication-strategy/)). Add or change levels only in the data file; the CSS and switcher are generated from it.
 
 ## Making a page adaptive
 
@@ -39,13 +39,13 @@ Human creativity has both shaped and been shaped by …
 Rules of the game:
 
 - `data-for` is space-separated: one block can serve several levels (`data-for="simple standard"`).
-- Every level must be covered by each set of variant blocks — a level with no matching block sees nothing for that section.
+- Every level must be covered by each set of variant blocks: a level with no matching block sees nothing for that section.
 - Content *outside* `adaptive` blocks is shown to everyone. Use this for headings, images, and anything that does not need adapting (the `## Why?` headings on the about page work like this).
 - Without JavaScript, only the default level's blocks are shown.
 
 ## Stretchtext and the glossary
 
-Inline terms that unfold an explanation in place. Definitions live in `site/_data/glossary.yml`, which also renders the site-wide glossary pages ([/about/glossary/](https://mishmash.no/about/glossary/) and [/no/about/glossary/](https://mishmash.no/no/about/glossary/)) — write a definition once and it appears both inline and in the list:
+Inline terms that unfold an explanation in place. Definitions live in `site/_data/glossary.yml`, which also renders the site-wide glossary pages ([/about/glossary/](https://mishmash.no/about/glossary/) and [/no/about/glossary/](https://mishmash.no/no/about/glossary/)): write a definition once and it appears both inline and in the list:
 
 ```liquid
 {% include stretch.html term="creative-ai" %}
@@ -53,8 +53,8 @@ Inline terms that unfold an explanation in place. Definitions live in `site/_dat
 {% include stretch.html text="LCA" more="life-cycle assessment of environmental impact" %}
 ```
 
-- `term` — key in `glossary.yml`; the visible text and definition follow the page language **and the reader's reading level**.
-- `text` — overrides the visible text (plural, case), or with `more` defines a one-off explanation that does not belong in the glossary.
+- `term`: key in `glossary.yml`; the visible text and definition follow the page language **and the reader's reading level**.
+- `text`: overrides the visible text (plural, case), or with `more` defines a one-off explanation that does not belong in the glossary.
 - The toggle renders with a dotted underline only (no extra markers).
 - Requires `adaptive: true` or `stretchtext: true` on the page (that is what loads the CSS/JS).
 - Without JavaScript, the extra detail is simply shown, at the default level.
@@ -88,12 +88,12 @@ Each entry in `glossary.yml` carries one text per reading level, in English (`en
       url: "https://teknologiradet.no/ordliste-for-kunstig-intelligens/"
 ```
 
-- The level keys are the ones in `audiences.yml`. A missing level falls back to `standard`, but every entry should have all three — `scripts/check_readability.py` warns otherwise, and CI runs it.
+- The level keys are the ones in `audiences.yml`. A missing level falls back to `standard`, but every entry should have all three, and `scripts/check_readability.py` warns otherwise, and CI runs it.
 - Keep each text to a phrase or a sentence or two; `simple` is one concrete sentence with no jargon, `standard` is plain language, `advanced` is precise and may name references.
 - `references` are shown only at the advanced level on the glossary pages, under the definition, each with a label by `kind` (In the literature / In standards / In policy / Norwegian definition) and its source as the link text. Quotation marks mean the source's own wording; without them it is a close paraphrase. Prefer, in this order: an ISO/IEC or other standard, an EU/OECD/UNESCO definition, the field-defining paper or book, and the Norwegian definition.
 - Norwegian terms and definitions follow [Teknologirådet's *Ordliste for kunstig intelligens*](https://teknologiradet.no/ordliste-for-kunstig-intelligens/) (reviewed by Språkrådet, consolidated August 2026) and the [national AI strategy](https://www.regjeringen.no/contentassets/1febbbb2c4fd4b7d92c67ddd353b6ae8/no/pdfs/ki-strategi.pdf). When Teknologirådet has a term, use it (e.g. *instruks* for prompt, *KI-agent*, *stor språkmodell*) and quote its definition in `norsk`.
 
-Use stretchtext most in the *simple* and *standard* variants — it lets plain-language text carry its own glossary.
+Use stretchtext most in the *simple* and *standard* variants, where it lets plain-language text carry its own glossary.
 
 ## Writing the variants
 
@@ -103,14 +103,14 @@ Use stretchtext most in the *simple* and *standard* variants — it lets plain-l
 | `standard` | Plain language (klarspråk); why it matters to society; introduce key terms with stretchtext |
 | `advanced` | Full precision and detail, including academic references; nothing simplified away |
 
-Keep variants factually identical — same claims, different depth. When you update one variant, update them all; drift between variants is the main failure mode of this approach.
+Keep variants factually identical: same claims, different depth. When you update one variant, update them all; drift between variants is the main failure mode of this approach.
 
 CI runs `python3 scripts/check_readability.py --strict` (non-blocking): it reports a LIX readability score per level per page, warns when a simpler level reads harder than a more advanced one, and warns when a heading section covers some levels but not all.
 
 ## Current adaptive pages
 
-- [/about/description/](https://mishmash.no/about/description/) — the pilot page, all three levels
-- [/no/about/description/](https://mishmash.no/no/about/description/) — Norwegian mirror, all three levels
-- [/about/glossary/](https://mishmash.no/about/glossary/) and [/no/about/glossary/](https://mishmash.no/no/about/glossary/) — every entry at all three levels, generated from `glossary.yml`
+- [/about/description/](https://mishmash.no/about/description/): the pilot page, all three levels
+- [/no/about/description/](https://mishmash.no/no/about/description/): Norwegian mirror, all three levels
+- [/about/glossary/](https://mishmash.no/about/glossary/) and [/no/about/glossary/](https://mishmash.no/no/about/glossary/): every entry at all three levels, generated from `glossary.yml`
 
 The mechanism is language-independent: level labels come from `audiences.yml` per language, and the switcher label follows `page.lang`.

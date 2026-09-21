@@ -8,7 +8,7 @@ Fix a small piece of text on a page of mishmash.no, and watch it go live.
 
 We are deliberately picking something tiny. The point of this exercise is not the edit, it is to prove to yourself that the loop works: change text, save, see it on the website. Once you believe that, everything else is variations on the theme.
 
-## Step 1 — find the page
+## Step 1: find the page
 
 Every page on mishmash.no has a matching file in the repository. The path is usually predictable:
 
@@ -25,7 +25,7 @@ Open [the repository](https://github.com/MishMash-Norway/mishmash-web), click in
 
 For a full map of what lives where, see [[Site Architecture]].
 
-## Step 2 — open the editor
+## Step 2: open the editor
 
 With the file open, look at the row of small icons at the top right of the file contents. Click the pencil, `Edit this file`.
 
@@ -33,7 +33,7 @@ The file is now editable, right there in the browser.
 
 If you see `Fork this repository and edit the file` instead of a plain pencil, stop. It means you do not have write access yet, and continuing would put your change in a personal copy that nobody publishes. Go back to step 2 of [[Start Here]].
 
-## Step 3 — look before you type
+## Step 3: look before you type
 
 You are now looking at a Markdown file. At the top there is a block fenced by three dashes:
 
@@ -49,7 +49,7 @@ That block is called frontmatter. It is settings, not content: the page title, w
 
 For this first edit, leave the frontmatter alone. Everything below the closing `---` is the actual page text, and that is what we are changing.
 
-## Step 4 — make the change
+## Step 4: make the change
 
 Find a sentence below the frontmatter and improve it. Fix a typo, or reword something clumsy. Keep it to one sentence.
 
@@ -60,7 +60,7 @@ Two things to leave alone for now:
 
 If you want to check how your Markdown will look, click the `Preview` tab above the editing box.
 
-## Step 5 — save it
+## Step 5: save it
 
 Click the green `Commit changes...` button at the top right.
 
@@ -72,7 +72,7 @@ Click `Commit changes`.
 
 That is it. Your change is saved.
 
-## Step 6 — watch it go live
+## Step 6: watch it go live
 
 The website now rebuilds itself. This takes two to three minutes.
 
@@ -101,6 +101,6 @@ Once you are editing more than single sentences, [[Branches and Pull Requests]] 
 
 ## Next
 
-- [[Markdown Basics]] — the formatting you will need, in five minutes
-- [[Adding News]] — write a news post from a template
-- [[Adding Events]] — add an event to the calendar
+- [[Markdown Basics]]: the formatting you will need, in five minutes
+- [[Adding News]]: write a news post from a template
+- [[Adding Events]]: add an event to the calendar

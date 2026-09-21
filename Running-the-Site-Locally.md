@@ -54,7 +54,7 @@ Are the internal links intact:
 bundle exec htmlproofer ./_site --disable-external --no-enforce-https
 ```
 
-Is the directory data consistent — needed if you touched anything under `site/_directory/`:
+Is the directory data consistent, which is needed if you touched anything under `site/_directory/`:
 
 ```bash
 python3 scripts/validate_directory.py
@@ -98,21 +98,21 @@ These are published on the live site too, at `/ui/<name>/`. See [[Student Develo
 
 ## Common problems
 
-`bundle: command not found` — Ruby is not installed, or not on your PATH. Reopen the terminal after installing.
+`bundle: command not found`: Ruby is not installed, or not on your PATH. Reopen the terminal after installing.
 
-`Could not find gem ...` — run `bundle install` again. If it persists, delete `Gemfile.lock` and retry.
+`Could not find gem ...`: run `bundle install` again. If it persists, delete `Gemfile.lock` and retry.
 
-`Address already in use` — a server is already running, perhaps in another window. Use `--port 4001`, or stop the other one.
+`Address already in use`: a server is already running, perhaps in another window. Use `--port 4001`, or stop the other one.
 
-The build succeeds but a page is missing — check the frontmatter has a closing `---`, and that a page you expect to be published does not have `published: false`.
+The build succeeds but a page is missing: check the frontmatter has a closing `---`, and that a page you expect to be published does not have `published: false`.
 
-Changes not appearing — some changes, `_config.yml` in particular, are not picked up by livereload. Stop the server and start it again.
+Changes not appearing: some changes, `_config.yml` in particular, are not picked up by livereload. Stop the server and start it again.
 
-Permission errors while installing gems on macOS or Linux — you are using the system Ruby. Install a separate one with Homebrew or a version manager rather than using `sudo`.
+Permission errors while installing gems on macOS or Linux: you are using the system Ruby. Install a separate one with Homebrew or a version manager rather than using `sudo`.
 
 ## Related
 
-- [[Editing in VS Code]] — getting the repository onto your machine
-- [[Scripts and Automation]] — what else is in `scripts/`
-- [[Maintaining the Page]] — the full maintenance runbook
-- [[Student Development]] — themes and backend projects
+- [[Editing in VS Code]]: getting the repository onto your machine
+- [[Scripts and Automation]]: what else is in `scripts/`
+- [[Maintaining the Page]]: the full maintenance runbook
+- [[Student Development]]: themes and backend projects

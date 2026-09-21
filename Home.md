@@ -24,45 +24,45 @@ Sign up for [GitHub Education](https://github.com/education). It is free for aca
 
 Getting started
 
-- [[Start Here]] — account, access, GitHub Education
-- [[Your First Edit]] — change something on the live site, click by click
-- [[Markdown Basics]] — the formatting you need, plus frontmatter
+- [[Start Here]]: account, access, GitHub Education
+- [[Your First Edit]]: change something on the live site, click by click
+- [[Markdown Basics]]: the formatting you need, plus frontmatter
 
 Everyday editing
 
-- [[Adding News]] — write a news post
-- [[Adding Events]] — add an event and a calendar entry
-- [[Adding Images]] — upload and reference pictures
-- [[When Things Go Wrong]] — read the errors, undo a change
+- [[Adding News]]: write a news post
+- [[Adding Events]]: add an event and a calendar entry
+- [[Adding Images]]: upload and reference pictures
+- [[When Things Go Wrong]]: read the errors, undo a change
 
 Working on your own machine
 
-- [[Editing in VS Code]] — clone the site, edit and commit without the command line
-- [[Using GitHub Copilot]] — AI assistance, and how to declare it
-- [[Branches and Pull Requests]] — the safer way to make larger changes
-- [[Running the Site Locally]] — build and preview before you publish
+- [[Editing in VS Code]]: clone the site, edit and commit without the command line
+- [[Using GitHub Copilot]]: AI assistance, and how to declare it
+- [[Branches and Pull Requests]]: the safer way to make larger changes
+- [[Running the Site Locally]]: build and preview before you publish
 
 Reference
 
-- [[Site Architecture]] — repository layout, collections, layouts, data files
-- [[Visual Identity and Theming]] — the 2026 identity, where it lives, and how to swap the site's look
-- [[Site Features]] — gallery, FAQ, chat, pulse, lab, open data, partner feeds
-- [[Directory]] — people, institutions, projects, roles, the nightly sync
-- [[Tags and Keywords]] — keeping research tags consistent
-- [[Work Package Pages]] — public and internal work package pages
-- [[Page Metadata]] — the "About the page" footer block
-- [[Adaptive Content]] — reading levels and stretchtext
-- [[Nynorsk]] — the third language version and how to review it
-- [[Lab]] — browser experiments and heritage objects
-- [[Search]] — the search index and interface
-- [[Deployment]] — what runs when, and where it publishes
-- [[Scripts and Automation]] — the Python and Node automation
-- [[Maintaining the Page]] — the maintenance runbook
+- [[Site Architecture]]: repository layout, collections, layouts, data files
+- [[Visual Identity and Theming]]: the 2026 identity, where it lives, and how to swap the site's look
+- [[Site Features]]: gallery, FAQ, chat, pulse, lab, open data, partner feeds
+- [[Directory]]: people, institutions, projects, roles, the nightly sync
+- [[Tags and Keywords]]: keeping research tags consistent
+- [[Work Package Pages]]: public and internal work package pages
+- [[Page Metadata]]: the "About the page" footer block
+- [[Adaptive Content]]: reading levels and stretchtext
+- [[Nynorsk]]: the third language version and how to review it
+- [[Lab]]: browser experiments and heritage objects
+- [[Search]]: the search index and interface
+- [[Deployment]]: what runs when, and where it publishes
+- [[Scripts and Automation]]: the Python and Node automation
+- [[Maintaining the Page]]: the maintenance runbook
 
 Background
 
-- [[Web Philosophy]] — why the site works this way
-- [[Student Development]] — student frontend themes and backend projects
+- [[Web Philosophy]]: why the site works this way
+- [[Student Development]]: student frontend themes and backend projects
 
 ## Where content lives
 

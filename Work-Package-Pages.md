@@ -25,7 +25,7 @@ Content is written in Markdown below. Three includes pull in directory and event
 {% include events_wp_pages.html wp="WP1" %}
 ```
 
-The members list contains every published person whose `wps` field contains the label, plus everyone taking part in a seed-funding project tagged with it. The three WP leaders (from `site/_data/work_packages.yml`) are written by hand at the top of the page and skipped by the include. If someone is missing from a WP page, add the label to `wps` in their directory entry — see [[Directory]].
+The members list contains every published person whose `wps` field contains the label, plus everyone taking part in a seed-funding project tagged with it. The three WP leaders (from `site/_data/work_packages.yml`) are written by hand at the top of the page and skipped by the include. If someone is missing from a WP page, add the label to `wps` in their directory entry. See [[Directory]].
 
 ## Internal WP pages
 
@@ -45,7 +45,7 @@ To rotate the shared password, compute a new hash with `echo -n 'newpassword' | 
 
 ### How authentication works
 
-The `internal` layout uses the browser's `SubtleCrypto` API to hash the user's input and compare it client-side against the stored SHA-256 hash. There is no server involved — this is a lightweight access barrier, not cryptographic security.
+The `internal` layout uses the browser's `SubtleCrypto` API to hash the user's input and compare it client-side against the stored SHA-256 hash. There is no server involved, so this is a lightweight access barrier rather than cryptographic security.
 
 ## Internal section index
 
@@ -74,6 +74,6 @@ Board and council meetings are stored in subfolders under `site/internal/` and l
 
 ## Related
 
-- [[Adding Events]] — work packages go in `categories`, which is what puts an event on the work package page
-- [[Directory]] — the `Work Package Leader` role and `site/_data/work_packages.yml`
-- [[Site Features]] — the rest of the internal section
+- [[Adding Events]]: work packages go in `categories`, which is what puts an event on the work package page
+- [[Directory]]: the `Work Package Leader` role and `site/_data/work_packages.yml`
+- [[Site Features]]: the rest of the internal section

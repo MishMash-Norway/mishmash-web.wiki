@@ -12,7 +12,7 @@ The last-edited date and author come from the Git history. `scripts/generate_pag
 
 The licence defaults to CC BY 4.0, the privacy classification defaults to green, and the link back to the source file on GitHub is constructed automatically.
 
-Add a `page_about` block only when something about your page differs from those defaults — most often because AI was involved, or because the page is a translation.
+Add a `page_about` block only when something about your page differs from those defaults, most often because AI was involved, or because the page is a translation.
 
 ## The fields
 
@@ -101,7 +101,7 @@ or `hide_page_about: true`. Either replaces the full block with the short site f
 
 ## Related
 
-- [[Web Philosophy]] — why provenance is tracked at all
-- [[Using GitHub Copilot]] — when to declare AI assistance
-- [[Directory]] — person pages and their data sources
-- [[Markdown Basics]] — frontmatter in general
+- [[Web Philosophy]]: why provenance is tracked at all
+- [[Using GitHub Copilot]]: when to declare AI assistance
+- [[Directory]]: person pages and their data sources
+- [[Markdown Basics]]: frontmatter in general

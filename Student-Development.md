@@ -1,8 +1,8 @@
-The MishMash website doubles as a development playground for students — see [[Web Philosophy]] for why. There are two main tracks: frontend (alternative UIs) and backend (automation and data). Work is coordinated through [the MishMash website project](https://mishmash.no/projects/the-mishmash-website/).
+The MishMash website doubles as a development playground for students. [[Web Philosophy]] says why. There are two main tracks: frontend (alternative UIs) and backend (automation and data). Work is coordinated through [the MishMash website project](https://mishmash.no/projects/the-mishmash-website/).
 
 ## Getting set up
 
-If you have not used GitHub before, work through [[Start Here]] and [[Your First Edit]] first — half an hour, and the rest of this page will make sense. Everyone should also sign up for [GitHub Education](https://github.com/education), which is free and includes Copilot; see [[Using GitHub Copilot]].
+If you have not used GitHub before, work through [[Start Here]] and [[Your First Edit]] first. That is half an hour, and the rest of this page will make sense. Everyone should also sign up for [GitHub Education](https://github.com/education), which is free and includes Copilot; see [[Using GitHub Copilot]].
 
 ```bash
 git clone https://github.com/MishMash-Norway/mishmash-web.git
@@ -19,7 +19,7 @@ Step-by-step, including installing Ruby: [[Editing in VS Code]] and [[Running th
 
 ## Frontend: alternative UI themes
 
-Each group builds a theme in `themes/<group-name>/` that *shadows* files in `site/` at build time — override one CSS file or redesign every layout, and everything you don't override falls back to the real site. The production site is never affected.
+Each group builds a theme in `themes/<group-name>/` that *shadows* files in `site/` at build time: override one CSS file or redesign every layout, and everything you don't override falls back to the real site. The production site is never affected.
 
 ```bash
 ./scripts/ui list               # what exists
@@ -37,12 +37,12 @@ Full guide: [themes/README.md](https://github.com/MishMash-Norway/mishmash-web/b
 
 The Python scripts in `scripts/` sync the directory from NVA/ORCID, fetch partner news/events, normalise tags, process images, and validate everything ([[Scripts and Automation]]). Good starting points for student projects:
 
-- Wikimedia Commons images — source openly licensed portraits and event photos, and contribute back
-- Pulling more from Wikidata — the identifier resolution is done (`sync_wikidata.py`); the facts behind institution pages are next
-- New data sources — more partner feeds, conference calendars, funding databases
-- JSON endpoints — expose directory and results data for external apps; the site already generates `search.json` and `chat/knowledge.json`
-- The chat prototype at `/chat/` — retrieval quality, smaller models, evaluation. See [[Site Features]]
-- Visualisation — the research pulse and the soundscape are both open to being taken further
+- Wikimedia Commons images: source openly licensed portraits and event photos, and contribute back
+- Pulling more from Wikidata: the identifier resolution is done (`sync_wikidata.py`); the facts behind institution pages are next
+- New data sources: more partner feeds, conference calendars, funding databases
+- JSON endpoints: expose directory and results data for external apps; the site already generates `search.json` and `chat/knowledge.json`
+- The chat prototype at `/chat/`: retrieval quality, smaller models, evaluation. See [[Site Features]]
+- Visualisation: the research pulse and the soundscape are both open to being taken further
 
 Two earlier suggestions are now done and can serve as worked examples: the Wikidata connector (`sync_wikidata.py`) and the readability checks (`check_readability.py`, running in CI).
 
@@ -51,9 +51,9 @@ Conventions for scripts: use the helpers in `scripts/directory_io.py` and `scrip
 ## House rules (both tracks)
 
 1. Work on a branch, submit a pull request. `main` deploys straight to mishmash.no. See [[Branches and Pull Requests]].
-2. Keep your work in your area — your theme folder, or your script plus its tests. Changes to shared files (`site/_layouts/`, `site/assets/css/custom.css`, sync scripts) need discussion in the PR.
+2. Keep your work in your area: your theme folder, or your script plus its tests. Changes to shared files (`site/_layouts/`, `site/assets/css/custom.css`, sync scripts) need discussion in the PR.
 3. Styling lives in CSS files, not inline styles. Layout markup uses classes (`.wp-dropdown`, `.adaptive`, …) styled from `site/assets/css/`.
-4. Directory entries are folders with `index.md`, a `slug` matching the folder name, and a `permalink: /<section>/<slug>/` — the validator enforces this.
+4. Directory entries are folders with `index.md`, a `slug` matching the folder name, and a `permalink: /<section>/<slug>/`: the validator enforces this.
 5. Cross-links by slug, not path (`university-of-oslo`, not `/institutions/university-of-oslo/`).
 6. Validate before pushing:
 

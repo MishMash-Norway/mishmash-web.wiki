@@ -89,13 +89,13 @@ npm run visual:update
 
 The nightly workflow (05:00 UTC) runs in order:
 
-1. `enrich_directory_from_nva.py` — refresh people from NVA and ORCID
-2. `sync_results_from_nva.py` — update `mishmash_results.yml`
-3. `sync_wikidata.py` — resolve Wikidata identifiers and institution facts
-4. `sync_directory_reciprocity.py` — fix bidirectional cross-links
-5. `merge_tags.py` — apply `config/tag_merge_map.yml`
-6. `generate_daily_bubbles.py` — regenerate the daily bubble artwork
-7. `validate_directory.py` — sanity check
+1. `enrich_directory_from_nva.py`: refresh people from NVA and ORCID
+2. `sync_results_from_nva.py`: update `mishmash_results.yml`
+3. `sync_wikidata.py`: resolve Wikidata identifiers and institution facts
+4. `sync_directory_reciprocity.py`: fix bidirectional cross-links
+5. `merge_tags.py`: apply `config/tag_merge_map.yml`
+6. `generate_daily_bubbles.py`: regenerate the daily bubble artwork
+7. `validate_directory.py`: sanity check
 8. Commit and push to `main` if anything changed
 
 To run the same steps locally:
@@ -119,7 +119,7 @@ python3 scripts/merge_tags.py --dry-run
 ## Directory conventions
 
 - Use slug references in cross-link lists, not `/people/…` paths
-- Use canonical roles, which are Title Case: `Member`, `Work Package Leader`, `Board Member`, … — see [[Directory]]
+- Use canonical roles, which are Title Case: `Member`, `Work Package Leader`, `Board Member`, and so on. See [[Directory]]
 - WP leaders must appear in both `site/_data/work_packages.yml` and person `roles`
 
 ## Password-protected internal pages
@@ -138,10 +138,10 @@ Replace the hash value and redeploy.
 
 - Use absolute asset paths (`/assets/...`) in shared includes
 - `future: true` publishes future-dated events immediately
-- Directory cross-links must be reciprocal — run `validate_directory.py`
+- Directory cross-links must be reciprocal; run `validate_directory.py`
 - Do not hand-edit `mishmash_results.yml` unless you know why; use `sync_results_from_nva.py`
 - Never commit `config/nva-credentials*.json` or `venv/`
-- NVA sync overwrites `tags` on profiles with `urls.nva` — tag merge runs nightly to normalise variants
+- NVA sync overwrites `tags` on profiles with `urls.nva`: tag merge runs nightly to normalise variants
 
 ## More detail
 

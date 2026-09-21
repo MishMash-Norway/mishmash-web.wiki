@@ -96,7 +96,7 @@ News posts are currently published in English only. If you write one in Norwegia
 
 ## Related
 
-- [[Adding Images]] — uploading and referencing pictures
-- [[Adding Events]] — for something with a date and a place
-- [[Markdown Basics]] — formatting and frontmatter
-- [[When Things Go Wrong]] — if the build fails
+- [[Adding Images]]: uploading and referencing pictures
+- [[Adding Events]]: for something with a date and a place
+- [[Markdown Basics]]: formatting and frontmatter
+- [[When Things Go Wrong]]: if the build fails

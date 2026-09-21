@@ -13,13 +13,13 @@ The site deploys automatically to GitHub Pages when changes merge to `main`.
 On every push to `main`:
 
 1. Check out the repository with full history, which the next step needs
-2. `scripts/generate_page_git_meta.py` — write last-edited dates for every content file into `site/_data/page_git_meta.yml`. See [[Page Metadata]]
-3. `scripts/generate_ai_colophon_stats.py` — regenerate the AI contribution statistics
-4. `scripts/build_knowledge_base.py` — rebuild the chat knowledge base
+2. `scripts/generate_page_git_meta.py`: write last-edited dates for every content file into `site/_data/page_git_meta.yml`. See [[Page Metadata]]
+3. `scripts/generate_ai_colophon_stats.py`: regenerate the AI contribution statistics
+4. `scripts/build_knowledge_base.py`: rebuild the chat knowledge base
 5. Install Apertium, then in one step: `build_nynorsk.py` (the Nynorsk mirror), `measure_languages.py` (the language share), `build_open_data.py` (the JSON and CSV at `/data/`) and `build_avif.py` (AVIF variants of large photographs). See [[Nynorsk]]
-6. `bundle exec jekyll build --trace` — build `site/` into `_site/`
-7. `scripts/subset_fonts.py` — cut the font files in the build down to the characters the site uses. Later, after the Node setup, `scripts/measure_page_weight.mjs` weighs a set of pages in a headless browser and estimates the carbon per visit, written to `/data/page-weight.json` and shown on the AI colophon
-8. `node scripts/build_embeddings.mjs` — embed the search index for the on-device [semantic search](https://mishmash.no/lab/semantic-search/); the model is cached between runs
+6. `bundle exec jekyll build --trace`: build `site/` into `_site/`
+7. `scripts/subset_fonts.py`: cut the font files in the build down to the characters the site uses. Later, after the Node setup, `scripts/measure_page_weight.mjs` weighs a set of pages in a headless browser and estimates the carbon per visit, written to `/data/page-weight.json` and shown on the AI colophon
+8. `node scripts/build_embeddings.mjs`: embed the search index for the on-device [semantic search](https://mishmash.no/lab/semantic-search/); the model is cached between runs
 9. Build every student UI theme into `_site/ui/<name>/`, stripping internal pages and the CNAME from each preview
 10. Upload and deploy to GitHub Pages, live at [mishmash.no](https://mishmash.no) via `CNAME`
 
@@ -49,16 +49,16 @@ These block a pull request from merging cleanly. They do not block a direct push
 
 `enrich-directory-people.yml` runs daily at 05:00 UTC:
 
-1. Enrich people — `enrich_directory_from_nva.py` refreshes profiles from NVA and ORCID
-2. Sync results — `sync_results_from_nva.py` updates `site/_data/mishmash_results.yml`
-3. Resolve Wikidata — `sync_wikidata.py` fills `urls.wikidata` and pulls institution facts
-4. Fix reciprocity — `sync_directory_reciprocity.py` repairs bidirectional cross-links
-5. Merge tags — `merge_tags.py` applies `config/tag_merge_map.yml`
-6. Sync Zenodo — `sync_results_from_zenodo.py` collects deposits from the MishMash community and the grant
-7. Generate artwork — `generate_daily_bubbles.py` regenerates the daily bubble images, with their provenance marker
-8. Mark provenance — `image_provenance.py --mark` refreshes the IPTC markers on generated images
-9. Build thumbnails — `build_thumbnails.py` makes the square WebP thumbnails for listings
-10. Validate — `validate_directory.py` checks directory integrity
+1. Enrich people: `enrich_directory_from_nva.py` refreshes profiles from NVA and ORCID
+2. Sync results: `sync_results_from_nva.py` updates `site/_data/mishmash_results.yml`
+3. Resolve Wikidata: `sync_wikidata.py` fills `urls.wikidata` and pulls institution facts
+4. Fix reciprocity: `sync_directory_reciprocity.py` repairs bidirectional cross-links
+5. Merge tags: `merge_tags.py` applies `config/tag_merge_map.yml`
+6. Sync Zenodo: `sync_results_from_zenodo.py` collects deposits from the MishMash community and the grant
+7. Generate artwork: `generate_daily_bubbles.py` regenerates the daily bubble images, with their provenance marker
+8. Mark provenance: `image_provenance.py --mark` refreshes the IPTC markers on generated images
+9. Build thumbnails: `build_thumbnails.py` makes the square WebP thumbnails for listings
+10. Validate: `validate_directory.py` checks directory integrity
 11. Commit and push to `main` if anything changed
 
 This workflow pushes directly to `main` without a pull request. Pull before starting work if you rely on up-to-date directory data.
@@ -77,9 +77,9 @@ Full instructions: [[Running the Site Locally]].
 
 ## Notes
 
-- `future: true` — future-dated events and news are published immediately
-- `timezone: Europe/Oslo` — event dates use Oslo offset in front matter
-- `vendor/` contains gem cache — do not edit
+- `future: true`: future-dated events and news are published immediately
+- `timezone: Europe/Oslo`: event dates use Oslo offset in front matter
+- `vendor/` contains gem cache; do not edit
 
 ## Publishing a change
 

@@ -170,6 +170,6 @@ Three versions: English, Bokmål under `/no/` and Nynorsk under `/nn/`, the last
 
 ## Related
 
-- [[Site Architecture]] — where all of this lives in the repository
-- [[Scripts and Automation]] — what generates the data files
-- [[Deployment]] — what runs when
+- [[Site Architecture]]: where all of this lives in the repository
+- [[Scripts and Automation]]: what generates the data files
+- [[Deployment]]: what runs when

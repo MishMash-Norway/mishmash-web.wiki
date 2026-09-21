@@ -66,7 +66,7 @@ Common fields:
 | Field | What it does |
 | --- | --- |
 | `title` | The page heading, the browser tab, and the search result |
-| `layout` | Which template renders the page — `page`, `default`, `event`, `person` |
+| `layout` | Which template renders the page: `page`, `default`, `event`, `person` |
 | `description` | One-sentence summary, used in listings, search, and link previews |
 | `date` | Publication date, required for news and events |
 | `permalink` | Forces a specific web address |
@@ -93,7 +93,7 @@ Reading existing pages you will meet lines in curly braces:
 {% include events_wp_pages.html wp="WP1" %}
 ```
 
-That is Liquid, the template language Jekyll uses. It pulls in a shared component — here, the list of events belonging to work package 1. Leave these alone unless you know what they do; deleting one silently removes a section of the page.
+That is Liquid, the template language Jekyll uses. It pulls in a shared component, here the list of events belonging to work package 1. Leave these alone unless you know what they do; deleting one silently removes a section of the page.
 
 You will also occasionally see raw HTML, which Markdown allows. The FAQ page uses it for expanding sections. Copy the pattern from a neighbouring entry if you need to add one.
 
@@ -105,6 +105,6 @@ To see the page exactly as it will appear, you need the site running on your own
 
 ## Next
 
-- [[Adding News]] — a news post from a template
-- [[Adding Events]] — an event with dates and a calendar entry
-- [[Adding Images]] — where pictures go and how to reference them
+- [[Adding News]]: a news post from a template
+- [[Adding Events]]: an event with dates and a calendar entry
+- [[Adding Images]]: where pictures go and how to reference them

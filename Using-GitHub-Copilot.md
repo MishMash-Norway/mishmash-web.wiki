@@ -96,11 +96,11 @@ The full set of fields is in [[Page Metadata]].
 
 This is not bureaucracy. Being able to show exactly where AI was involved is one of the reasons the site is built on GitHub at all, and the [AI colophon](https://mishmash.no/about/ai-colophon/) is generated from this history. Declaring your use is the price of the experiment being honest.
 
-A light touch — Copilot finished a sentence, or reformatted a table — does not need declaring. A drafted page, a translation, or a generated reading-level variant does.
+A light touch, such as Copilot finishing a sentence or reformatting a table, does not need declaring. A drafted page, a translation, or a generated reading-level variant does.
 
 ## Related
 
-- [[Web Philosophy]] — why the site is developed with AI, openly
-- [[Page Metadata]] — the full "About the page" block
-- [[Adaptive Content]] — reading levels, where Copilot genuinely helps
-- [[Editing in VS Code]] — the setup this page assumes
+- [[Web Philosophy]]: why the site is developed with AI, openly
+- [[Page Metadata]]: the full "About the page" block
+- [[Adaptive Content]]: reading levels, where Copilot genuinely helps
+- [[Editing in VS Code]]: the setup this page assumes

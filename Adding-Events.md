@@ -133,7 +133,7 @@ Events run by partner institutions rather than by MishMash are handled different
 
 ## Related
 
-- [[Adding Images]] — uploading and referencing pictures
-- [[Tags and Keywords]] — keeping topic tags consistent
-- [[Work Package Pages]] — how work package event lists are built
-- [[When Things Go Wrong]] — if the build fails
+- [[Adding Images]]: uploading and referencing pictures
+- [[Tags and Keywords]]: keeping topic tags consistent
+- [[Work Package Pages]]: how work package event lists are built
+- [[When Things Go Wrong]]: if the build fails

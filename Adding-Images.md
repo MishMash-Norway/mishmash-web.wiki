@@ -10,7 +10,7 @@ Pictures on mishmash.no are files in the repository, referenced by their address
 | Institution logos | `site/assets/images/logos/` |
 | Drawings and diagrams | `site/assets/images/illustrations/` |
 | Icons | `site/assets/images/icons/` |
-| The MishMash logo (wordmark, favicon, social image) | `site/assets/images/logo/` — see [[Visual Identity and Theming]] |
+| The MishMash logo (wordmark, favicon, social image) | `site/assets/images/logo/`, see [[Visual Identity and Theming]] |
 | The MishMash bubbles (placeholder thumbnails) | `site/assets/images/bubbles/` |
 
 For a set of photographs from one occasion, make a subfolder named after it, as the opening did with `site/assets/images/news/opening-2026-04-08/`. It keeps the folder navigable.
@@ -64,7 +64,7 @@ Use `.jpg` for photographs, `.png` for screenshots and anything with sharp edges
 
 Resize before uploading. Around 1920 pixels on the long edge is plenty for a full-width photograph, and 1000 is plenty for anything inline. The repository is public and cloned by students; a folder of ten-megabyte camera originals makes that slow for everyone, permanently, because Git keeps every version forever.
 
-There are helper scripts for bulk work — compressing oversized portraits (`compress_large_portraits.py`) and cropping them square with a size cap (`make_portraits_transparent.py`). See [[Scripts and Automation]].
+There are helper scripts for bulk work: compressing oversized portraits (`compress_large_portraits.py`) and cropping them square with a size cap (`make_portraits_transparent.py`). See [[Scripts and Automation]].
 
 ## Permission to publish
 
@@ -121,6 +121,6 @@ The `/gallery/` page collects artistic and scientific work from the MishMash com
 
 ## Related
 
-- [[Adding News]] and [[Adding Events]] — where the `image` field goes
-- [[Markdown Basics]] — image syntax alongside the rest
-- [[Directory]] — portraits, which are synced automatically
+- [[Adding News]] and [[Adding Events]]: where the `image` field goes
+- [[Markdown Basics]]: image syntax alongside the rest
+- [[Directory]]: portraits, which are synced automatically

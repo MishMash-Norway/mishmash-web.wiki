@@ -70,6 +70,6 @@ If a conflict is in a file you do not understand, ask rather than guess. Resolvi
 
 ## Related
 
-- [[When Things Go Wrong]] — what the failing checks mean
-- [[Editing in VS Code]] — branches from the editor
-- [[Deployment]] — what the workflows do in full
+- [[When Things Go Wrong]]: what the failing checks mean
+- [[Editing in VS Code]]: branches from the editor
+- [[Deployment]]: what the workflows do in full
