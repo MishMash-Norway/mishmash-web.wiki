@@ -41,5 +41,6 @@ grep -rn '<the new form>' site/nn-auto
 
 ## Related
 
+- [[Terminology]] for the three-language record the Nynorsk terms come from
 - [[Site Features]] for the language switch
 - [[Deployment]] for the CI steps

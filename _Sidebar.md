@@ -24,6 +24,7 @@
   - [[Adaptive Content]]
   - [[Lab]]
   - [[Nynorsk]]
+  - [[Terminology]]
   - [[Search]]
   - [[Deployment]]
   - [[Scripts and Automation]]
