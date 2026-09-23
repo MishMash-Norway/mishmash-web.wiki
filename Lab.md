@@ -47,7 +47,7 @@ Two habits go with it. Say what the analysis missed, on the page, in the same vo
 {% include freesound.html id="863344" title="Opening Champagne bottle" %}
 ```
 
-It waits for the press because that player loads Google Fonts along with itself. `/assets/js/embed-on-request.js` does the same for any `button[data-embed-src]`, so another third-party embed can use the pattern.
+It waits for the press because the player is a third-party iframe: opening it lets freesound.org see the reader. The player also pulled a Google font until 23 September 2026, when Freesound replaced it with the default monospace font, so the iframe now loads only from freesound.org and cdn.freesound.org. `/assets/js/embed-on-request.js` does the same for any `button[data-embed-src]`, so another third-party embed can use the pattern.
 
 `scripts/sync_freesound.py` collects title, author, licence, tags and the preview address for a user's sounds, or for a list of sound ids, into `site/_data/freesound.yml`. It uses the public sound pages and oEmbed, so it needs no API key, and it keeps only sounds under a Creative Commons licence. A page can then fetch a sound itself and work on it, as `/lab/sound-actions/` does with the Web Audio API. Show the licence and a link beside anything played that way.
 
