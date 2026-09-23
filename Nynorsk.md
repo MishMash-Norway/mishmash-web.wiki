@@ -26,9 +26,11 @@ Start with the front page and the about pages.
 
 ## The glossary
 
-`site/_data/nynorsk_glossary.yml` has two lists. `keep` holds names and terms the translator must not touch (MishMash, MeshUp, Freesound, Wikidata). `replace` holds substitutions applied to the output, and it serves two purposes: a fixed form the centre wants (Forskingsrådet), and a repair for something the translator gets wrong on its own.
+`site/_data/nynorsk_glossary.yml` has three lists. `keep` holds names and terms the translator must not touch (MishMash, MeshUp, Freesound, Wikidata). `replace` holds substitutions applied to the output, and it serves two purposes: a fixed form the centre wants (Forskingsrådet), and a repair for something the translator gets wrong on its own.
 
 The second kind is worth adding as soon as a generated page shows it, because the same construction returns whenever a page is rewritten. Apertium drops the "d" of "Råd" when the word opens a table cell, reads "best" as "god", loses the plural in "like vilkår" and the definite form after "Kvar", turns a present tense into an infinitive in the e-infinitive pass, and now and then writes "Me" where the rest of the site writes "Vi". A replacement is a literal string, so give it enough context to be safe ("Rå frå", not "Rå").
+
+The third list, `expected_unused`, names the rules that may legitimately match nothing, each with a comment saying why. The build counts what every rule repaired and prints the ones that did no work, and `python3 scripts/build_nynorsk.py --check-glossary` turns an unexplained idle rule into a failure. The Web Quality Checks workflow runs it that way, so a rule left behind by a rewritten sentence is caught rather than accumulating. When a rule is reported as idle, either delete it or, if it repairs what only the other back end gets wrong, add it to `expected_unused` with the reason.
 
 The output also differs slightly between the two back ends: CI has Apertium installed and translates locally, while a laptop without it goes through the public service. A phrase that comes back wrong may come back wrong in two different ways, so check the built page after CI has run, not only the local build.
 
