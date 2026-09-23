@@ -26,7 +26,18 @@ Start with the front page and the about pages.
 
 ## The glossary
 
-`site/_data/nynorsk_glossary.yml` has two lists. `keep` holds names and terms the translator must not touch (MishMash, MeshUp, Freesound, Wikidata). `replace` holds substitutions applied to the output when the centre wants one fixed form (Forskingsrådet). Add to it when a review finds the same mistake twice.
+`site/_data/nynorsk_glossary.yml` has two lists. `keep` holds names and terms the translator must not touch (MishMash, MeshUp, Freesound, Wikidata). `replace` holds substitutions applied to the output, and it serves two purposes: a fixed form the centre wants (Forskingsrådet), and a repair for something the translator gets wrong on its own.
+
+The second kind is worth adding as soon as a generated page shows it, because the same construction returns whenever a page is rewritten. Apertium drops the "d" of "Råd" when the word opens a table cell, reads "best" as "god", loses the plural in "like vilkår" and the definite form after "Kvar", turns a present tense into an infinitive in the e-infinitive pass, and now and then writes "Me" where the rest of the site writes "Vi". A replacement is a literal string, so give it enough context to be safe ("Rå frå", not "Rå").
+
+The output also differs slightly between the two back ends: CI has Apertium installed and translates locally, while a laptop without it goes through the public service. A phrase that comes back wrong may come back wrong in two different ways, so check the built page after CI has run, not only the local build.
+
+After editing the glossary, rebuild and read what the rules touched:
+
+```
+python3 scripts/build_nynorsk.py
+grep -rn '<the new form>' site/nn-auto
+```
 
 ## Related
 
