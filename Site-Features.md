@@ -173,3 +173,9 @@ Three versions: English, Bokmål under `/no/` and Nynorsk under `/nn/`, the last
 - [[Site Architecture]]: where all of this lives in the repository
 - [[Scripts and Automation]]: what generates the data files
 - [[Deployment]]: what runs when
+
+## Breadcrumbs and abbreviations
+
+Every page but the three front pages opens with a trail from the language's front page, drawn by `_includes/breadcrumbs.html` from the address. Each ancestor is looked up among the pages and the collections for its title; an ancestor with no page of its own, such as the institutions folder, is shown without a link. A page can switch the trail off with `breadcrumbs: false` in its front matter. This is the location cue WCAG 2.4.8 asks for.
+
+The "about this page" panel lists the abbreviations that occur on the page with their expansion in the page's language, from `site/_data/abbreviations.yml`. The include tests the page source for each entry at build time, so no script runs in the browser. When a page introduces an abbreviation, add it to that file with its English, Bokmål and Nynorsk expansion; the Nynorsk is written by hand there because the file does not go through the generator. This is the mechanism WCAG 3.1.4 asks for.

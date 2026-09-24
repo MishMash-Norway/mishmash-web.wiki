@@ -86,7 +86,7 @@ a pointer, and `check_event_alt.py` holds every picture of a person on an event
 page to a name that is in the directory or written on the page. All three run in
 the workflow and all three block.
 
-To see how far the site is from AAA, `node scripts/measure_aaa.mjs` reports contrast at 7:1, targets under 44 pixels and lines over 80 characters; `check_contrast.mjs --level AAA` does the same for the states alone. Neither blocks; the figures and what they mean are on issue #76.
+To see how far the site is from AAA, `node scripts/measure_aaa.mjs` reports contrast at 7:1, targets under 44 pixels and lines over 80 characters; `check_contrast.mjs --level AAA` does the same for the states alone. On the main site neither blocks, and the figures and what they mean are on issue #76. A theme whose `_config.yml` declares `wcag_target: AAA` is measured with `--fail` in the theme job, so a theme that claims AAA has to reach it.
 
 ## After changing the look
 

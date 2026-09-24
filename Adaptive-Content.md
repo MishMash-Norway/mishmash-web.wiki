@@ -114,3 +114,7 @@ CI runs `python3 scripts/check_readability.py --strict` (non-blocking): it repor
 - [/about/glossary/](https://mishmash.no/about/glossary/) and [/no/about/glossary/](https://mishmash.no/no/about/glossary/): every entry at all three levels, generated from `glossary.yml`
 
 The mechanism is language-independent: level labels come from `audiences.yml` per language, and the switcher label follows `page.lang`.
+
+## Pages with reading levels
+
+The description page, the glossary and, since 24 September 2026, the WP1 page. WP1 is the pilot for issue #61: its intro, description, research questions, approaches and sustainability sections carry all three levels, while the leaders, members and events sections are shared. `python3 scripts/check_readability.py --strict` reports the LIX score per level and fails when a section covers some levels but not all, or when the levels are out of order; on WP1 the scores are 29, 45 and 58.
