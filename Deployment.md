@@ -33,13 +33,14 @@ Named "Web Quality Checks". Nine jobs, four of them blocking:
 
 | Job | Blocking | What it does |
 | --- | --- | --- |
-| Validate directory data | Yes | `validate_directory.py`, the script unit tests, a provenance check on generated images, plus a non-blocking readability report (`check_readability.py --strict`) |
+| Validate directory data | Yes | `validate_directory.py`, the script unit tests, a provenance check on generated images, the terminology record (`check_terminology.py`) and the alternative text on event pictures (`check_event_alt.py`), plus a non-blocking readability report (`check_readability.py --strict`) |
 | Build static site | Yes | Apertium is installed and `build_nynorsk.py` generates the Nynorsk mirror, then `jekyll build --trace` |
 | Check links in generated HTML | Yes | htmlproofer, internal links only |
 | Validate HTML (Nu) | Yes | Nu HTML checker over `_site` |
 | Accessibility scan (Pa11y) | Yes | pa11y-ci with the axe-core and HTML CodeSniffer engines against the pages listed in `.pa11yci.json`, in both languages; any error fails |
 | External link audit | No | htmlproofer against external links, with an ignore list |
 | Student themes | No | Builds the theme previews, scans each theme's front and about pages for accessibility, and compares the front pages with `tests/visual/baselines/theme-*.png` |
+| Menus and contrast | Yes | `tests/visual/menus.spec.js` dismisses the header menus with Escape and with a press elsewhere, and `check_contrast.mjs` measures the colours in the states a page scan cannot reach |
 | Visual regression | No | Playwright screenshots of seven stable pages compared with `tests/visual/baselines`; report and diffs kept as an artifact |
 | Lighthouse | No | Performance, accessibility, best-practice and SEO scores on four pages; reports kept as a workflow artifact |
 

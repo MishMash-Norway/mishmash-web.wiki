@@ -71,7 +71,20 @@ Optional accessibility (matches CI):
 python3 -m http.server 4000 --directory _site &
 npx --yes wait-on@7 http://127.0.0.1:4000/
 npx --yes pa11y-ci@4 --config .pa11yci.json
+npx playwright test -c tests/visual/playwright.config.js tests/visual/menus.spec.js
+node scripts/check_contrast.mjs
+python3 scripts/check_event_alt.py
 ```
+
+Pa11y loads a page and looks at what arrives, so it never sees the skip link,
+which exists only while focused, an unopened menu, or a search result drawn
+after a query. An audit by the UiO web team on 24 September 2026 found three
+contrast failures in exactly those places, which is why the last three commands
+exist. `check_contrast.mjs` opens each state in a browser and measures the
+colours it paints, `menus.spec.js` drives the header menus with a keyboard and
+a pointer, and `check_event_alt.py` holds every picture of a person on an event
+page to a name that is in the directory or written on the page. All three run in
+the workflow and all three block.
 
 ## After changing the look
 
