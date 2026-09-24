@@ -86,6 +86,8 @@ a pointer, and `check_event_alt.py` holds every picture of a person on an event
 page to a name that is in the directory or written on the page. All three run in
 the workflow and all three block.
 
+To see how far the site is from AAA, `node scripts/measure_aaa.mjs` reports contrast at 7:1, targets under 44 pixels and lines over 80 characters; `check_contrast.mjs --level AAA` does the same for the states alone. Neither blocks; the figures and what they mean are on issue #76.
+
 ## After changing the look
 
 The visual regression check compares seven pages with the screenshots in `tests/visual/baselines`. After an intended change to layouts or CSS, refresh them from a local build and commit the new images with the change:
