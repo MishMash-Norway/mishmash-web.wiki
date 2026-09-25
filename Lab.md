@@ -51,6 +51,10 @@ It waits for the press because the player is a third-party iframe: opening it le
 
 `scripts/sync_freesound.py` collects title, author, licence, tags and the preview address for a user's sounds, or for a list of sound ids, into `site/_data/freesound.yml`. It uses the public sound pages and oEmbed, so it needs no API key, and it keeps only sounds under a Creative Commons licence. A page can then fetch a sound itself and work on it, as `/lab/sound-actions/` does with the Web Audio API. Show the licence and a link beside anything played that way.
 
+## The opening ceremony as text
+
+`scripts/build_opening_transcript.py <folder>` builds the text alternative to the opening ceremony recording from the caption files in the recording's archive folder, one part per programme item, in the language each part was spoken in: the edited Norwegian track for most of the evening, the original captions for the two parts held in English. Names the captions misheard are put back as the programme spells them. It writes `site/events/aulaen2026-transcript/` and the `site/no/` mirror with `published: false`; a person reads the text against the recording, removes that line, and links the pages from the event page and the lab page. That is the last of the WCAG 1.2 criteria the site can meet by itself; sign language and extended audio description are a decision.
+
 ## Related
 
 - [[Site Features]] for the pieces that exist
