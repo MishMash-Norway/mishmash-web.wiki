@@ -55,7 +55,6 @@ These block a pull request from merging cleanly. They do not block a direct push
 3. Resolve Wikidata: `sync_wikidata.py` fills `urls.wikidata` and pulls institution facts
 4. Fix reciprocity: `sync_directory_reciprocity.py` repairs bidirectional cross-links
 5. Merge tags: `merge_tags.py` applies `config/tag_merge_map.yml`
-6. Sync Zenodo: `sync_results_from_zenodo.py` collects deposits from the MishMash community and the grant
 7. Generate artwork: `generate_daily_bubbles.py` regenerates the daily bubble images, with their provenance marker
 8. Mark provenance: `image_provenance.py --mark` refreshes the IPTC markers on generated images
 9. Build thumbnails: `build_thumbnails.py` makes the square WebP thumbnails for listings

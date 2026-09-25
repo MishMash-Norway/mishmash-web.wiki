@@ -152,9 +152,9 @@ The page that used to gather all of these in one place is gone; its address redi
 
 Media contributions have no page of their own either. They are registered in the national research archive like any other result and appear in the [results list](https://mishmash.no/results/) under the Media filter; `/news/in-the-media/` redirects there.
 
-## Datasets and software from Zenodo
+## Datasets and software
 
-The results page lists deposits from the MishMash community on Zenodo and deposits that name the centre's Research Council grant, synced nightly; see [[Scripts and Automation]].
+Datasets and software are results like any other: they are registered in NVA under the MishMash project and appear in the results list from there, filtered by type with the rest. The site no longer reads Zenodo; a deposit that is not registered in NVA is not listed. (Changed 25 September 2026.)
 
 ## Open data
 

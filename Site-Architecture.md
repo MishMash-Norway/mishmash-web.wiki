@@ -132,7 +132,6 @@ Around thirty reusable snippets. The ones you are most likely to meet:
 | `heritage.html` | An object from a heritage collection. See [[Lab]] |
 | `photo-carousel.html` | A rotating photo gallery. See [[Adding Images]] |
 | `freesound.html` | A sound from Freesound |
-| `zenodo-list.html` | Deposits from Zenodo on the results page |
 | `nynorsk-note.html` | The notice on generated Nynorsk pages |
 | `audience-switcher.html`, `stretch.html` | Adaptive content. See [[Adaptive Content]] |
 | `gallery-list.html`, `soundscape.html`, `research-pulse.html` | See [[Site Features]] |
@@ -161,7 +160,6 @@ Around thirty reusable snippets. The ones you are most likely to meet:
 | `languages.yml` | The site's languages, in switch order. See [[Nynorsk]] |
 | `nynorsk_glossary.yml` | Names and terms the Nynorsk translator must not touch |
 | `generated_images.yml` | Generated images and their IPTC digital source type |
-| `zenodo_records.yml` | Deposits from Zenodo (nightly sync) |
 | `translations_nn.yml`, `language_share.yml`, `nynorsk_status.yml` | Generated at build; not in git |
 | `page_git_meta.yml` | Last-edited dates, generated from Git history at deploy |
 

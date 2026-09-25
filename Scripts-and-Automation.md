@@ -21,7 +21,6 @@ Paths default to `site/` (see `scripts/repo_paths.py`). Full details: [scripts/R
 | `merge_tags.py` | Merge similar tags using `config/tag_merge_map.yml` |
 | `tag_merge.py` | The merge logic used by `merge_tags.py` |
 | `sync_wikidata.py` | Resolve Wikidata identifiers; pull institution facts (coordinates, logo, website, ROR, short name) and fill `urls.ror` and `urls.website` where an entry has none |
-| `sync_results_from_zenodo.py` | Collect deposits from the [MishMash community on Zenodo](https://zenodo.org/communities/mishmash/) and from deposits naming the Research Council grant, into `site/_data/zenodo_records.yml`. Nightly |
 | `sync_research_catalogue.py` | Harvest 12 Research Catalogue portals over OAI-PMH, match exposition creators against the directory by name and alias, enrich each hit through the portal search JSON, and write `site/_data/research_catalogue.yml`. Cover images are downloaded to `site/assets/images/expositions/` only when the work carries a Creative Commons licence. Nightly |
 | `report_wikidata_diff.py` | Read-only report: where the directory and Wikidata disagree, and what each side lacks |
 | `enrich_results_from_openalex.py` | For every result with a DOI, ask OpenAlex (CC0) for the open-access status and the best free copy, and Crossref for the publisher's licence → `site/_data/results_openalex.yml`, read by the result card. Abstracts are deliberately not taken. Nightly |
@@ -37,7 +36,7 @@ Paths default to `site/` (see `scripts/repo_paths.py`). Full details: [scripts/R
 
 1. `enrich_directory_from_nva.py --discover-nva --discover-nva-loose --max-works 10`
 2. `sync_results_from_nva.py`, then `enrich_results_from_openalex.py` (open-access status; non-blocking)
-3. `sync_results_from_zenodo.py`, then `sync_research_catalogue.py`, then `fetch_member_feeds.py`
+3. `sync_research_catalogue.py`, then `fetch_member_feeds.py`
 4. `sync_wikidata.py`
 5. `sync_directory_reciprocity.py`
 6. `merge_tags.py`
@@ -154,7 +153,6 @@ python3 scripts/test_enrich_results_from_openalex.py
 python3 scripts/test_sync_research_catalogue.py
 python3 scripts/test_image_provenance.py
 python3 scripts/test_issue_to_pr.py
-python3 scripts/test_sync_results_from_zenodo.py
 python3 scripts/test_nva_api_auth.py   # requires NVA credentials
 ```
 
