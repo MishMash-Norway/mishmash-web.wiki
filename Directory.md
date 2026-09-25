@@ -205,14 +205,27 @@ Board, council and WP-leader roles are maintained by hand in each person's `role
 
 ## Adding people from the participation form
 
-People join MishMash through the participation form (a Nettskjema). Export it as XLSX into `temp/` (gitignored) and run the importer with a dry run first:
+People join MishMash through the participation form (a Nettskjema). The scripts for the whole procedure exist and are tested; an import never needs a new script, and every step below is safe to repeat. The same procedure, written for an agent, is `automation.people_import_from_the_form` in `CONTENT_HANDOVER.yml`.
 
 ```bash
-python3 scripts/import_people_from_xlsx.py --xlsx temp/data-….xlsx --dry-run
+# 1. Download the newest export through the Nettskjema API and dry-run the import.
+#    Needs config/nettskjema-credentials.json (see config/README.md).
+python3 scripts/fetch_nettskjema_export.py --import
+# 2. Read every WARNING. Add an alias or create an institution for each
+#    "unresolved institution", then run the dry run again.
+# 3. Write the import, from the export the fetcher just saved.
 python3 scripts/import_people_from_xlsx.py --xlsx temp/data-….xlsx
+# 4. Reciprocal links and validation.
 python3 scripts/sync_directory_reciprocity.py
 python3 scripts/validate_directory.py
+# 5. Look the new people up in NVA and ORCID, one --slug per new entry.
+python3 scripts/enrich_directory_from_nva.py --discover-nva --slug <new> --slug <new>
+python3 scripts/build_thumbnails.py
+# 6. Mailing lists: the files Alexander pastes into Sympa; nothing is sent.
+python3 scripts/sympa_additions_from_form.py --since <date of the previous import>
 ```
+
+Three things the scripts cannot decide for you. A row submitted with a first name only gets its full name from the institution's staff page before it is published, and the folder, slug, permalink, name and title are renamed to match. Every institution you create needs a place in `site/_data/compute_access.yml`, a Norwegian one under `institutions` with a category and a foreign one under `excluded`, or `test_compute_access.py` fails the quality workflow. And `git diff` on `site/_directory/people` is read before the commit: names and identifiers on existing entries must not have changed.
 
 Rules the importer enforces:
 
