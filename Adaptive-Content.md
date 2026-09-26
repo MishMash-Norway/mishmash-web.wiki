@@ -15,7 +15,7 @@ The chosen level is stored in `localStorage` under `mishmash-audience` and appli
 
 ## Reading levels
 
-Defined in `site/_data/audiences.yml`, currently `simple`, `standard` (default), `advanced`. The levels describe text complexity only; reader roles are deliberately kept out of the ladder (who typically reads at which level lives in the [communication strategy](https://mishmash.no/internal/communication-strategy/)). Add or change levels only in the data file; the CSS and switcher are generated from it.
+Defined in `site/_data/audiences.yml`, currently `simple`, `standard`, `advanced` (default since 26 September 2026, because it is the source text each page was written as). The levels describe text complexity only; reader roles are deliberately kept out of the ladder (who typically reads at which level lives in the [communication strategy](https://mishmash.no/internal/communication-strategy/)). Add or change levels only in the data file; the CSS and switcher are generated from it.
 
 ## Making a page adaptive
 
