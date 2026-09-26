@@ -85,6 +85,7 @@ Events and partner events are otherwise written by hand; see [[Adding Events]].
 | `generate_daily_bubbles.py` | Daily bubble artwork, run by the nightly sync |
 | `svg_to_ico.py` | Favicon generation |
 | `build_thumbnails.py` | Square WebP thumbnails for listings, into `site/assets/images/thumbs/`. Nightly and at deploy |
+| `build_partner_thumbnails.py` | Copy each partner picture once as a small WebP served from this site, and record its source on the entry (issue #73) |
 | `build_avif.py` | AVIF variants of large photographs, served through `<picture>`. At deploy |
 | `image_provenance.py` | Write and check the IPTC digital source type on generated images (`--mark`, `--check`) |
 
