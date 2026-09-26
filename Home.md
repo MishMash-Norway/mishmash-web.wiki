@@ -72,7 +72,7 @@ Paths are relative to `site/` in the repository. Published addresses drop the `s
 | --- | --- | --- | --- |
 | Pages | `**/index.md` | Follows the folder path | `page` or `default` |
 | Events | `_events/*.md` | `/events/{slug}/` | `event` |
-| News | `_news/*.md` | `/news/{slug}/` | `default` |
+| News | `_news/*.md` | `/news/{slug}/` | `page` |
 | Work packages | `wp1/` … `wp7/` | `/wp1/` … `/wp7/` | `page` |
 | Work packages, internal | `internal/wp1/` … | `/internal/wp1/` … | `internal` |
 | People | `_directory/people/{slug}/` | `/people/{slug}/` | `person` |
@@ -80,19 +80,36 @@ Paths are relative to `site/` in the repository. Published addresses drop the `s
 | Projects | `_directory/projects/{slug}/` | `/projects/{slug}/` | `page` |
 | Vacancies | `vacancies/index.md` | `/vacancies/` | `page` |
 | Results | `results/index.md` and `_data/mishmash_results.yml` | `/results/` | `page` |
+| Nynorsk | `nn-auto/` (generated, git-ignored) and reviewed pages in `nn/` | `/nn/…` | as the source page |
 
 Older `/directory/people/…` and `/directory/institutions/…` addresses redirect, through `redirect_from` in the frontmatter.
 
 ## Scale
 
-As of August 2026, the directory holds roughly 170 people, 40 institutions and 38 projects, alongside about 45 events. The people and project figures change on their own, since the nightly sync adds entries.
+The nightly sync adds people and projects, so the numbers move. Count the entries rather than quoting a figure:
+
+```
+ls -p site/_directory/people | grep / | grep -vc _template
+ls -p site/_directory/institutions | grep / | grep -vc _template
+ls -p site/_directory/projects | grep -c /
+ls site/_events/*.md | wc -l
+```
+
+Measured on 26 September 2026: 226 people, 63 institutions, 39 projects and 47 events.
 
 ## Languages
 
 - English is the default, at the root: `/about/`, `/events/` and so on
 - Norwegian bokmål lives under `site/no/…`, with `lang: nb` and `translation_url` linking the two
-- Interface strings for both are in `site/_data/translations.yml`
+- Norwegian nynorsk is generated from bokmål by `scripts/build_nynorsk.py` into `site/nn-auto/` (git-ignored) at build time; a reviewed page placed at `site/nn/<path>` takes precedence. See [[Nynorsk]]
+- Interface strings are in `site/_data/translations.yml`; the nynorsk strings are generated into `translations_nn.yml`
+- The language order is in `site/_data/languages.yml`
 
 ## Automation in one paragraph
 
-Merging to `main` publishes the site. Every night at 05:00 UTC a workflow refreshes people and publications from the national research archive and ORCID, resolves Wikidata identifiers, repairs cross-links, normalises tags, regenerates the bubble artwork, validates the directory, and commits whatever changed. Directory validation and a set of quality checks also run on every pull request. See [[Deployment]].
+Merging to `main` publishes the site. Every night at 05:00 UTC a workflow refreshes people and publications from the national research archive and ORCID, resolves Wikidata identifiers, repairs cross-links, normalises tags, fetches Research Catalogue expositions and members' own posts, looks up open-access status, regenerates the bubble artwork, builds listing and partner thumbnails, marks provenance on generated images, validates the directory, and commits whatever changed. Directory validation and a set of quality checks also run on every pull request. See [[Deployment]].
+
+## How this page has developed
+
+- August 2026: the directory held about 170 people, 40 institutions and 38 projects, and the site about 45 events.
+- 26 September 2026: the counts became a measurement, the news layout and the nynorsk mirror were corrected, and the nightly list caught up with the workflow.

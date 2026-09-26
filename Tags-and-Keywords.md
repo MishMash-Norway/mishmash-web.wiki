@@ -8,7 +8,7 @@ Tags describe research topics on person profiles, projects, and events. They pow
 | `site/_directory/projects/*/index.md` | `tags` |
 | `site/_events/*.md` | `tags` |
 | `site/_data/tag_groups.yml` | grouped tag lists for network display |
-| `site/_data/tag_list.yml` | the full normalised tag vocabulary, generated from the search index |
+| `site/_data/tag_list.yml` | a tag vocabulary that nothing reads or writes; kept only as a record |
 | `site/_data/tag_clustering.yml` | how search and the people network cluster tags |
 
 `search_keywords` usually mirrors `tags` on person profiles (both are set by the NVA sync).
@@ -66,10 +66,14 @@ When adding merge mappings, run `merge_tags.py` so `tag_groups.yml` stays consis
 
 ## Tag vocabulary and clustering
 
-`site/_data/tag_list.yml` is the full normalised vocabulary, generated from the built search index by `scripts/tag_merge.py`. It should match the tags visible on `/search/` with clustering switched off. It is generated, not hand-maintained.
+The vocabulary in use is whatever the built search index holds, visible on `/search/` with clustering switched off. `site/_data/tag_list.yml` is a snapshot that no script generates and nothing on the site reads.
 
-`site/_data/tag_clustering.yml` controls how `/search/` and `/lab/people-network/` group tags. Setting `source: offline` loads precomputed groups from the path in `offline_clusters_path`; `runtime` clusters in the browser instead.
+`site/_data/tag_clustering.yml` controls how `/search/` and `/lab/people-network/` group tags. The source is `offline`, which loads the precomputed groups from `site/assets/data/tag-clusters.json`; `runtime` would cluster in the browser instead. No script in the repository regenerates the clusters file.
 
 ## Event tags vs categories
 
 On events, categories include work packages (`WP1`, `MeshUp`, …). Tags are topic keywords only, so do not put WP labels in `tags`. See [[Adding Events]].
+
+## How this page has developed
+
+- 8 August 2026: the offline clustering option and `tag_list.yml` were added; the vocabulary file has not been regenerated since.

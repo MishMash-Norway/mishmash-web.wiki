@@ -12,8 +12,10 @@ Pictures on mishmash.no are files in the repository, referenced by their address
 | Icons | `site/assets/images/icons/` |
 | The MishMash logo (wordmark, favicon, social image) | `site/assets/images/logo/`, see [[Visual Identity and Theming]] |
 | The MishMash bubbles (placeholder thumbnails) | `site/assets/images/bubbles/` |
+| Listing thumbnails (generated, never by hand) | `site/assets/images/thumbs/` |
+| Copies of partner pictures (generated, never by hand) | `site/assets/images/partner-thumbs/` |
 
-For a set of photographs from one occasion, make a subfolder named after it, as the opening did with `site/assets/images/news/opening-2026-04-08/`. It keeps the folder navigable.
+For a set of photographs from one occasion, make a subfolder named after it, for example `site/assets/images/news/opening-2026-04-08/`. It keeps the folder navigable.
 
 Portraits are a special case. They are downloaded automatically from the national research archive by the nightly sync, so do not add them by hand unless the person has no entry there. See [[Directory]].
 
@@ -52,7 +54,7 @@ The text in square brackets is read aloud to people using screen readers, and sh
 ![Four people on a panel stage in front of an audience](/assets/images/events/panel.jpg)
 ```
 
-Not `![alt text]`, and not `![image]`. The accessibility scan in CI checks for this, and some existing pages fail it. Do not add more.
+Not `![alt text]`, and not `![image]`. The accessibility scan in CI checks for this on the pages it lists, and a single error fails it.
 
 For a purely decorative image that adds nothing to the meaning, leave the brackets empty: `![](/assets/images/illustrations/divider.png)`.
 
@@ -76,11 +78,13 @@ The longer-term ambition is to keep openly licensed images on Wikimedia Commons 
 
 ## Thumbnails in listings
 
-The front page and the news and events listings show a small square thumbnail. `scripts/build_thumbnails.py` builds a 240 px WebP for every image in the news, events and portraits folders into `site/assets/images/thumbs/`, and the listings use it when it exists. The nightly workflow runs the script, so a new photograph gets its thumbnail by the next morning; run the script yourself to have it at once.
+The front page and the news and events listings show a small square thumbnail. `scripts/build_thumbnails.py` builds a 240 px WebP for every image in the news, events, portraits and illustrations folders into `site/assets/images/thumbs/`, and the listings use it when it exists. The nightly workflow runs the script, so a new photograph gets its thumbnail by the next morning; run the script yourself to have it at once.
+
+At deploy, `scripts/build_avif.py` also makes an AVIF variant of each picture in the news, events and illustrations folders. Those files are git-ignored, so never commit `.avif` files.
 
 ## Sounds from Freesound
 
-A sound on [Freesound](https://freesound.org/) can be embedded by its numeric ID; the player is Freesound's own and links to the licence and author:
+A sound on [Freesound](https://freesound.org/) can be embedded by its numeric ID. The page shows a button, and Freesound's own player loads only when the reader presses it, as the YouTube embeds do; the player links to the licence and author:
 
 ```liquid
 {% include freesound.html id="123456" title="Rain on a tin roof" %}

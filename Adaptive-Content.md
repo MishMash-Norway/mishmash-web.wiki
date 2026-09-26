@@ -15,7 +15,7 @@ The chosen level is stored in `localStorage` under `mishmash-audience` and appli
 
 ## Reading levels
 
-Defined in `site/_data/audiences.yml`, currently `simple`, `standard`, `advanced` (default since 26 September 2026, because it is the source text each page was written as). The levels describe text complexity only; reader roles are deliberately kept out of the ladder (who typically reads at which level lives in the [communication strategy](https://mishmash.no/internal/communication-strategy/)). Add or change levels only in the data file; the CSS and switcher are generated from it.
+Defined in `site/_data/audiences.yml`, `simple`, `standard` and `advanced`. The default is `advanced`, because it is the source text each page was written as. The levels describe text complexity only; reader roles are deliberately kept out of the ladder (who typically reads at which level lives in the [communication strategy](https://mishmash.no/internal/communication-strategy/)). Add or change levels only in the data file; the CSS and switcher are generated from it.
 
 ## Making a page adaptive
 
@@ -61,13 +61,14 @@ Inline terms that unfold an explanation in place. Definitions live in `site/_dat
 
 ### Glossary entries
 
-Each entry in `glossary.yml` carries one text per reading level, in English (`en`) and Norwegian (`nb`):
+Each entry in `glossary.yml` carries the term in English (`en`), Bokmål (`nb`) and Nynorsk (`nn`), and one text per reading level in English and Bokmål; `scripts/check_terminology.py` fails when a term lacks one of the three languages or the standard text. See [[Terminology]].
 
 ```yaml
 - key: prompt
   term:
     en: "prompt"
     nb: "instruks (prompt)"
+    nn: "instruks (prompt)"
   simple:
     en: "what you tell an AI to do, usually by typing"
     nb: "det du ber en KI om å gjøre, som regel ved å skrive"
@@ -107,14 +108,20 @@ Keep variants factually identical: same claims, different depth. When you update
 
 CI runs `python3 scripts/check_readability.py --strict` (non-blocking): it reports a LIX readability score per level per page, warns when a simpler level reads harder than a more advanced one, and warns when a heading section covers some levels but not all.
 
-## Current adaptive pages
-
-- [/about/description/](https://mishmash.no/about/description/): the pilot page, all three levels
-- [/no/about/description/](https://mishmash.no/no/about/description/): Norwegian mirror, all three levels
-- [/about/glossary/](https://mishmash.no/about/glossary/) and [/no/about/glossary/](https://mishmash.no/no/about/glossary/): every entry at all three levels, generated from `glossary.yml`
-
-The mechanism is language-independent: level labels come from `audiences.yml` per language, and the switcher label follows `page.lang`.
-
 ## Pages with reading levels
 
-The description page, the glossary and, since 25 September 2026, all seven work package pages. WP1 was the pilot for issue #61 and the other six follow its pattern: the intro, description, research questions, approaches and sustainability sections carry all three levels, while the leaders, members, projects and events sections are shared. The advanced text is the page as it was written; the simple and standard texts are drafts until the work package leaders have read them. `python3 scripts/check_readability.py --strict` reports the LIX score per level and fails when a section covers some levels but not all, or when the levels are out of order; on WP1 the scores are 29, 45 and 58.
+- [/about/description/](https://mishmash.no/about/description/) and [/no/about/description/](https://mishmash.no/no/about/description/): all three levels
+- [/about/glossary/](https://mishmash.no/about/glossary/) and [/no/about/glossary/](https://mishmash.no/no/about/glossary/): every entry at all three levels, generated from `glossary.yml`
+- `/wp1/` to `/wp7/` and their Bokmål mirrors
+- The generated Nynorsk pages of all of these, under `/nn/`
+
+The mechanism is language-independent: level labels come from `audiences.yml` per language, and the switcher label follows `page.lang`. The abbreviation toggles described in [[Site Features]] use the same stretchtext styling.
+
+The seven work package pages share one pattern: the intro, description, research questions, approaches and sustainability sections carry all three levels, while the leaders, members, projects and events sections are shared. The advanced text is the page as it was written; the simple and standard texts are drafts until the work package leaders have read them. `python3 scripts/check_readability.py --strict` reports the LIX score per level and fails when a section covers some levels but not all, or when the levels are out of order, and prints the scores.
+
+## How this page has developed
+
+- The description page was the pilot for reading levels.
+- August 2026: the Norwegian glossary terms were consolidated against Teknologirådet's list.
+- 25 September 2026: reading levels were added to all seven work package pages; WP1 was the pilot for issue #61. Its LIX scores were 29, 45 and 58.
+- 26 September 2026: the default reading level changed from simple to advanced, and the glossary terms gained a Nynorsk form.

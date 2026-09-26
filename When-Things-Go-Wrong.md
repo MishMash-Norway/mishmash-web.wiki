@@ -14,7 +14,7 @@ Two separate things run on every change, and they behave differently.
 
 `Deploy Jekyll site to Pages` builds and publishes the site. If this one fails, nothing is published and mishmash.no keeps showing the previous version. The live site is safe; your change simply is not on it.
 
-`Web Quality Checks` runs nine checks on the result: directory data (with the script tests and the image provenance check), the build, internal links, HTML validity, accessibility, and, without blocking, external links, the student themes, visual regression and Lighthouse. This one is a report, not a gate. When you commit directly to `main`, a failure here does not stop publication. The site goes live with the problem, and the red cross is telling you to go and fix it.
+`Web Quality Checks` runs ten jobs on the result: directory data (with the dash, Liquid, terminology and event picture checks, the script tests and the image provenance check), the build, internal links, HTML validity, accessibility, the Ask MishMash retrieval score, and, without blocking, external links, the student themes, visual regression and Lighthouse. This one is a report, not a gate. When you commit directly to `main`, a failure here does not stop publication. The site goes live with the problem, and the red cross is telling you to go and fix it.
 
 That asymmetry is the main reason to use [[Branches and Pull Requests]] for anything larger than a sentence. On a pull request, the checks run before the change reaches the live site.
 
@@ -53,7 +53,7 @@ Raw HTML in a page is malformed, most often a tag that was opened and not closed
 
 ### Accessibility scan failed
 
-Usually a missing image description or insufficient colour contrast. See [[Adding Images]] for alternative text. The log names the page, the rule and the element. The scan runs two engines (axe-core and HTML CodeSniffer) on the pages listed in `.pa11yci.json`, and a single error fails it: the site is required to meet WCAG 2.1 level AA, so the threshold is not something to raise. If a new kind of page is added, add one example of it to the list.
+Usually a missing image description or insufficient colour contrast. See [[Adding Images]] for alternative text. The log names the page, the rule and the element. The scan runs two engines (axe-core and HTML CodeSniffer) on the pages listed in `.pa11yci.json`, and a single error fails it: the site is required to meet WCAG 2.1 level AA, so the threshold is not something to raise. If a new kind of page is added, add one example of it to the list. The kiosk page at `/kiosk/` is left out on purpose: it is an experiment for information screens.
 
 ## Undoing a change
 
@@ -99,7 +99,7 @@ If part of a page is missing and you are editing a template rather than content,
 {% if a and a != '' or b and b != '' %}
 ```
 
-means `a and (a != '' or (b and b != ''))`, so it demands `a` before it will look at `b`. The institution pages carried exactly that for a while, asking for a summary or a website or a Wikipedia link, and actually requiring the summary. Institutions with no description lost their links too.
+means `a and (a != '' or (b and b != ''))`, so it demands `a` before it will look at `b`.
 
 Write one test per line instead, and combine the results:
 
@@ -109,7 +109,7 @@ Write one test per line instead, and combine the results:
 {% if has_summary or has_website %}
 ```
 
-`scripts/check_liquid_conditions.py` reports any condition that mixes the two operators, and runs on every push.
+`scripts/check_liquid_conditions.py` reports any condition that mixes the two operators, and runs on every push to `main` and every pull request.
 
 ## When to ask instead
 
@@ -122,3 +122,8 @@ Open an issue in [the repository](https://github.com/MishMash-Norway/mishmash-we
 - [[Branches and Pull Requests]]: how to get the checks to run before publication
 - [[Running the Site Locally]]: catch build errors on your own machine first
 - [[Deployment]]: what the workflows do in full
+
+## How this page has developed
+
+- An institution-page condition of this form once required a summary before it showed the website or Wikipedia links, so institutions without a description lost their links. That is the case behind the Liquid example above.
+- 26 September 2026: the list of jobs caught up with the workflow, and the kiosk exemption was noted.

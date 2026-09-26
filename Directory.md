@@ -1,6 +1,6 @@
 The directory is a Jekyll collection recording people, institutions, and projects associated with MishMash. Entries live under `site/_directory/` and are published at clean URLs (`/people/…`, `/institutions/…`, `/projects/…`).
 
-Current scale: roughly 170 people, 40 institutions and 38 projects (August 2026). The people and project counts grow on their own, since the nightly sync adds entries.
+The counts move: people arrive through the form import and projects by hand, and the nightly sync fills the entries in rather than creating them. Count with `ls -p site/_directory/people | grep / | grep -vc _template`, and the same for `institutions` and `projects`. Measured on 26 September 2026: 226 people, 63 institutions and 39 projects. `/people/` itself redirects to the who section of the description page.
 
 For AI-assisted directory work, use the repository's [CONTENT_HANDOVER.yml](https://github.com/MishMash-Norway/mishmash-web/blob/main/CONTENT_HANDOVER.yml). It records the person-entry fields, slug and cross-link rules, fields overwritten by the nightly NVA/ORCID sync, and the relevant validation commands.
 
@@ -229,7 +229,7 @@ Three things the scripts cannot decide for you. A row submitted with a first nam
 
 Rules the importer enforces:
 
-- Only rows answering **Yes** to "Do you want to be added to the MishMash directory?" are imported. Rows without an answer (submitted before the question existed, spring 2026) are skipped and need a follow-up with the person.
+- Only rows answering **Yes** to "Do you want to be added to the MishMash directory?" are imported. Rows without an answer are skipped and need a follow-up with the person.
 - New entries are created from `people/_template/` and published straight away, since the person consented on the form. Run `enrich_directory_from_nva.py --discover-nva --slug <slug>` for them afterwards, then check position, department, tags and institution.
 - Existing entries are matched by slug or by `aliases`; URLs are filled, `wps` merged, and only *empty* position/department/institution/tags are filled. `roles` and the bio are never touched.
 - `institution` must be a slug. The importer matches the submitted institution name against `name`, `short_name`, `slug` and `aliases` of the institution entries and warns about anything it cannot resolve. Create the institution (copy `institutions/_template/`, fill `name`, `short_name`, `country`, `city`, `urls.website`) or add the spelling to an existing entry's `aliases`, then re-run, which is safe to repeat.
@@ -294,4 +294,11 @@ Lowercase ASCII letters, digits, and hyphens only, as produced by `slugify()` in
 
 ## What a person entry holds, and what may be published
 
-The published fields are professional only: name, position and department, institution and work packages, roles, identifiers (ORCID, NVA, Wikidata), the results synced from NVA, a short bio, the links the person gave, and a portrait where they agreed to one. No private contact details are stored. `consent` records the scope, and the `facebook` field was dropped in September 2026. The [privacy notice](https://mishmash.no/privacy/) states this publicly, along with the rule that the nightly sync never overwrites the hand-entered fields, and how an entry is corrected or unpublished. The same fields, and only those, go into the open data at [/data/](https://mishmash.no/data/).
+The published fields are professional only: name, position and department, institution and work packages, roles, identifiers (ORCID, NVA, Wikidata), the results synced from NVA, a short bio, the links the person gave, and a portrait where they agreed to one. No private contact details are stored. `consent` records the scope. A `facebook` address is neither rendered nor exported, and the template has no such field. The [privacy notice](https://mishmash.no/privacy/) states this publicly, along with the rule that the nightly sync never overwrites the hand-entered fields, and how an entry is corrected or unpublished. The same fields, and only those, go into the open data at [/data/](https://mishmash.no/data/).
+
+## How this page has developed
+
+- Spring 2026: the directory consent question was added to the participation form; earlier rows have no answer.
+- August 2026: about 170 people, 40 institutions and 38 projects.
+- September 2026: the `facebook` field was dropped from the person template.
+- 25 September 2026: the people import from the form was run end to end, and the procedure recorded in `CONTENT_HANDOVER.yml`.

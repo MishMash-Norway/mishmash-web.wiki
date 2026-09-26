@@ -14,7 +14,7 @@ If you would rather not edit files, [submit the post through the form](https://g
 2. Click `Add file`, then `Create new file`.
 3. Name the file `2026-08-18-short-slug.md`, using today's date and a few words describing the post.
 4. Paste the template below.
-5. Change the five lines at the top, write your text underneath.
+5. Change the lines at the top, write your text underneath.
 6. Click `Commit changes...`, then `Commit changes` again.
 
 The template:
@@ -53,7 +53,7 @@ Two to three minutes after you commit, the post is live at `/news/` and on the f
 | `description` | Yes | One sentence. Used in listings, search results, and link previews |
 | `image` | Recommended | Leading slash, no `site` prefix. See [[Adding Images]] |
 
-Categories currently in use are `Announcement`, `Vacancy`, `Publication` and `Press`. Prefer an existing one over inventing a new one.
+Categories in use are `Administration`, `Announcement` and `Seed Funding`; a post about one work package adds it, as in `[Seed Funding, WP5]`. See the existing posts with `grep -h '^categories' site/_news/*.md`, and prefer an existing category over inventing a new one.
 
 If you have no photograph, the MishMash bubbles in the template above are a reasonable default. A post with no `image` at all still works, but looks thin in listings.
 
@@ -63,9 +63,9 @@ If you have no photograph, the MishMash bubbles in the template above are a reas
 site/_news/YYYY-MM-DD-short-slug.md
 ```
 
-For example `site/_news/2026-04-09-opening.md` becomes `/news/2026-04-09-opening/`.
+The date is dropped from the address: `site/_news/2026-04-09-opening.md` becomes `/news/opening/`.
 
-The whole filename becomes part of the web address, so keep the slug short, lowercase, and hyphenated. Use only ASCII letters: write `aa` for å, `oe` for ø, `ae` for æ.
+The part after the date becomes the web address, so keep the slug short, lowercase, and hyphenated. Use only ASCII letters: write `aa` for å, `oe` for ø, `ae` for æ.
 
 Once a post is published, changing the filename changes its address and breaks any link anyone has shared. Get it right the first time, or add a `redirect_from` field listing the old address.
 

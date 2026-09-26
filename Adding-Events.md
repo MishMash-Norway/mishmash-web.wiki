@@ -19,7 +19,7 @@ The template:
 
 ```yaml
 ---
-title: "MeshUp #12 — Machine listening"
+title: "MeshUp #40: Machine listening"
 date: 2026-11-05 14:00:00 +01:00
 end_date: 2026-11-05 16:00:00 +01:00
 location: "Zoom / University of Oslo"
@@ -28,7 +28,8 @@ categories: [MeshUp, WP3]
 tags: [Machine Listening, Music Information Retrieval]
 description: "One sentence about the event, shown in listings and link previews."
 image: /assets/images/bubbles/mishmash_bubbles_notext.svg
-slug: meshup12
+image_alt: ""
+slug: meshup40
 ---
 
 What the event is about, in a paragraph.
@@ -66,6 +67,7 @@ The title needs double quotes if it contains a colon. `title: "MeshUp: machine l
 | `tags` | Recommended | Topic keywords only |
 | `description` | Yes | One sentence for listings and link previews |
 | `image` | Recommended | See [[Adding Images]] |
+| `image_alt` | Yes when the picture shows a person | Names who is in the picture. CI checks it against the directory and the page text with `scripts/check_event_alt.py` |
 | `slug` | Recommended | Shortens the web address |
 | `redirect_from` | Rarely | Old addresses that should redirect here |
 | `subpage` | Rarely | `true` on a sub-page of a larger event. See below |
@@ -81,9 +83,9 @@ Never put `WP3` in `tags`. Never put a research topic in `categories`.
 
 ## The slug and the address
 
-By default the whole filename becomes the address: `2026-11-05-machine-listening.md` gives `/events/2026-11-05-machine-listening/`.
+By default the filename without its date becomes the address: `2026-11-05-machine-listening.md` gives `/events/machine-listening/`.
 
-Setting `slug: meshup12` shortens that to `/events/meshup12/`, which is easier to put on a poster. Most events on the site do this.
+Setting `slug: meshup40` changes that to `/events/meshup40/`, which is easier to put on a poster. Every dated event on the site sets a slug.
 
 Keep slugs lowercase, hyphenated, ASCII only: `aa` for å, `oe` for ø, `ae` for æ.
 
@@ -129,7 +131,9 @@ The calendar entry and the Google Calendar link both come from `layout: event`. 
 
 ## Partner events
 
-Events run by partner institutions rather than by MishMash are handled differently. They are collected automatically into `site/_data/partner_events.yml` by a script that crawls partner websites, and shown in a separate list. Do not add them by hand as event files. See [[Scripts and Automation]].
+Events run by partner institutions rather than by MishMash are handled differently. They are records in `site/_data/partner_events.yml`, shown in a separate list at `/events/partner-events/`. A record is added by hand or through the event issue form, which `scripts/issue_to_pr.py` turns into an entry. The nightly workflow then fills the title, description and picture from the partner's page with `scripts/fetch_partner_og_data.py`, and `scripts/build_partner_thumbnails.py` keeps a small copy of the picture on this site. Do not add partner events as event files. See [[Scripts and Automation]].
+
+Events also go out as a feed at `/events/feed.xml`.
 
 ## Related
 

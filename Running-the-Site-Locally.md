@@ -14,7 +14,7 @@ On Windows, use [RubyInstaller](https://rubyinstaller.org/). Take the version ma
 
 On Linux, `sudo apt install ruby-full build-essential zlib1g-dev` or your distribution's equivalent.
 
-Python 3 is needed only for the automation scripts, not for building the site. Skip it until you need it.
+Python 3 is needed for the automation scripts and for the steps CI runs before the build: the nynorsk mirror, the language share, the open data files and the AVIF variants. A plain `bundle exec jekyll build` works without them, but the local site then has no `/nn/` pages.
 
 ## Setup, once
 
@@ -41,6 +41,14 @@ The first build takes a minute or two, because there are several hundred pages i
 ## Checking your work before you push
 
 The same checks that run in CI can run here, which is much faster than waiting for the Actions tab.
+
+First the generated parts, as CI does before its build. The nynorsk step uses a local Apertium if installed and otherwise the apertium.org service, with a cache:
+
+```bash
+python3 scripts/build_nynorsk.py
+python3 scripts/measure_languages.py
+python3 scripts/build_open_data.py
+```
 
 Does the site build at all:
 
@@ -70,7 +78,18 @@ pip install -r scripts/requirements.txt
 
 On Windows the activation line is `venv\Scripts\activate` instead.
 
-Getting these three green locally means the blocking checks in CI will almost certainly pass.
+The quick prose checks take a second each:
+
+```bash
+python3 scripts/check_dashes.py
+python3 scripts/check_liquid_conditions.py
+python3 scripts/check_terminology.py
+python3 scripts/check_event_alt.py
+```
+
+Getting these green locally means the blocking checks in CI will very likely pass. The remaining blocking jobs, HTML validation, the accessibility scan and the Ask MishMash retrieval score, are described in [[Branches and Pull Requests]]; the accessibility scan is below.
+
+The visual regression tests run with `npm ci` and then `npm run visual`, the theme screenshots with `npm run visual:themes`, and `npm run visual:update` refreshes the baselines. The specs live in `tests/visual/`.
 
 ## Optionally, the accessibility scan
 

@@ -35,16 +35,18 @@ Full guide: [themes/README.md](https://github.com/MishMash-Norway/mishmash-web/b
 
 ## Backend: automation and data
 
-The Python scripts in `scripts/` sync the directory from NVA/ORCID, fetch partner news/events, normalise tags, process images, and validate everything ([[Scripts and Automation]]). Good starting points for student projects:
+The Python scripts in `scripts/` sync the directory from NVA/ORCID, fill link previews and pictures for the hand-kept partner news and events, normalise tags, process images, and validate everything ([[Scripts and Automation]]). Good starting points for student projects:
 
 - Wikimedia Commons images: source openly licensed portraits and event photos, and contribute back
-- Pulling more from Wikidata: the identifier resolution is done (`sync_wikidata.py`); the facts behind institution pages are next
+- Pulling more from Wikidata: identifiers and institution facts are done (`sync_wikidata.py`); projects and the write-back to Wikidata are next
 - New data sources: more partner feeds, conference calendars, funding databases
-- JSON endpoints: expose directory and results data for external apps; the site already generates `search.json` and `chat/knowledge.json`
+- JSON endpoints: the site already publishes people, institutions, projects, results, events and terminology as JSON and CSV at `/data/`, plus `search.json` and `chat/knowledge.json`; an API with queries would be the next step
 - The chat prototype at `/chat/`: retrieval quality, smaller models, evaluation. See [[Site Features]]
 - Visualisation: the research pulse and the soundscape are both open to being taken further
 
-Two earlier suggestions are now done and can serve as worked examples: the Wikidata connector (`sync_wikidata.py`) and the readability checks (`check_readability.py`, running in CI).
+Worked examples: the Wikidata connector (`sync_wikidata.py`) and the readability checks (`check_readability.py`, running in CI).
+
+A theme can declare `wcag_target: AAA` in its `_config.yml`; CI then measures it with `scripts/measure_aaa.mjs --fail`, so a theme that claims AAA has to reach it.
 
 Conventions for scripts: use the helpers in `scripts/directory_io.py` and `scripts/repo_paths.py`; add a `test_*.py` next to your script; never commit credentials (see [config/README.md](https://github.com/MishMash-Norway/mishmash-web/blob/main/config/README.md)).
 
@@ -66,3 +68,7 @@ python3 scripts/validate_directory.py
 ## Where to ask
 
 Open an issue in the repository, or contact the website project team via [the project page](https://mishmash.no/projects/the-mishmash-website/).
+
+## How this page has developed
+
+- The Wikidata connector and the readability checks began as student suggestions.

@@ -6,7 +6,7 @@ Use a branch for a new page, a restructured section, anything touching layouts, 
 
 ## The idea in one paragraph
 
-A branch is a parallel copy of the site where you can work without affecting the live version. A pull request is a request to fold that copy back into `main`. While the pull request is open, GitHub runs all six quality checks and shows the result, and anyone can comment. Merging it publishes the change.
+A branch is a parallel copy of the site where you can work without affecting the live version. A pull request is a request to fold that copy back into `main`. While the pull request is open, GitHub runs all the quality checks and shows the result, and anyone can comment. Merging it publishes the change.
 
 ## In the browser
 
@@ -36,15 +36,16 @@ On the pull request page, the checks appear at the bottom and take a few minutes
 
 | Check | Blocking | What it looks at |
 | --- | --- | --- |
-| Validate directory data | Yes | People, institutions and projects are consistent |
+| Validate directory data | Yes | People, institutions and projects are consistent; also dashes, Liquid conditions, terminology, event picture descriptions and the script unit tests |
 | Build static site | Yes | The site builds at all |
 | Check links in generated HTML | Yes | No internal links point at missing pages |
 | Validate HTML (Nu) | Yes | The generated HTML is well formed |
 | Accessibility scan (Pa11y) | Yes | Contrast, image descriptions, keyboard access |
-| External link audit | No | Links to other websites still resolve |
-| Student themes | No | The themes build, and their front pages are scanned and screenshotted |
-| Visual regression | No | Seven stable pages still look as they did |
-| Lighthouse | No | Performance, accessibility and best practice scores |
+| Ask MishMash finds the right pages | Yes | The chat's retrieval scores at least 0.9 on the question set |
+| External link audit (non-blocking) | No | Links to other websites still resolve |
+| Student themes (non-blocking) | No | The themes build, and their front pages are scanned and screenshotted |
+| Visual regression (non-blocking) | No | Seven stable pages still look as they did |
+| Lighthouse (non-blocking) | No | Performance, accessibility and best practice scores |
 
 A red cross means click through to the log and fix it. Push another commit to the same branch and the checks run again. There is no limit on attempts, and nothing is published while you iterate.
 
@@ -60,7 +61,7 @@ The site rebuilds and your change goes live, two or three minutes later.
 
 For anything you would like checked before it is published, add a reviewer from the panel on the right of the pull request, or paste the link to the pull request in an email or a message. Reviewers can comment on individual lines, which is far easier than describing where the problem is in prose.
 
-Nothing forces a review. `main` is not protected, so you can merge your own pull request. Whether to ask is a judgement call, and asking is rarely wrong for a change that affects pages other people wrote.
+Nothing forces a review. `main` requires no checks and no reviews, so you can merge your own pull request. Whether to ask is a judgement call, and asking is rarely wrong for a change that affects pages other people wrote.
 
 ## Conflicts
 

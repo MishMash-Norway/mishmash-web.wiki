@@ -8,7 +8,7 @@ The second half matters as much as the first. A lab page that only demonstrates 
 
 What that looks like in practice:
 
-- The heritage page shows objects from six collections and then explains how an object arrives: the record is fetched in the reader's browser, the collection's own server delivers the file, the rights statement comes from the record rather than from us, and nothing is copied here. It also says plainly where this fails, which Norwegian collections allow it and which do not.
+- The heritage page shows objects from four collections and then explains how an object arrives: the record is fetched in the reader's browser, the collection's own server delivers the file, the rights statement comes from the record rather than from us, and nothing is copied here. It also says plainly where this fails, which Norwegian collections allow it and which do not.
 - The opening ceremony page runs a real recording through the centre's own analysis toolbox, then sets out what each way of sensing the room contributed and where each one failed, rather than reporting a number.
 - The Freesound page draws a waveform from measurements taken at build time, so a reader can see what a recording looks like before the page fetches it, and says why that choice was made.
 - The search and chat pages run a model in the reader's own browser and say what that costs and what it protects.
@@ -28,14 +28,23 @@ Current sources:
 | [NVA](https://nva.sikt.no/) (Norwegian National Research Archive) | Publications/results, person data, projects, affiliations | Nightly sync (`scripts/enrich_directory_from_nva.py`, `scripts/sync_results_from_nva.py`) |
 | [ORCID](https://orcid.org/) | Person identifiers and works when NVA is missing | `scripts/enrich_directory_from_nva.py`, `scripts/discover_orcid_public_search.py` |
 | [Wikipedia](https://en.wikipedia.org/) | Institution summaries | `scripts/sync_institution_summaries.py`, `scripts/sync_wikidata.py` |
-| Partner web pages | Link-preview metadata for hand-entered partner events | `scripts/fetch_partner_og_data.py` |
+| [Wikidata](https://www.wikidata.org/) | Identifiers for people and institutions; ROR identifiers, short names, websites, coordinates and logos of institutions | `scripts/sync_wikidata.py` |
+| [OpenAlex](https://openalex.org/) and Crossref | Whether a result is free to read | `scripts/enrich_results_from_openalex.py` |
+| [Research Catalogue](https://www.researchcatalogue.net/) | Expositions by members | `scripts/sync_research_catalogue.py` |
+| Members' own sites | Their latest posts, from the feed they name | `scripts/fetch_member_feeds.py` |
+| [Freesound](https://freesound.org/) | Facts and peaks of the sounds the lab uses | `scripts/sync_freesound.py` |
+| Partner web pages | Link-preview metadata and a small copy of the picture for hand-entered partner events | `scripts/fetch_partner_og_data.py`, `scripts/build_partner_thumbnails.py` |
 
 Where this is heading, Wikidata and Wikimedia:
 
-The same philosophy points towards the linked-data ecosystem. Planned directions (good student projects, see [[Student Development]]):
+The same philosophy points towards the linked-data ecosystem. In place:
 
-- Wikidata identifiers for people, institutions, and projects (`urls.wikidata` alongside `urls.nva`/`urls.orcid`), so entities on mishmash.no are unambiguously linked to the global knowledge graph. *Done for people (matched exactly via ORCID) and institutions (via Wikipedia) with `scripts/sync_wikidata.py`. The identifiers are exposed as `sameAs` in each page's structured data, and `scripts/report_wikidata_diff.py` reports where the directory and Wikidata disagree.*
-- Pulling facts from Wikidata (institution data, logos, coordinates) instead of scraping or hand-maintaining them. *Done: ROR identifiers, short names, official websites, coordinates and Commons logos.*
+- Wikidata identifiers for people (matched exactly through ORCID) and institutions (through Wikipedia), as `urls.wikidata` beside `urls.nva` and `urls.orcid`, so entities on mishmash.no are linked to the global knowledge graph. The identifiers are exposed as `sameAs` in each page's structured data, and `scripts/report_wikidata_diff.py` reports where the directory and Wikidata disagree.
+- Facts from Wikidata instead of hand-maintained ones: ROR identifiers, short names, official websites, coordinates and Commons logos of institutions.
+
+Planned directions (good student projects, see [[Student Development]]):
+
+- Wikidata identifiers for projects.
 - Wikimedia Commons as the preferred home for openly licensed images (portraits, event photos), embedded rather than duplicated.
 - Contributing back: as a publicly funded centre, MishMash should enrich the commons it draws from, for example by ensuring researchers and partner institutions have correct Wikidata entries. *The difference report lists the candidates; the write-back waits for a bot account.*
 
@@ -52,7 +61,7 @@ Two mechanisms, both live on the [about page](https://mishmash.no/about/descript
 
 Principles behind the design:
 
-1. The reader chooses. We do not guess, profile, or track readers. The plain-language version is the default; everything else is opt-in. This sidesteps the ethical problems of "personalised" content while keeping the benefits.
+1. The reader chooses. We do not guess, profile, or track readers. The source text, the advanced level, is the default; the plainer versions are a choice. This sidesteps the ethical problems of "personalised" content while keeping the benefits.
 2. Progressive disclosure, one URL. All variants live on the same page at the same address, so nothing is hidden behind separate "for kids" ghettos, and links always work regardless of the reader's level.
 3. Degrade gracefully. Without JavaScript, the default variant and all stretchtext content is shown. Search engines and the site search see all variants.
 4. Honest about cost. Every adaptive page multiplies writing and maintenance effort by the number of variants. The experiment is evaluated accordingly; see the [communication strategy](https://mishmash.no/internal/communication-strategy/).
@@ -67,8 +76,8 @@ The site is actively developed *with* AI: drafting reading-level variants, writi
 
 - Static site, plain text. Jekyll + Markdown + YAML in a public GitHub repository. No database and no CMS accounts: a pull request is the editorial interface, and the whole site can be rebuilt from source by anyone.
 - Student co-development. Students build alternative frontends (UI themes switched with `scripts/ui`) and backend automation (Python sync scripts); see [[Student Development]]. The production site is protected by CI checks, not by restricting who can try things.
-- Two languages. English is the default; key sections are mirrored in Norwegian under `/no/…`, in line with the Norwegian Language Act. Machine translation is used where noted.
-- Accessibility. Quality checks include HTML validation and pa11y accessibility scans; adaptive content must remain accessible (keyboard-operable switcher and stretchtext, sensible no-JS fallbacks).
+- Three languages. English is the default; key sections are mirrored in Bokmål under `/no/…`, in line with the Norwegian Language Act, and a Nynorsk version is generated from the Bokmål under `/nn/…`, marked as such on every page. See [[Nynorsk]].
+- Accessibility. Quality checks include HTML validation, pa11y accessibility scans, and browser tests of the states a scan cannot reach (open menus, unfolded abbreviations, focused links, the names on event pictures); a theme can declare WCAG AAA and is then measured against it. Adaptive content must remain accessible (keyboard-operable switcher and stretchtext, sensible no-JS fallbacks).
 
 ## Why GitHub, and not a CMS?
 
@@ -88,14 +97,14 @@ The conceptual case, and why this matters for an AI centre:
 3. Reproducibility. Anyone can rebuild the entire site from source. That is the same open-research value the centre applies to its science, applied to its own communication.
 4. A platform for human–machine co-creation. Pull requests put human editors, student developers, and AI assistance under one review process. The website can thereby be what the channel strategy calls "a development project in itself": a running experiment in exactly the kind of human–machine collaboration MishMash studies.
 
-The honest trade-off: the entry barrier is higher than a CMS editing box. The mitigations are this wiki, which now starts from no prior knowledge at [[Start Here]] and [[Your First Edit]], the automation that removes most routine editing, and, transparently, AI assistance for the rest ([[Using GitHub Copilot]]).
+The honest trade-off: the entry barrier is higher than a CMS editing box. The mitigations are this wiki, which starts from no prior knowledge at [[Start Here]] and [[Your First Edit]], the automation that removes most routine editing, and, transparently, AI assistance for the rest ([[Using GitHub Copilot]]).
 
 ## The experiments, in one list
 
 | Experiment | Status | Where |
 | --- | --- | --- |
-| Adaptive reading levels | Live on the about page (EN + NO) | [[Adaptive Content]] |
-| Stretchtext + shared glossary | Live on the about page (EN + NO) | [[Adaptive Content]] |
+| Adaptive reading levels | Live on the description page, the glossary and the seven work package pages, in all three languages | [[Adaptive Content]] |
+| Stretchtext + shared glossary | Live on the same pages, and abbreviations unfold site-wide | [[Adaptive Content]] |
 | Per-page provenance footer | Live site-wide: last edited, licence, data sources, AI support | [[Page Metadata]] |
 | Publication stream as sound | Live at [/lab/soundscape/](https://mishmash.no/lab/soundscape/) | [[Site Features]] |
 | AI-assisted site development (transparent) | Ongoing, declared per page and aggregated on the [AI colophon](https://mishmash.no/about/ai-colophon/) | [[Page Metadata]] |
@@ -113,3 +122,8 @@ The honest trade-off: the entry barrier is higher than a CMS editing box. The mi
 | The site's own measurements published | Live: language share, page weight and carbon estimate, accessibility and Lighthouse scores | [[Deployment]] |
 
 Coordination happens through [the MishMash website project](https://mishmash.no/projects/the-mishmash-website/).
+
+## How this page has developed
+
+- The Wikidata connector began as a planned direction and is in place for people and institutions; the write-back waits for a bot account.
+- 26 September 2026: the default reading level became the advanced text, and the site gained its third language version earlier in September.

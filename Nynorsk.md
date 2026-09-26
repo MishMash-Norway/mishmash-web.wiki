@@ -41,6 +41,10 @@ python3 scripts/build_nynorsk.py
 grep -rn '<the new form>' site/nn-auto
 ```
 
+## Where things stand
+
+No page has been reviewed yet, so `site/nn/` does not exist; it is created with the first reviewed page. The deploy workflow runs the generator without `--check-glossary`; the check runs in the build job of the quality checks.
+
 ## Related
 
 - [[Terminology]] for the three-language record the Nynorsk terms come from

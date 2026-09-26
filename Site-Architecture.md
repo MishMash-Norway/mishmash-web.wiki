@@ -32,14 +32,15 @@ mishmash-web/
     ├── data/                # open data page; the JSON and CSV are built at deploy
     ├── events/              # events index, ICS calendar
     ├── faq/                 # frequently asked questions
-    ├── gallery/             # gallery index and bubbles
+    ├── gallery/             # gallery index (the bubbles are under lab/)
     ├── images/              # institution images
     ├── internal/            # password-protected pages, incl. brand and surveys
     ├── kiosk/               # full-screen lobby screen
     ├── lab/                 # browser experiments (soundscape, network, …)
     ├── news/                # news index, partner news, in the media
-    ├── nn/                  # reviewed Nynorsk pages (generated ones are nn-auto/)
+    ├── nn/                  # reviewed Nynorsk pages, created with the first one (generated ones are nn-auto/)
     ├── no/                  # Norwegian pages, Bokmål
+    ├── people/              # redirect to the who section of the description
     ├── privacy/             # privacy statement
     ├── results/             # results list and research pulse
     ├── search/              # search interface
@@ -56,7 +57,9 @@ mishmash-web/
     └── sw.js                # service worker for offline reading
 ```
 
-Folders built at deploy and ignored by git: `site/nn-auto/` (the generated Nynorsk mirror), `site/data/*.json` and `*.csv` (open data), `site/assets/images/thumbs/` (listing thumbnails), `*.avif` variants, and `site/_data/translations_nn.yml`, `language_share.yml` and `nynorsk_status.yml`.
+Folders built at deploy and ignored by git: `site/nn-auto/` (the generated Nynorsk mirror), `site/data/*.json` and `*.csv` (open data), the `*.avif` variants under `assets/images/news`, `events` and `illustrations`, and `site/_data/translations_nn.yml`, `language_share.yml` and `nynorsk_status.yml`. The listing thumbnails in `site/assets/images/thumbs/` and the partner pictures in `partner-thumbs/` are generated too, but committed by the nightly workflow, so that a build does not depend on fetching them.
+
+Beside `site/` at the repository root: `themes/` (alternative looks), `scripts/`, `tests/visual/` (the Playwright specs `visual`, `themes`, `menus` and `abbreviations` with `playwright.config.js`), `tests/chat/` (the retrieval question set), `tests/nb-media-access.mjs`, `config/` (credentials, ignored), `BRAND.md`, `CONTENT_HANDOVER.yml` (the brief for agents), `.pa11yci.json` and `.lighthouserc.json`. Small data the browser reads, such as `tag-clusters.json` and `opening-ceremony-segments.json`, lives in `site/assets/data/`.
 
 
 Build output goes to `_site/` at the repo root (gitignored).
@@ -111,7 +114,7 @@ Directory entries set explicit permalinks, e.g. `/people/{slug}/`, `/institution
 
 ## Includes (`site/_includes/`)
 
-Around thirty reusable snippets. The ones you are most likely to meet:
+Around forty reusable snippets. The ones you are most likely to meet:
 
 | File | Purpose |
 | --- | --- |
@@ -136,7 +139,11 @@ Around thirty reusable snippets. The ones you are most likely to meet:
 | `audience-switcher.html`, `stretch.html` | Adaptive content. See [[Adaptive Content]] |
 | `gallery-list.html`, `soundscape.html`, `research-pulse.html` | See [[Site Features]] |
 | `institution-map.html` | Map of partner institutions |
-| `wp-directory-list.html`, `related-projects.html`, `pick-thumb.html`, `page-about.html` | Listing helpers |
+| `wp-directory-list.html`, `related-projects.html`, `pick-thumb.html` | Listing helpers |
+| `breadcrumbs.html` | The trail at the top of a page. See [[Site Features]] |
+| `member-posts.html`, `exposition-list.html` | Posts from a member's own feed, Research Catalogue expositions |
+| `youtube.html` | A video that loads on a press |
+| `glossary-copy-link.html` | The copy-link button on a glossary entry |
 
 ## Data files (`site/_data/`)
 
@@ -154,7 +161,11 @@ Around thirty reusable snippets. The ones you are most likely to meet:
 | `institution_locations.yml` | Map coordinates for institutions |
 | `wikidata_institutions.yml` | Institution facts pulled from Wikidata |
 | `gallery.yml` | Curated gallery entries |
-| `ui_themes.yml` | Alternative UI themes listed at `/ui/`, including `bubbles`, the pre-2026 look |
+| `ui_themes.yml` | Alternative UI themes listed at `/ui/`, including `bubbles`, the earlier look |
+| `abbreviations.yml` | Abbreviations with their expansion in three languages. See [[Site Features]] |
+| `compute_access.yml` | Computing access per institution, for `/internal/compute/` |
+| `freesound.yml` | The Freesound sounds the lab uses |
+| `member_posts.yml`, `research_catalogue.yml`, `results_openalex.yml` | Generated nightly: members' posts, expositions, open-access status |
 | `ai_colophon.yml` | Generated AI contribution statistics |
 | `page_about_defaults.yml` | Defaults for the "About the page" footer |
 | `languages.yml` | The site's languages, in switch order. See [[Nynorsk]] |
@@ -186,7 +197,7 @@ Pages with `adaptive: true` in front matter get the audience switcher and stretc
 
 ## Alternative UI themes (`themes/`, repo root)
 
-Alternative frontends, built by student groups or used to try out a new look. Each `themes/<name>/` shadows files in `site/` at build time, driven by `scripts/ui` (list, new, serve, build, promote). Current themes are `bubbles` (the look the site had until September 2026), `example`, `techy` and `sfa`.
+Alternative frontends, built by student groups or used to try out a new look. Each `themes/<name>/` shadows files in `site/` at build time, driven by `scripts/ui` (list, new, serve, build, promote). Current themes are `bubbles` (the earlier bubbles look), `example`, `techy` and `sfa`.
 
 These are published. The deploy workflow builds every theme it finds into `/ui/<name>/` and lists them at `/ui/`, using `site/_data/ui_themes.yml`. Internal pages are excluded from the previews. The main site at the root is unaffected by them until a theme is promoted with `./scripts/ui promote <name>`, which copies it into `site/` and saves the outgoing look as a theme.
 
@@ -204,3 +215,8 @@ Three versions: English (the source), Bokmål under `/no/`, written by hand, and
 - Role filters: Board, Council, Members (`Member` role), WP Leaders (slugs in `work_packages.yml`)
 - Tag display groups: `site/_data/tag_groups.yml`
 - Styles: `site/assets/css/people-network.css`
+
+## How this page has developed
+
+- 13 September 2026: the main look became the MishMash visual identity; the earlier look is kept as the `bubbles` theme.
+- 26 September 2026: the tree and the tables caught up with the repository (people redirect, root files, the includes and data files added in September).

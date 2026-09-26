@@ -45,7 +45,7 @@ No dashes with spaces around them. A sentence broken by ` — ` is the clearest 
 | `three levels — Simple, Standard and Advanced — and you choose` | `three levels, Simple, Standard and Advanced, and you choose` |
 | `- [Glossary](/about/glossary/) — key terms` | `- [Glossary](/about/glossary/): key terms` |
 
-An en dash with no spaces is correct where it joins two things, and stays: `13–14 April`, `nob–nno`. So is any dash inside somebody else's words, such as the title of a talk, a partner's own name or a speaker's abstract. `scripts/check_dashes.py` runs on every push and reports the rest; it lists the accepted exceptions with the reason for each.
+An en dash with no spaces is correct where it joins two things, and stays: `13–14 April`, `nob–nno`. So is any dash inside somebody else's words, such as the title of a talk, a partner's own name or a speaker's abstract. `scripts/check_dashes.py` runs on every push to `main` and every pull request and reports the rest; it lists the accepted exceptions with the reason for each.
 
 ## Frontmatter
 

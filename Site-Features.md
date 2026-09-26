@@ -75,9 +75,9 @@ The model runs in the reader's browser through WebLLM, so the question and the a
 
 The assistant answers only from the passages it is given, says so when they do not cover the question, and every answer lists the pages it used, as links: each passage carries the address of its page.
 
-The knowledge base is `site/chat/knowledge.json`, around a megabyte, built by `scripts/build_knowledge_base.py` from pages, news, events and the directory, and rebuilt at every deploy. The Bokmål pages are indexed alongside the English ones, so a question asked in Norwegian meets Norwegian text and the answer cites a page the reader can read. The generated Nynorsk pages are skipped, since they repeat the Bokmål ones. At most one passage per page reaches an answer, which is the measured best. A document can be added by putting a Markdown or text file in `site/chat/docs/`, but only one the centre has already published on a page: everything under `site/` is served, so a file there is downloadable whether or not anything links to it, and its text can turn up in an answer. The quality checks fail if any passage has no page behind it.
+The knowledge base is `site/chat/knowledge.json`, around two megabytes, built by `scripts/build_knowledge_base.py` from pages, news, events and the directory, and rebuilt at every deploy. The Bokmål pages are indexed alongside the English ones, so a question asked in Norwegian meets Norwegian text and the answer cites a page the reader can read. The generated Nynorsk pages are skipped, since they repeat the Bokmål ones. At most one passage per page reaches an answer, which is the measured best. A document can be added by putting a Markdown or text file in `site/chat/docs/`, but only one the centre has already published on a page: everything under `site/` is served, so a file there is downloadable whether or not anything links to it, and its text can turn up in an answer. The quality checks fail if any passage has no page behind it.
 
-Retrieval lives in `site/assets/js/chat-retrieval.js` rather than in the page, so that it can be measured. `tests/chat/questions.json` holds questions with the page that should answer each, and a CI job (`scripts/eval_chat_retrieval.mjs`) fails when fewer than 90 per cent of them find their page among the four passages retrieved (31 of 31 on 18 September 2026). Add a question whenever a real one comes in. The same job checks that the JavaScript tokenizer still agrees with the Python one that builds the index, against `tests/chat/tokenizer-cases.json`.
+Retrieval lives in `site/assets/js/chat-retrieval.js` rather than in the page, so that it can be measured. `tests/chat/questions.json` holds questions with the page that should answer each, and a CI job (`scripts/eval_chat_retrieval.mjs`) fails when fewer than 90 per cent of them find their page among the four passages retrieved; the set holds 31 questions. Add a question whenever a real one comes in. The same job checks that the JavaScript tokenizer still agrees with the Python one that builds the index, against `tests/chat/tokenizer-cases.json`.
 
 The page itself carries a short account of what the assistant can answer, what it has no access to, and how it can be wrong. Keep that account true when the assistant changes.
 
@@ -87,7 +87,7 @@ The answers are written by a small model and can be wrong; the pages it names ar
 
 `site/_data/partner_news.yml` and `site/_data/partner_events.yml`, shown on the front page and at `/news/partner-news/`.
 
-Both are collected automatically by scripts that fetch partner RSS feeds and crawl partner websites. Do not add entries by hand; they will be overwritten. See [[Scripts and Automation]].
+Both files are kept by hand, or through the event issue form, which `scripts/issue_to_pr.py` turns into a record. The nightly workflow fills the title, description and picture of an event record from the partner's page with `scripts/fetch_partner_og_data.py`, and copies the picture, see below. Partner events are listed at `/events/partner-events/`. See [[Scripts and Automation]].
 
 The partner list itself is `site/_data/partners.yml`, grouped by category, rendered by `_includes/partner-list.html`. This one is maintained by hand, with `name_nb` and `url_nb` for the Norwegian front page.
 
@@ -112,7 +112,7 @@ A result that carries a DOI also says whether a reader without a subscription ca
 
 `/ui/`, listing alternative frontends built by student groups, from `site/_data/ui_themes.yml`.
 
-Each theme lives in `themes/<name>/` at the repository root and shadows files in `site/` at build time. Current themes are `bubbles` (the look the site had until September 2026), `example`, `techy` and `sfa`.
+Each theme lives in `themes/<name>/` at the repository root and shadows files in `site/` at build time. Current themes are `bubbles` (the earlier bubbles look), `example`, `techy` and `sfa`.
 
 These are published: the deploy workflow builds every theme it finds into `/ui/<name>/`, excluding internal pages. See [[Student Development]].
 
@@ -122,11 +122,11 @@ These are published: the deploy workflow builds every theme it finds into `/ui/<
 
 ## Internal pages
 
-`/internal/`, password-protected work package pages, meeting minutes and funding documents. The password check happens in the browser and is a light barrier rather than real security. See [[Work Package Pages]].
+`/internal/`, a public index of internal resources: the kiosk, the QR code generator, the MeshUp run-of-show, computing access per institution at `/internal/compute/`, the brand and communication pages and the surveys. The work package pages under it and the funding page are password-protected. The password check happens in the browser and is a light barrier rather than real security. Board and council meetings are public, under `/about/organisation/`. See [[Work Package Pages]].
 
 ## Adaptive content
 
-`/about/description/` and its Norwegian counterpart carry the same content at three reading levels, with inline stretchtext linked to the site glossary. See [[Adaptive Content]].
+`/about/description/`, the glossary and the seven work package pages, each with its Norwegian counterpart, carry the same content at three reading levels, with inline stretchtext linked to the site glossary. The default level is advanced. See [[Adaptive Content]].
 
 ## Suggest a change, and forms for contributors
 
@@ -134,7 +134,7 @@ Every page footer has a "Suggest a change" link that opens a GitHub issue form w
 
 ## Kiosk view
 
-`/kiosk/` is a full-screen page for a screen in a lobby: the next five events, the latest three news posts and a card with a QR code to the site, rotating every twelve seconds in large type. Open it in a browser in full-screen mode and leave it; it drops events that have ended and reloads itself once a day. It is kept out of the sitemap and search engines.
+`/kiosk/` is a full-screen page for a screen in a lobby: the next five events, the latest three news posts and a card with a QR code to the site, rotating every twelve seconds in large type. Open it in a browser in full-screen mode and leave it; it drops events that have ended and reloads itself once a day. It is kept out of the sitemap and search engines, and out of the accessibility scan in `.pa11yci.json`, since it is an experiment for information screens.
 
 ## Offline reading
 
@@ -148,13 +148,13 @@ The site has a web manifest and a small service worker (`site/sw.js`). Pages a r
 
 A member who gives a feed gets their five most recent posts on their own directory page, under "Latest posts", with a link to each post and to the feed; nothing is copied beyond a title, a date and a line. A member opts in by having a `feeds` list added to their directory entry, and `scripts/fetch_member_feeds.py` collects the posts nightly into `site/_data/member_posts.yml`, which is committed by the nightly job and read by `_includes/member-posts.html`. Keeping the file in git means a feed that is down for a night does not empty a page. The same script's `--discover` reports which members' personal websites already publish a feed, so they can be invited.
 
-The page that used to gather all of these in one place is gone; its address redirects to the people directory. Project pages use the generic page layout and do not show posts, although the script collects them for projects too.
+`/news/member-blogs/` redirects to the people search. Project pages use the generic page layout and do not show posts, although the script collects them for projects too.
 
 Media contributions have no page of their own either. They are registered in the national research archive like any other result and appear in the [results list](https://mishmash.no/results/) under the Media filter; `/news/in-the-media/` redirects there.
 
 ## Datasets and software
 
-Datasets and software are results like any other: they are registered in NVA under the MishMash project and appear in the results list from there, filtered by type with the rest. The site no longer reads Zenodo; a deposit that is not registered in NVA is not listed. (Changed 25 September 2026.)
+Datasets and software are results like any other: they are registered in NVA under the MishMash project and appear in the results list from there, filtered by type with the rest. The site reads NVA only; a deposit that is not registered in NVA is not listed.
 
 ## Open data
 
@@ -168,12 +168,6 @@ Three versions: English, Bokmål under `/no/` and Nynorsk under `/nn/`, the last
 
 `/privacy/`, `/accessibility/` and their Norwegian counterparts. Hand-edited. The accessibility page describes what the site does, how it is checked and its known limitations; keep it in step with `.pa11yci.json` and with what the Pa11y scan actually reports.
 
-## Related
-
-- [[Site Architecture]]: where all of this lives in the repository
-- [[Scripts and Automation]]: what generates the data files
-- [[Deployment]]: what runs when
-
 ## Breadcrumbs and abbreviations
 
 Every page but the three front pages opens with a trail from the language's front page, drawn by `_includes/breadcrumbs.html` from the address. Each ancestor is looked up among the pages and the collections for its title; an ancestor with no page of its own, such as the institutions folder, is shown without a link. The people folder has no listing page either, so its crumb leads to the search filtered to people. A page can switch the trail off with `breadcrumbs: false` in its front matter. This is the location cue WCAG 2.4.8 asks for.
@@ -182,4 +176,18 @@ The "about this page" panel lists the abbreviations that occur on the page with 
 
 ## Partner pictures
 
-The partner news and partner events listings show a small copy of the picture each partner's page names, made once by `scripts/build_partner_thumbnails.py` as a 240 px square WebP in `site/assets/images/partner-thumbs/` and served from this site (decision of 26 September 2026 on issue #73). Each record in `partner_events.yml` and `partner_news.yml` carries `thumb`, `thumb_source` and `thumb_fetched`. The nightly directory workflow runs the step, so a new record gets its copy overnight; after adding records by hand, run `python3 scripts/fetch_partner_og_data.py` and then the thumbnail script. A picture that cannot be copied leaves the record as it was, and the listing falls back to the partner's address for that one. Measured on the day: the partner events page went from 17.2 MB to 0.7 MB.
+The partner news and partner events listings show a small copy of the picture each partner's page names, made once by `scripts/build_partner_thumbnails.py` as a 240 px square WebP in `site/assets/images/partner-thumbs/` and served from this site (issue #73). Each record in `partner_events.yml` and `partner_news.yml` carries `thumb`, `thumb_source` and `thumb_fetched`. The nightly directory workflow runs the step, so a new record gets its copy overnight; after adding records by hand, run `python3 scripts/fetch_partner_og_data.py` and then the thumbnail script. A picture that cannot be copied leaves the record as it was, and the listing falls back to the partner's address for that one.
+
+## Related
+
+- [[Site Architecture]]: where all of this lives in the repository
+- [[Scripts and Automation]]: what generates the data files
+- [[Deployment]]: what runs when
+
+## How this page has developed
+
+- 13 September 2026: the main look became the MishMash visual identity; the earlier look is kept as the `bubbles` theme.
+- 18 September 2026: the retrieval check found 31 of 31 questions.
+- The member blogs page that gathered all members' posts was removed; its address redirects.
+- 25 September 2026: the Zenodo sync was removed, and results come from NVA only.
+- 26 September 2026: partner pictures are copied to this site (issue #73); the partner events page went from 17.2 MB to 0.7 MB.

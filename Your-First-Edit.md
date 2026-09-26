@@ -39,9 +39,10 @@ You are now looking at a Markdown file. At the top there is a block fenced by th
 
 ```
 ---
-layout: page
-title: "Frequently Asked Questions"
-description: "..."
+layout: default
+title: FAQ
+page_about:
+  ...
 ---
 ```
 

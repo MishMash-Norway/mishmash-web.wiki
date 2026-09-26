@@ -31,11 +31,11 @@ Any page, not only a lab page, can show an object from a Norwegian collection in
 
 A Europeana record of type sound or video gets a player instead of a picture, with the collection's preview as the poster where there is one. The player carries `preload="none"`, so nothing is fetched and the collection learns nothing until a reader presses play. Use openly licensed material: what is played comes from the collection's server, and the licence line under it is the reader's only guide to what may be done with it.
 
-See [mishmash.no/lab/heritage/](https://mishmash.no/lab/heritage/) for the examples: three pictures, an authority, a recording and a film.
+See [mishmash.no/lab/heritage/](https://mishmash.no/lab/heritage/) for the examples: ten objects from four sources (the National Library, DigitaltMuseum, Europeana and KulturNav), among them pictures, an authority record, a recording and a film.
 
 ## Publishing an analysis rather than a recording
 
-`/lab/opening-ceremony/` is the pattern for a piece built on a recording. The analysis runs locally with [avsegmenter](https://github.com/fourMs/avsegmenter) in the event's own folder; what the site gets is a small extract, 14 kB of JSON under `site/assets/data/`, holding the parts, the sound kinds, the speaker turns and a loudness curve. The recording itself stays where it was published, and the page fetches nothing from it until a reader presses play.
+`/lab/opening-ceremony/` is the pattern for a piece built on a recording. The analysis runs locally with [avsegmenter](https://github.com/fourMs/avsegmenter) in the event's own folder; what the site gets is a small extract, a JSON file of about 60 kB under `site/assets/data/` made by `scripts/build_opening_analysis.py`, holding the parts, the sound kinds, the speaker turns and a loudness curve. The recording itself stays where it was published, and the page fetches nothing from it until a reader presses play.
 
 Two habits go with it. Say what the analysis missed, on the page, in the same voice as what it found. And keep speaker clusters unnamed unless a person has checked them: the pipeline says "this sounds like the same voice", not who it is.
 
@@ -47,7 +47,7 @@ Two habits go with it. Say what the analysis missed, on the page, in the same vo
 {% include freesound.html id="863344" title="Opening Champagne bottle" %}
 ```
 
-It waits for the press because the player is a third-party iframe: opening it lets freesound.org see the reader. The player also pulled a Google font until 23 September 2026, when Freesound replaced it with the default monospace font, so the iframe now loads only from freesound.org and cdn.freesound.org. `/assets/js/embed-on-request.js` does the same for any `button[data-embed-src]`, so another third-party embed can use the pattern.
+It waits for the press because the player is a third-party iframe: opening it lets freesound.org see the reader. The iframe loads only from freesound.org and cdn.freesound.org. `/assets/js/embed-on-request.js` does the same for any `button[data-embed-src]`, so another third-party embed can use the pattern.
 
 `scripts/sync_freesound.py` collects title, author, licence, tags and the preview address for a user's sounds, or for a list of sound ids, into `site/_data/freesound.yml`. It uses the public sound pages and oEmbed, so it needs no API key, and it keeps only sounds under a Creative Commons licence. A page can then fetch a sound itself and work on it, as `/lab/sound-actions/` does with the Web Audio API. Show the licence and a link beside anything played that way.
 
@@ -59,3 +59,7 @@ It waits for the press because the player is a third-party iframe: opening it le
 
 - [[Site Features]] for the pieces that exist
 - [[Student Development]] for the wider student tracks
+
+## How this page has developed
+
+- 23 September 2026: Freesound's player stopped loading a Google font, after a request from this site, so the iframe loads from Freesound alone.

@@ -41,8 +41,10 @@ Paths default to `site/` (see `scripts/repo_paths.py`). Full details: [scripts/R
 5. `sync_directory_reciprocity.py`
 6. `merge_tags.py`
 7. `generate_daily_bubbles.py`
-8. `validate_directory.py`
-9. Commit changes under `site/_directory/`, `site/_data/`, `site/_events/` and the portrait, daily-bubble and exposition image folders; the job refuses to push anything outside those paths
+8. `image_provenance.py --mark`
+9. `build_thumbnails.py`, then `build_partner_thumbnails.py`
+10. `validate_directory.py`
+11. Commit changes under `site/_directory/`, `site/_data/`, `site/_events/` and the portrait, thumbnail, partner-thumbnail, daily-bubble and exposition image folders; the job refuses to push anything outside those paths
 
 NVA credentials: `config/README.md`. Never commit credential files. GitHub Actions uses the repository secrets `NVA_CLIENT_ID` and `NVA_CLIENT_SECRET`.
 
@@ -60,6 +62,9 @@ NVA credentials: `config/README.md`. Never commit credential files. GitHub Actio
 | --- | --- |
 | `import_meshups_from_xlsx.py` | MeshUp schedule spreadsheet → `site/_events/` (preview by default, `--write` to apply) |
 | `fetch_partner_og_data.py` | Fill `og_title`/`og_description`/`og_image` for hand-entered `site/_data/partner_events.yml` entries |
+| `build_opening_transcript.py` | Build the opening ceremony transcript pages from the caption files, as unpublished drafts (`published: false`) |
+| `sympa_additions_from_form.py` | List the form respondents to add to the mailing lists (`--xlsx`, `--since`, `--all`) |
+| `nva_project_managers.py` | Show which work package leaders are missing as local managers of the NVA project and write the payload (`--write` sends it; the site's token is read-only, so the change is made in the NVA interface) |
 
 Events and partner events are otherwise written by hand; see [[Adding Events]].
 
@@ -71,7 +76,6 @@ Events and partner events are otherwise written by hand; see [[Adding Events]].
 | `sync_institution_registers.py` | Take the register identifiers that already exist: the Norwegian organisation number and the ROR identifier from Wikidata, and the country. Writes `urls.brreg` only when Enhetsregisteret's own website agrees with the directory's, compared on the organisation's own label so that `ntnu.no` and `ntnu.edu` are one body while `simula.no` and `simulamet.no` are two. Wikidata records the number of a legal entity, and a centre inside a university or a foundation is not one, so anything it cannot confirm is printed for a person |
 | `link_institution_logos.py` | Copy a partner logo into `site/images/institutions/` and link it from the institution entry |
 | `cleanup_partner_logos.py` | Tidy logo filenames in `assets/images/logos/partners/` |
-| `fetch_partner_og_data.py` | Fetch link preview data from partner sites |
 
 ## Images and assets
 
@@ -84,8 +88,10 @@ Events and partner events are otherwise written by hand; see [[Adding Events]].
 | `generate_bubble_gifs.sh` | Animated bubble logo variants |
 | `generate_daily_bubbles.py` | Daily bubble artwork, run by the nightly sync |
 | `svg_to_ico.py` | Favicon generation |
-| `build_thumbnails.py` | Square WebP thumbnails for listings, into `site/assets/images/thumbs/`. Nightly and at deploy |
-| `build_partner_thumbnails.py` | Copy each partner picture once as a small WebP served from this site, and record its source on the entry (issue #73) |
+| `build_thumbnails.py` | Square WebP thumbnails for the news, events, portraits and illustrations folders, into `site/assets/images/thumbs/`. Nightly, and committed |
+| `build_partner_thumbnails.py` | Copy each partner picture once as a small WebP served from this site, and record its source on the entry (issue #73). Reading AVIF needs `pillow-avif-plugin`, which is in `requirements.txt` |
+| `build_icons.py`, `build_identity_logo.py` | Regenerate the icon catalogue and the animated wordmark. See [[Visual Identity and Theming]] |
+| `report_partner_image_terms.py` | Read what each partner site says about reuse of its pictures (`--out`, `--delay`); a report only |
 | `build_avif.py` | AVIF variants of large photographs, served through `<picture>`. At deploy |
 | `image_provenance.py` | Write and check the IPTC digital source type on generated images (`--mark`, `--check`) |
 
@@ -94,7 +100,7 @@ Events and partner events are otherwise written by hand; see [[Adding Events]].
 | Script | Purpose |
 | --- | --- |
 | `build_knowledge_base.py` | Build `site/chat/knowledge.json` for Ask MishMash: one passage per section, each with the address of the page it comes from. Runs at every deploy (`pages.yml`) |
-| `eval_chat_retrieval.mjs` | Score the retrieval against `tests/chat/questions.json` and check the two tokenizers still agree. Fails below 85 per cent. Runs in the quality checks |
+| `eval_chat_retrieval.mjs` | Score the retrieval against `tests/chat/questions.json` and check the two tokenizers still agree. The script's own floor is 80 per cent; CI runs it with `--min 0.9`, in a blocking job |
 
 ## Site metadata and quality
 
@@ -104,6 +110,10 @@ Events and partner events are otherwise written by hand; see [[Adding Events]].
 | `generate_ai_colophon_stats.py` | AI contribution statistics → `site/_data/ai_colophon.yml`. Runs at deploy |
 | `check_readability.py` | LIX readability per reading level. Runs non-blocking in CI. See [[Adaptive Content]] |
 | `check_dashes.py` | Report spaced dashes and lone em dashes in the site's own prose, which is the clearest sign a paragraph was drafted by a machine. Decodes `&mdash;` first, ignores quoted titles and synced records, and lists its accepted exceptions with a reason for each. Blocking in CI. See [[Markdown Basics]] |
+| `check_terminology.py` | Every glossary entry has its term in English, Bokmål and Nynorsk and a standard text in English and Bokmål. Blocking in CI. See [[Terminology]] |
+| `check_event_alt.py` | Every picture of a person on an event page names them, against the directory and the page text. Blocking in CI |
+| `check_contrast.mjs` | Measure the text colours in the states a page scan cannot reach: the focused skip link, an open menu, a search result (`--level AA` or `AAA`, `--base`). Blocking in CI |
+| `measure_aaa.mjs` | How far a site is from WCAG AAA: contrast at 7:1, targets under 44 pixels, lines over 80 characters (`--prefix`, `--fail`). A report for the main site, blocking for a theme that declares AAA |
 | `check_liquid_conditions.py` | Report a condition that mixes `and` with `or`, which Liquid reads from the right and does not mean what it looks like, and a `where_exp` filter written with a boolean. Blocking in CI. See [[When Things Go Wrong]] |
 | `nva_result_types.py`, `nva_publication_contributors.py` | Shared NVA parsing helpers |
 | `measure_languages.py` | Count the words per language in the page sources → `site/_data/language_share.yml`, shown on `/about/languages/` |
@@ -129,7 +139,7 @@ The deploy workflow uses `list` and `build` to publish every theme at `/ui/<name
 
 ## Tests
 
-Test files sit next to the scripts they cover, named `test_*.py`. The Web Quality Checks workflow runs all of them (except the credential check) on every push. Run one directly:
+Test files sit next to the scripts they cover, named `test_*.py`. The Web Quality Checks workflow runs all of them (except the credential check) on every push to `main` and every pull request. Run one directly:
 
 ```bash
 python3 scripts/test_tag_merge.py
@@ -154,6 +164,14 @@ python3 scripts/test_enrich_results_from_openalex.py
 python3 scripts/test_sync_research_catalogue.py
 python3 scripts/test_image_provenance.py
 python3 scripts/test_issue_to_pr.py
+python3 scripts/test_chat_tokenizer.py
+python3 scripts/test_check_event_alt.py
+python3 scripts/test_check_terminology.py
+python3 scripts/test_compute_access.py
+python3 scripts/test_fetch_member_feeds.py
+python3 scripts/test_institution_matching.py
+python3 scripts/test_nva_guest_affiliations.py
+python3 scripts/test_translations.py
 python3 scripts/test_nva_api_auth.py   # requires NVA credentials
 ```
 
@@ -164,7 +182,8 @@ New scripts should come with a `test_*.py` alongside them.
 | File | Purpose |
 | --- | --- |
 | `config/tag_merge_map.yml` | Canonical tag names and variants to merge |
-| `config/nva-credentials.prod.json` | NVA API credentials (gitignored) |
+| `config/nva-credentials.prod.json`, `nva-credentials.test.json` | NVA API credentials per environment (gitignored); `nva-credentials.example.json` shows the shape |
+| `config/nettskjema-credentials.json` | Nettskjema API credentials for the form export (gitignored) |
 
 ## Scripts that run at deploy
 
@@ -192,10 +211,15 @@ Details of each are in the tables above and in [[Nynorsk]], [[Lab]] and [[Deploy
 
 ## Reports that change nothing
 
-`report_wikidata_diff.py` and `report_openalex.py` only read. Both take `--out file.md` and write Markdown; their findings from September 2026 are in the comments on issues #45 and #49.
+`report_wikidata_diff.py` and `report_openalex.py` only read. Both take `--out file.md` and write Markdown; their findings are in the comments on issues #45 and #49.
 
-`report_nb_media_access.py` asks what a page on another site can actually get from the National Library. Plain, it counts what is freely viewable per media type and reads one IIIF manifest each. `--rights` asks whether a recording is ever marked as out of copyright, which so far it never is. `--list-old-music` writes every music record the catalogue dates before 1930, walked a year at a time because a single query for four decades stops paging part way through. The browser half of the question is `tests/nb-media-access.mjs`. Findings are in the comments on issue #74.
+`report_nb_media_access.py` asks what a page on another site can actually get from the National Library. Plain, it counts what is freely viewable per media type and reads one IIIF manifest each. `--rights` asks whether a recording is ever marked as out of copyright. `--list-old-music` writes every music record the catalogue dates before 1930, walked a year at a time because a single query for four decades stops paging part way through. The browser half of the question is `tests/nb-media-access.mjs`. Findings are in the comments on issue #74.
 
 ## Provenance on generated images
 
 Images the site generates are listed in `site/_data/generated_images.yml` with their IPTC digital source type (`algorithmicMedia` for a script, `trainedAlgorithmicMedia` for an AI model). `image_provenance.py --mark` writes the marker, creator, licence and terms link into each file; `--check` runs in the quality checks and fails when one is missing. Add a row whenever a new generated image joins the site.
+
+## How this page has developed
+
+- September 2026: the first Wikidata and OpenAlex difference reports were posted on issues #45 and #49, and the National Library check on issue #74 found no recording marked out of copyright.
+- 26 September 2026: the tables caught up with the scripts added in September (terminology, event pictures, contrast, AAA, partner pictures, the transcript, the mailing list helper).

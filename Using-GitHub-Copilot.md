@@ -30,7 +30,7 @@ Copilot is much better when it can see what you are working on. Open the relevan
 
 ### Frontmatter
 
-> Write the frontmatter for a new event in `site/_events/`. It is MeshUp #12 on machine listening, 5 November 2026, 14:00 to 16:00 Oslo time, on Zoom, belonging to work package 3. Follow the pattern in the other files in this folder.
+> Write the frontmatter for a new event in `site/_events/`. It is MeshUp #40 on machine listening, 4 February 2027, 12:00 to 12:30 Oslo time, on Zoom, belonging to work package 3. Follow the pattern in the other files in this folder.
 
 Getting the timezone offset and the categories right is exactly the sort of thing Copilot is good at, and exactly what people get wrong by hand.
 

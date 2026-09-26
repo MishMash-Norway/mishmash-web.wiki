@@ -45,12 +45,21 @@ Type badges use classes in `site/assets/css/custom.css`:
 
 | Type | Class | Colour |
 | --- | --- | --- |
-| Event | `.result-type-event` | teal |
-| News | `.result-type-news` | blue-grey |
-| Person | `.result-type-person` | terracotta |
-| Institution | `.result-type-institution` | steel blue |
-| Project | `.result-type-project` | amber |
+| Event | `.result-type-event` | purple tint with a purple rule |
+| News | `.result-type-news` | green |
+| Page | `.result-type-page` | ink 70 with white text |
+| Person | `.result-type-person` | pink |
+| Institution | `.result-type-institution` | blue |
+| Project | `.result-type-project` | yellow |
+
+All are identity surfaces from `brand.css`, so that every badge reaches 7:1.
+
+The page also offers role chips and work package chips, a type filter that can be set from the address with `?type=`, which the breadcrumbs use for people, and, when tag clustering is on, an ANY/ALL switch and a cluster slider. Meeting pages are indexed by their `meeting_title`.
 
 ## Tags and search
 
-Person `tags` and `search_keywords` are indexed. Entries marked `draft` are excluded. Keep tags normalised with `scripts/merge_tags.py` so search and filters stay consistent. See [[Tags and Keywords]].
+Person `tags` and `search_keywords` are indexed. Entries marked `draft` are excluded, as are pages with `search: false`. Keep tags normalised with `scripts/merge_tags.py` so search and filters stay consistent. See [[Tags and Keywords]].
+
+## How this page has developed
+
+- 13 September 2026: the badge colours moved from an ad hoc set (teal, blue-grey, terracotta, steel blue, amber) to the identity surfaces.

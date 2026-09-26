@@ -6,7 +6,7 @@ If you are new, start at [[Start Here]] instead. For getting the site running on
 
 | Component | Details |
 | --- | --- |
-| Generator | Jekyll 4.x, Cayman remote theme |
+| Generator | Jekyll 3.10 through the `github-pages` gem, Cayman remote theme |
 | Source | `site/` (see `_config.yml` `source: site`) |
 | Hosting | GitHub Pages → [mishmash.no](https://mishmash.no) |
 | CI | `.github/workflows/web-tests.yml` |
@@ -35,9 +35,9 @@ Full instructions, including installing Ruby: [[Running the Site Locally]].
 | Work packages | `site/wp1/` … `site/wp7/`, `site/internal/wp*/` |
 | Events | `site/_events/` |
 | News | `site/_news/` |
-| People | `site/_directory/people/` (~170 entries) |
-| Institutions | `site/_directory/institutions/` (40 entries) |
-| Projects | `site/_directory/projects/` (38 entries) |
+| People | `site/_directory/people/` |
+| Institutions | `site/_directory/institutions/` |
+| Projects | `site/_directory/projects/` (counts: see [[Directory]]) |
 | Vacancies | `site/vacancies/index.md` |
 | Results data | `site/_data/mishmash_results.yml` |
 | WP leader list | `site/_data/work_packages.yml` |
@@ -72,19 +72,21 @@ python3 -m http.server 4000 --directory _site &
 npx --yes wait-on@7 http://127.0.0.1:4000/
 npx --yes pa11y-ci@4 --config .pa11yci.json
 npx playwright test -c tests/visual/playwright.config.js tests/visual/menus.spec.js
+npx playwright test -c tests/visual/playwright.config.js tests/visual/abbreviations.spec.js
 node scripts/check_contrast.mjs
 python3 scripts/check_event_alt.py
 ```
 
 Pa11y loads a page and looks at what arrives, so it never sees the skip link,
 which exists only while focused, an unopened menu, or a search result drawn
-after a query. An audit by the UiO web team on 24 September 2026 found three
-contrast failures in exactly those places, which is why the last three commands
-exist. `check_contrast.mjs` opens each state in a browser and measures the
-colours it paints, `menus.spec.js` drives the header menus with a keyboard and
-a pointer, and `check_event_alt.py` holds every picture of a person on an event
-page to a name that is in the directory or written on the page. All three run in
-the workflow and all three block.
+after a query. The last four commands measure exactly those states.
+`check_contrast.mjs` opens each state in a browser and measures the colours it
+paints, `menus.spec.js` drives the header menus with a keyboard and a pointer,
+`abbreviations.spec.js` unfolds an abbreviation, and `check_event_alt.py` holds
+every picture of a person on an event page to a name that is in the directory
+or written on the page. All four run in the workflow and all four block: the
+event check in the directory job, the other three in the job named Menus,
+abbreviations and contrast.
 
 To see how far the site is from AAA, `node scripts/measure_aaa.mjs` reports contrast at 7:1, targets under 44 pixels and lines over 80 characters; `check_contrast.mjs --level AAA` does the same for the states alone. On the main site neither blocks, and the figures and what they mean are on issue #76. A theme whose `_config.yml` declares `wcag_target: AAA` is measured with `--fail` in the theme job, so a theme that claims AAA has to reach it.
 
@@ -105,13 +107,15 @@ npm run visual:update
 The nightly workflow (05:00 UTC) runs in order:
 
 1. `enrich_directory_from_nva.py`: refresh people from NVA and ORCID
-2. `sync_results_from_nva.py`: update `mishmash_results.yml`
-3. `sync_wikidata.py`: resolve Wikidata identifiers and institution facts
-4. `sync_directory_reciprocity.py`: fix bidirectional cross-links
-5. `merge_tags.py`: apply `config/tag_merge_map.yml`
-6. `generate_daily_bubbles.py`: regenerate the daily bubble artwork
-7. `validate_directory.py`: sanity check
-8. Commit and push to `main` if anything changed
+2. `sync_results_from_nva.py`: update `mishmash_results.yml`, then `enrich_results_from_openalex.py` for open-access status
+3. `sync_research_catalogue.py` and `fetch_member_feeds.py`: expositions and members' posts
+4. `sync_wikidata.py`: resolve Wikidata identifiers and institution facts
+5. `sync_directory_reciprocity.py`: fix bidirectional cross-links
+6. `merge_tags.py`: apply `config/tag_merge_map.yml`
+7. `generate_daily_bubbles.py`: regenerate the daily bubble artwork
+8. `image_provenance.py --mark`, `build_thumbnails.py`, `build_partner_thumbnails.py`: provenance markers and thumbnails
+9. `validate_directory.py`: sanity check
+10. Commit and push to `main` if anything changed
 
 To run the same steps locally:
 
@@ -132,6 +136,8 @@ python3 scripts/merge_tags.py --dry-run
 ```
 
 ## Directory conventions
+
+New people come in through the participation form. The procedure, nine steps with the scripts in order and the things never to do, is `automation.people_import_from_the_form` in `CONTENT_HANDOVER.yml`; follow it rather than writing a new import.
 
 - Use slug references in cross-link lists, not `/people/…` paths
 - Use canonical roles, which are Title Case: `Member`, `Work Package Leader`, `Board Member`, and so on. See [[Directory]]
@@ -163,3 +169,8 @@ Replace the hash value and redeploy.
 - Repo: [CONTRIBUTING.md](https://github.com/MishMash-Norway/mishmash-web/blob/main/CONTRIBUTING.md)
 - Scripts: [scripts/README.md](https://github.com/MishMash-Norway/mishmash-web/blob/main/scripts/README.md)
 - [[Directory]], [[Tags and Keywords]], [[Scripts and Automation]], [[Deployment]], [[Site Features]]
+
+## How this page has developed
+
+- 24 September 2026: an audit by the UiO web team found three contrast failures in states the page scan cannot reach; `check_contrast.mjs`, `menus.spec.js` and `check_event_alt.py` were added.
+- 26 September 2026: the stack row corrected from Jekyll 4 to the Jekyll 3 the `github-pages` gem pins, and the counts moved to [[Directory]].
