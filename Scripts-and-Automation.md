@@ -52,7 +52,7 @@ NVA credentials: `config/README.md`. Never commit credential files. GitHub Actio
 
 - Active affiliations only: inactive NVA affiliations are ignored
 - Selected works: excludes lectures, media, and works where the person is NVA role Supervisor
-- Other projects: active NVA projects only (ended projects filtered out)
+- Other projects: the ongoing NVA projects the person takes part in, as listed on their research profile (status ACTIVE); a project linked only through a co-authored result is not included
 - `name` and `title`: never overwritten by sync
 - A failed NVA fetch skips the person (no ORCID fallback); expired access tokens are refreshed mid-run
 

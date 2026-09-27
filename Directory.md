@@ -184,7 +184,7 @@ The enrich script scans all NVA results for the person, then keeps the 10 most r
 
 ### Other projects
 
-`other_projects` lists active NVA research projects the person contributes to (excluding MishMash). Ended projects are filtered out during sync.
+`other_projects` lists the ongoing NVA research projects the person takes part in, as listed on their [NVA research profile](https://nva.sikt.no/) (excluding MishMash). The sync asks NVA for the projects that have the person as a participant and keeps those with status ACTIVE. A project linked only through a co-authored result is not included.
 
 To add a person: copy `site/_directory/people/_template/`, set `slug`, `name`, and `urls.nva` or `urls.orcid`, then run enrich locally or wait for the nightly job.
 
