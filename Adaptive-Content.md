@@ -55,7 +55,7 @@ Inline terms that unfold an explanation in place. Definitions live in `site/_dat
 
 - `term`: key in `glossary.yml`; the visible text and definition follow the page language **and the reader's reading level**.
 - `text`: overrides the visible text (plural, case), or with `more` defines a one-off explanation that does not belong in the glossary.
-- The toggle renders with a dotted underline only (no extra markers).
+- The toggle renders with a dotted underline only (no extra markers). It is a `<button>` with the native button look switched off (`appearance: none`) and the underline drawn as a text decoration, so it is exactly one line tall and Safari and Chrome on Apple devices draw no box around it.
 - Requires `adaptive: true` or `stretchtext: true` on the page (that is what loads the CSS/JS).
 - Without JavaScript, the extra detail is simply shown, at the default level.
 
