@@ -229,7 +229,7 @@ Three things the scripts cannot decide for you. A row submitted with a first nam
 
 Rules the importer enforces:
 
-- Only rows answering **Yes** to "Do you want to be added to the MishMash directory?" are imported. Rows without an answer are skipped and need a follow-up with the person.
+- Only rows answering **Yes** to "Do you want to be added to the MishMash directory?" are imported. Rows without an answer are skipped and need a follow-up with the person. The answer decides only what is shown on the website: the mailing lists take everyone who submitted the form.
 - New entries are created from `people/_template/` and published straight away, since the person consented on the form. Run `enrich_directory_from_nva.py --discover-nva --slug <slug>` for them afterwards, then check position, department, tags and institution.
 - Existing entries are matched by slug or by `aliases`; URLs are filled, `wps` merged, and only *empty* position/department/institution/tags are filled. `roles` and the bio are never touched.
 - `institution` must be a slug. The importer matches the submitted institution name against `name`, `short_name`, `slug` and `aliases` of the institution entries and warns about anything it cannot resolve. Create the institution (copy `institutions/_template/`, fill `name`, `short_name`, `country`, `city`, `urls.website`) or add the spelling to an existing entry's `aliases`, then re-run, which is safe to repeat.

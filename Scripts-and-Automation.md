@@ -63,7 +63,7 @@ NVA credentials: `config/README.md`. Never commit credential files. GitHub Actio
 | `import_meshups_from_xlsx.py` | MeshUp schedule spreadsheet → `site/_events/` (preview by default, `--write` to apply) |
 | `fetch_partner_og_data.py` | Fill `og_title`/`og_description`/`og_image` for hand-entered `site/_data/partner_events.yml` entries |
 | `build_opening_transcript.py` | Build the opening ceremony transcript pages from the caption files, as unpublished drafts (`published: false`) |
-| `sympa_additions_from_form.py` | List the form respondents to add to the mailing lists (`--xlsx`, `--since`, `--all`) |
+| `sympa_additions_from_form.py` | List the form respondents to add to the mailing lists (`--xlsx`, `--since`). Everyone who submits the form is listed; the directory question only decides what is shown on the website |
 | `nva_project_managers.py` | Show which work package leaders are missing as local managers of the NVA project and write the payload (`--write` sends it; the site's token is read-only, so the change is made in the NVA interface) |
 
 Events and partner events are otherwise written by hand; see [[Adding Events]].
