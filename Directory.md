@@ -233,7 +233,8 @@ Rules the importer enforces:
 - New entries are created from `people/_template/` and published straight away, since the person consented on the form. Run `enrich_directory_from_nva.py --discover-nva --slug <slug>` for them afterwards, then check position, department, tags and institution.
 - Existing entries are matched by slug or by `aliases`; URLs are filled, `wps` merged, and only *empty* position/department/institution/tags are filled. `roles` and the bio are never touched.
 - `institution` must be a slug. The importer matches the submitted institution name against `name`, `short_name`, `slug` and `aliases` of the institution entries and warns about anything it cannot resolve. Create the institution (copy `institutions/_template/`, fill `name`, `short_name`, `country`, `city`, `urls.website`) or add the spelling to an existing entry's `aliases`, then re-run, which is safe to repeat.
-- People with `urls.nva` get position, department, institution, tags and summary overwritten by the nightly NVA sync. Lasting fixes for them belong in NVA.
+- People with `urls.nva` get position, department, institution, tags and summary overwritten by the nightly NVA sync. Position, department and institution come only from a current NVA affiliation; a person whose NVA affiliations have all ended keeps what the entry has. Lasting fixes for them belong in NVA.
+- Link fields take an address. A bare GitHub username or Bluesky handle is turned into one; anything else that is not an address (a name, a LinkedIn username) is dropped, and the field stays empty.
 
 Also make sure `wps` is set: the WP pages list every person whose `wps` contains the label, or who takes part in a seed-funding project tagged with it (`_includes/wp-directory-list.html`). WP leaders come from `site/_data/work_packages.yml` and are listed separately.
 
