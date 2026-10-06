@@ -28,6 +28,7 @@ Full-text client-side search backed by a Jekyll-generated JSON index.
   "description": "...",
   "content": "first 100 words of body text",
   "roles": [],
+  "position": "",
   "type": "event"
 }
 ```
@@ -36,6 +37,7 @@ Full-text client-side search backed by a Jekyll-generated JSON index.
 
 - Full-text across `title`, `description`, `content`, `tags`, `categories`
 - Person entries also carry `roles`, used by the governance filters
+- Person entries also carry `position`. The Role list adds five career-stage chips (Students, PhD fellows, Postdocs/Researchers, Faculty, Others), worked out from the position by the ordered patterns in `site/_data/career_stages.yml`; the first stage whose pattern matches wins, and a position that matches none is in Others. `scripts/test_career_stages.py` checks the patterns on known titles and prints how the directory falls
 - Type filter chips: Event, News, Page, Person, Institution, Project
 - Category and tag filters
 
