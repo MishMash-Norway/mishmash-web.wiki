@@ -23,15 +23,15 @@ The `lab` block is shown at the top of the page. `data` says what the piece draw
 Any page, not only a lab page, can show an object from a Norwegian collection in place:
 
 ```liquid
-{% include heritage.html source="nb" id="3ab035574c80dd3baa18330fc9b3bc66" %}
+{% include heritage.html source="nb" id="URN:NBN:no-nb_digifoto_20180307_00007_NB_NS_NM_05512" %}
 {% include heritage.html source="dimu" id="3df10c96-b33b-45c1-92bf-d9211ce574c8" caption="Optional caption instead of the object's title" %}
 ```
 
-`nb` takes the item id from the National Library's catalogue (the last part of an nb.no/items/ address); `dimu` takes the artifact uuid from DigitaltMuseum's API, which also serves the National Museum; `europeana` takes a Europeana record id such as `/502/_011023280005`; `kulturnav` takes the uuid of a KulturNav authority (a person, place or term) and shows its description instead of an image. The reader's browser fetches the metadata and image from the collection, the rights statement is shown as the collection gives it, and a link leads back to the source.
+`nb` takes the object's URN:NBN, the National Library's persistent identifier, which the include looks up to the catalogue item and links through `urn.nb.no` (the catalogue's item id, the last part of an nb.no/items/ address, also works, but prefer the URN); `dimu` takes the artifact uuid from DigitaltMuseum's API, which also serves the National Museum; `europeana` takes a Europeana record id such as `/502/_011023280005`; `kulturnav` takes the uuid of a KulturNav authority (a person, place or term) and shows its description instead of an image; `noraf` takes a record number from the shared authority register for persons and corporate bodies (Felles autoritetsregister, Wikidata's P1015) and shows the established name and dates, the other forms of the name, the register's note, links to its handle, ISNI, VIAF and Wikidata, and up to five items in the National Library with the same name and dates. The reader's browser fetches the metadata and image from the collection, the rights statement is shown as the collection gives it, and a link leads back to the source.
 
 A Europeana record of type sound or video gets a player instead of a picture, with the collection's preview as the poster where there is one. The player carries `preload="none"`, so nothing is fetched and the collection learns nothing until a reader presses play. Use openly licensed material: what is played comes from the collection's server, and the licence line under it is the reader's only guide to what may be done with it.
 
-See [mishmash.no/lab/heritage/](https://mishmash.no/lab/heritage/) for the examples: ten objects from four sources (the National Library, DigitaltMuseum, Europeana and KulturNav), among them pictures, an authority record, a recording and a film.
+See [mishmash.no/lab/heritage/](https://mishmash.no/lab/heritage/) for the examples: objects from five sources (the National Library, DigitaltMuseum, Europeana, KulturNav and the shared authority register), among them pictures, a manuscript, two authority records, a recording and a film.
 
 ## Publishing an analysis rather than a recording
 
