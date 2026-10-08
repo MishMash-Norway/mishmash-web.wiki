@@ -34,6 +34,7 @@ Current sources:
 | Members' own sites | Their latest posts, from the feed they name | `scripts/fetch_member_feeds.py` |
 | [Freesound](https://freesound.org/) | Facts and peaks of the sounds the lab uses | `scripts/sync_freesound.py` |
 | Partner web pages | Link-preview metadata and a small copy of the picture for hand-entered partner events | `scripts/fetch_partner_og_data.py`, `scripts/build_partner_thumbnails.py` |
+| [Felles autoritetsregister](https://bibliotekutvikling.no/kunnskapsorganisering/vokabularer/felles-autoritetsregister-for-personer-og-korporasjoner/) (shared authority register for persons and corporate bodies) | Established name, dates, other name forms and identifiers (handle, ISNI, VIAF) of a person, on the heritage lab page | In the reader's browser, through `heritage.html` with `source="noraf"`; see [[Lab]] |
 
 Where this is heading, Wikidata and Wikimedia:
 

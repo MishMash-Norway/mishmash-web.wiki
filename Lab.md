@@ -33,6 +33,47 @@ A Europeana record of type sound or video gets a player instead of a picture, wi
 
 See [mishmash.no/lab/heritage/](https://mishmash.no/lab/heritage/) for the examples: objects from five sources (the National Library, DigitaltMuseum, Europeana, KulturNav and the shared authority register), among them pictures, a manuscript, two authority records, a recording and a film.
 
+## The shared authority register
+
+[Felles autoritetsregister](https://bibliotekutvikling.no/kunnskapsorganisering/vokabularer/felles-autoritetsregister-for-personer-og-korporasjoner/) is the register of persons and corporate bodies that Norwegian libraries share, run by the National Library and Sikt. Libraries use it to say which person a book, a manuscript or a recording is by. Each entry has a record number, which Wikidata stores as property [P1015](https://www.wikidata.org/wiki/Property:P1015) (NORAF ID).
+
+### What a record holds
+
+A record is a MARC authority record, served as JSON. For a person it holds:
+
+- field 100: the established form of the name and the dates, such as `Bull, Ole` and `1810-1880`;
+- field 400: other forms of the name, such as `Bull, Ole Bornemann`;
+- field 667: a short note on who the person is, such as `Fiolinist og komponist`;
+- fields 043, 375 and 386: country, gender and nationality;
+- `identifiersMap`: the record's persistent handle (`hdl.handle.net/11250/…`) and, where known, its ISNI, VIAF, Bibbi and Discogs identifiers.
+
+It holds no biography, no pictures and no list of works. Its purpose is to say who someone is and which identifiers elsewhere belong to the same person.
+
+### The interface
+
+Both calls are open and send `Access-Control-Allow-Origin: *`, so a reader's browser can call them from mishmash.no:
+
+- one record: `https://authority.bibsys.no/authority/rest/authorities/v2/<record number>?format=json`
+- search, as SRU returning MARC XML: `https://authority.bibsys.no/authority/rest/sru?operation=searchRetrieve&query=Bull%2C%20Ole&recordSchema=marcxchange`
+
+A search by name returns several people with similar names, so a record is best chosen by its number, found through Wikidata (P1015) or through the search and checked against the dates.
+
+### How the site uses it
+
+`heritage.html` with `source="noraf"` and the record number shows a person from the register: the name and dates, the note, the other forms of the name, and links to the handle, ISNI, VIAF and the Wikidata item that carries the same P1015 value.
+
+```liquid
+{% include heritage.html source="noraf" id="90092217" %}
+```
+
+Under that it lists up to five items in the National Library by the same person. The library's catalogue does not carry the register's record number on its items, so the include matches on the established name and the dates together: it searches the catalogue for the exact name, fetches the full record of the first ten hits, and keeps those whose dates agree. An item is linked by its URN:NBN where it has one, and by its catalogue address otherwise. A person recorded in the catalogue without dates, or with dates written differently, is not matched.
+
+The example on [mishmash.no/lab/heritage/](https://mishmash.no/lab/heritage/) is Ole Bull, record 90092217.
+
+### Possible uses beyond the lab
+
+The register's identifiers could tie the directory's people, and the composers and performers that pages mention, to ISNI and VIAF in the same way NVA and ORCID tie people to their results. This is not built.
+
 ## Publishing an analysis rather than a recording
 
 `/lab/opening-ceremony/` is the pattern for a piece built on a recording. The analysis runs locally with [avsegmenter](https://github.com/fourMs/avsegmenter) in the event's own folder; what the site gets is a small extract, a JSON file of about 60 kB under `site/assets/data/` made by `scripts/build_opening_analysis.py`, holding the parts, the sound kinds, the speaker turns and a loudness curve. The recording itself stays where it was published, and the page fetches nothing from it until a reader presses play.
