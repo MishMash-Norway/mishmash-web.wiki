@@ -87,7 +87,7 @@ The answers are written by a small model and can be wrong; the pages it names ar
 
 `site/_data/partner_news.yml` and `site/_data/partner_events.yml`, shown on the front page and at `/news/partner-news/`.
 
-Both files are kept by hand, or through the event issue form, which `scripts/issue_to_pr.py` turns into a record. The nightly workflow fills the title, description and picture of an event record from the partner's page with `scripts/fetch_partner_og_data.py`, and copies the picture, see below. Partner events are listed at `/events/partner-events/`. See [[Scripts and Automation]].
+Both files are kept by hand, or through the event issue form, which `scripts/issue_to_pr.py` turns into a record. The nightly workflow fills the title, description and picture of an event record from the partner's page with `scripts/fetch_partner_og_data.py`, and copies the picture, see below. Partner events are listed at `/events/partner-events/` in three groups: On now (started and not yet ended, such as an exhibition), Upcoming (not yet started) and Past (ended). An event without an `end_date` ends on the day it starts, so give a run of several days or weeks both `start_date` and `end_date`. The front page shows only events that have not yet started, so a long exhibition does not hold one of its places for months. See [[Scripts and Automation]].
 
 The partner list itself is `site/_data/partners.yml`, grouped by category, rendered by `_includes/partner-list.html`. This one is maintained by hand, with `name_nb` and `url_nb` for the Norwegian front page.
 
