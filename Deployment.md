@@ -34,7 +34,7 @@ Named "Web Quality Checks". Eleven jobs, seven of them blocking:
 | Job | Blocking | What it does |
 | --- | --- | --- |
 | Validate directory data | Yes | `validate_directory.py`, a provenance check on generated images, the dash and Liquid checks (`check_dashes.py`, `check_liquid_conditions.py`), the terminology record (`check_terminology.py`), the alternative text on event pictures (`check_event_alt.py`) and the script unit tests, plus a non-blocking readability report (`check_readability.py --strict`) |
-| Build static site | Yes | Apertium is installed and `build_nynorsk.py --check-glossary` generates the Nynorsk mirror and fails on an idle glossary rule; then `measure_languages.py`, `build_open_data.py`, `build_avif.py` and `jekyll build --trace` |
+| Build static site | Yes | Apertium is installed and `build_nynorsk.py --check-glossary` generates the Nynorsk mirror and fails on an idle glossary rule; then `measure_languages.py`, `build_open_data.py`, `build_avif.py` and `jekyll build --trace`, then `check_event_jsonld.py` on the built event pages |
 | Check links in generated HTML | Yes | htmlproofer, internal links only |
 | Validate HTML (Nu) | Yes | Nu HTML checker over `_site` |
 | Accessibility scan (Pa11y) | Yes | pa11y-ci with the axe-core and HTML CodeSniffer engines against the pages listed in `.pa11yci.json`, in all three languages; any error fails |

@@ -67,7 +67,7 @@ The title needs double quotes if it contains a colon. `title: "MeshUp: machine l
 | `tags` | Recommended | Topic keywords only |
 | `description` | Yes | One sentence for listings and link previews |
 | `image` | Recommended | See [[Adding Images]] |
-| `image_alt` | Yes when the picture shows a person | Names who is in the picture. CI checks it against the directory and the page text with `scripts/check_event_alt.py` |
+| `image_alt` | Yes when the picture shows a person | Names who is in the picture. CI checks it against the directory and the page text with `scripts/check_event_alt.py`. For a picture of two speakers, name both: `Lise Amy Hansen (left) and Roos van Berkel (right)` |
 | `slug` | Recommended | Shortens the web address |
 | `redirect_from` | Rarely | Old addresses that should redirect here |
 | `subpage` | Rarely | `true` on a sub-page of a larger event. See below |

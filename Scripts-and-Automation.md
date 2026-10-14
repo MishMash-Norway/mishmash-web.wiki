@@ -111,7 +111,8 @@ Events and partner events are otherwise written by hand; see [[Adding Events]].
 | `check_readability.py` | LIX readability per reading level. Runs non-blocking in CI. See [[Adaptive Content]] |
 | `check_dashes.py` | Report spaced dashes and lone em dashes in the site's own prose, which is the clearest sign a paragraph was drafted by a machine. Decodes `&mdash;` first, ignores quoted titles and synced records, and lists its accepted exceptions with a reason for each. Blocking in CI. See [[Markdown Basics]] |
 | `check_terminology.py` | Every glossary entry has its term in English, Bokmål and Nynorsk and a standard text in English and Bokmål. Blocking in CI. See [[Terminology]] |
-| `check_event_alt.py` | Every picture of a person on an event page names them, against the directory and the page text. Blocking in CI |
+| `check_event_alt.py` | Every picture of a person on an event page names them, against the directory and the page text; a collage names each person, as `A (left) and B (right)`. Blocking in CI |
+| `check_event_jsonld.py` | Every built event page describes itself as a schema.org Event with a name, start date and location, not as the BlogPosting jekyll-seo-tag writes for a dated page. Runs after the build; blocking in CI |
 | `check_contrast.mjs` | Measure the text colours in the states a page scan cannot reach: the focused skip link, an open menu, a search result (`--level AA` or `AAA`, `--base`). Blocking in CI |
 | `measure_aaa.mjs` | How far a site is from WCAG AAA: contrast at 7:1, targets under 44 pixels, lines over 80 characters (`--prefix`, `--fail`). A report for the main site, blocking for a theme that declares AAA |
 | `check_liquid_conditions.py` | Report a condition that mixes `and` with `or`, which Liquid reads from the right and does not mean what it looks like, and a `where_exp` filter written with a boolean. Blocking in CI. See [[When Things Go Wrong]] |
@@ -166,6 +167,7 @@ python3 scripts/test_image_provenance.py
 python3 scripts/test_issue_to_pr.py
 python3 scripts/test_chat_tokenizer.py
 python3 scripts/test_check_event_alt.py
+python3 scripts/test_check_event_jsonld.py
 python3 scripts/test_check_terminology.py
 python3 scripts/test_compute_access.py
 python3 scripts/test_fetch_member_feeds.py
