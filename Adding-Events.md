@@ -48,7 +48,7 @@ What the event is about, in a paragraph.
 
 Almost every broken event comes from one of these.
 
-The timezone offset is not optional. Write `date: 2026-11-05 14:00:00 +01:00`, not `date: 2026-11-05`. Use `+01:00` for Oslo in winter and `+02:00` for summer time, which runs from late March to late October. Without the offset the calendar entry is wrong for everyone who subscribes to it.
+The timezone offset is not optional. Write `date: 2026-11-05 14:00:00 +01:00`, not `date: 2026-11-05`. Use `+01:00` for Oslo in winter and `+02:00` for summer time, which runs from late March to late October. Without the offset the calendar entry is wrong for everyone who subscribes to it, and with the summer offset on a winter date the page shows the event an hour early. CI checks every event's offset against its date with `scripts/check_event_offsets.py`.
 
 Work packages go in `categories`, never in `tags`. Write `categories: [MeshUp, WP3]`. A work package listed in `tags` will not show up on the work package page, which is usually the whole point of labelling it.
 
