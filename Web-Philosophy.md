@@ -40,6 +40,7 @@ Where this is heading, Wikidata and Wikimedia:
 
 The same philosophy points towards the linked-data ecosystem. In place:
 
+- The centre's own facts (dates, funder and project number, host, identifiers) held once in `site/_data/centre.yml` with a source for each, shown on [key facts](https://mishmash.no/about/facts/), published as `data/centre.json` and described as a schema.org ResearchProject on the front pages. Who holds a role is read from the directory.
 - Wikidata identifiers for people (matched exactly through ORCID) and institutions (through Wikipedia), as `urls.wikidata` beside `urls.nva` and `urls.orcid`, so entities on mishmash.no are linked to the global knowledge graph. The identifiers are exposed as `sameAs` in each page's structured data, and `scripts/report_wikidata_diff.py` reports where the directory and Wikidata disagree.
 - Facts from Wikidata instead of hand-maintained ones: ROR identifiers, short names, official websites, coordinates and Commons logos of institutions.
 
