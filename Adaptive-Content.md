@@ -7,7 +7,7 @@ How to author pages that adapt to different readers. For the thinking behind thi
 | `site/_data/audiences.yml` | Defines the three reading levels (key, labels EN/NB, description) and the default level |
 | `site/assets/css/adaptive.css` | Visibility rules (generated from the data file via Liquid), switcher and stretchtext styling |
 | `site/assets/js/adaptive.js` | Applies the chosen level, wires the switcher buttons and stretchtext toggles |
-| `site/_includes/audience-switcher.html` | The "Reading level:" control shown at the top of adaptive pages |
+| `site/_includes/audience-switcher.html` | The "Text version:" control shown at the top of adaptive pages |
 | `site/_includes/stretch.html` | Inline stretchtext include |
 | `site/_layouts/default.html` | Loads all of the above when a page sets `adaptive: true` |
 
@@ -15,7 +15,7 @@ The chosen level is stored in `localStorage` under `mishmash-audience` and appli
 
 ## Reading levels
 
-Defined in `site/_data/audiences.yml`, `simple`, `standard` and `advanced`. The default is `advanced`, because it is the source text each page was written as. The levels describe text complexity only; reader roles are deliberately kept out of the ladder (who typically reads at which level lives in the [communication strategy](https://mishmash.no/internal/communication-strategy/)). Add or change levels only in the data file; the CSS and switcher are generated from it.
+Defined in `site/_data/audiences.yml`, with the keys `simple`, `standard` and `advanced` and the labels Brief, Plain and Full (Kort, Klarspråk and Utfyllende in Norwegian). The labels name the text rather than the reader, since "Simple" and "Advanced" read as a ranking of the person choosing them; the keys are internal and unchanged. The default is `advanced`, because it is the source text each page was written as. The levels describe text complexity only; reader roles are deliberately kept out of the ladder (who typically reads at which level lives in the [communication strategy](https://mishmash.no/internal/communication-strategy/)). Add or change levels only in the data file; the CSS and switcher are generated from it.
 
 ## Making a page adaptive
 
