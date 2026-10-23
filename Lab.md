@@ -74,6 +74,10 @@ The example on [mishmash.no/lab/heritage/](https://mishmash.no/lab/heritage/) is
 
 The register's identifiers could tie the directory's people, and the composers and performers that pages mention, to ISNI and VIAF in the same way NVA and ORCID tie people to their results. This is not built.
 
+## The footprint page
+
+`/lab/footprint/` (and `/no/lab/footprint/`) shows the weight of the site. It reads `/data/page-weight.json`, which `scripts/measure_page_weight.mjs` writes at every deployment: the eight weighed pages, and the opening conference news post weighed again as it would be with photos as JPEG, fonts at full size, every carousel photo on arrival, and the YouTube players loaded with the page, beside the median desktop page from the HTTP Archive. `site/assets/js/footprint.js` draws the bars in plain SVG and plays each version as one note per 25 kB with Web Audio, without libraries, so the page stays light itself. The video figure is measured against YouTube's servers and varies between builds; the others come from the files on disk. In a local build the JSON file is missing unless the measurement has been run after `jekyll build` and `scripts/subset_fonts.py`.
+
 ## Publishing an analysis rather than a recording
 
 `/lab/opening-ceremony/` is the pattern for a piece built on a recording. The analysis runs locally with [avsegmenter](https://github.com/fourMs/avsegmenter) in the event's own folder; what the site gets is a small extract, a JSON file of about 60 kB under `site/assets/data/` made by `scripts/build_opening_analysis.py`, holding the parts, the sound kinds, the speaker turns and a loudness curve. The recording itself stays where it was published, and the page fetches nothing from it until a reader presses play.
