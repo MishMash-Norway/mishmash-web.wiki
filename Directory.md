@@ -199,6 +199,10 @@ The nightly enrich run discovers missing `urls.nva` by name and institution (`--
 python3 scripts/discover_orcid_public_search.py --dry-run
 ```
 
+### Fields the sync must leave alone
+
+When a person asks for a position or biography that their NVA or ORCID record does not yet carry, set the fields by hand and list them under `locked_fields`, for example `locked_fields: [position, summary]`. `enrich_directory_from_nva.py` then leaves those fields as they are. Ask the person to update the record as well, and remove the lock once the record agrees, so the sync takes over again.
+
 ## Governance roles and WP leaders
 
 Board, council and WP-leader roles are maintained by hand in each person's `roles`. The canonical WP leader list lives in `site/_data/work_packages.yml` (21 members across WP1–WP7); the validator warns when a listed leader lacks the `Work Package Leader` role.
