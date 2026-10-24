@@ -223,6 +223,8 @@ python3 scripts/enrich_directory_from_nva.py --discover-nva --slug <new> --slug 
 python3 scripts/build_thumbnails.py
 # 6. Mailing lists: the files Alexander pastes into Sympa; nothing is sent.
 python3 scripts/sympa_additions_from_form.py --since <date of the previous import>
+# ... with --open: one list at a time, its block on the clipboard and its add page in the browser
+python3 scripts/sympa_additions_from_form.py --since <date of the previous import> --open
 ```
 
 Three things the scripts cannot decide for you. A row submitted with a first name only gets its full name from the institution's staff page before it is published, and the folder, slug, permalink, name and title are renamed to match. Every institution you create needs a place in `site/_data/compute_access.yml`, a Norwegian one under `institutions` with a category and a foreign one under `excluded`, or `test_compute_access.py` fails the quality workflow. And `git diff` on `site/_directory/people` is read before the commit: names and identifiers on existing entries must not have changed.
