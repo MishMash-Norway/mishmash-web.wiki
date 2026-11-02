@@ -24,7 +24,7 @@ mishmash-web/
     ├── _includes/           # reusable HTML snippets
     ├── _layouts/            # page templates
     ├── _sass/               # shadows the theme's stylesheet (no Google Fonts)
-    ├── .well-known/         # tdmrep.json: text and data mining terms
+    ├── .well-known/         # tdmrep.json: text and data mining terms (Liquid; reserves the generated Nynorsk)
     ├── about/               # about, organisation, terms, languages, colophon
     ├── accessibility/       # accessibility statement
     ├── assets/              # CSS, JS, images, portraits, logos, fonts
@@ -52,7 +52,7 @@ mishmash-web/
     ├── index.md             # front page
     ├── llms.txt             # short description for language models
     ├── manifest.webmanifest # installable web app
-    ├── robots.txt
+    ├── robots.txt           # Liquid; closes /nn/ to AI training crawlers, reviewed pages excepted
     ├── search.json          # Liquid template → search index
     └── sw.js                # service worker for offline reading
 ```

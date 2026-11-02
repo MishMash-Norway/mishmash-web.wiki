@@ -125,6 +125,7 @@ Events and partner events are otherwise written by hand; see [[Adding Events]].
 | `build_open_data.py` | Build the JSON and CSV files at `/data/` from the directory, results and events |
 | `build_embeddings.mjs` | Embed the search index for the on-device semantic search (Node, not Python) |
 | `build_nynorsk.py` | Generate the Nynorsk mirror from the Bokmål pages. See [[Nynorsk]] |
+| `fetch_terms_termportalen.py` | Fill `terms.yml` from Termportalen (UHR's termbase, the AI termbase). See [[Terminology]] |
 | `issue_to_pr.py` | Turn an accepted issue-form submission into a branch and a pull request |
 
 ## The `ui` theme switcher

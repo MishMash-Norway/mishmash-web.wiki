@@ -2,7 +2,7 @@ mishmash.no has three language versions: English (the source), Bokmål under `/n
 
 ## How the Nynorsk pages are made
 
-`scripts/build_nynorsk.py` runs before every build in CI. For each page under `site/no/` it translates the title, the description and the body with Apertium's Bokmål to Nynorsk pair, followed by the pair's e-infinitive variant, which gives moderate Nynorsk with "vi". Liquid tags, code, link targets, HTML, emphasis markers (both the double asterisks of bold and the single ones of italics), acronyms and the names in `site/_data/nynorsk_glossary.yml` are cut out before translation and put back afterwards, so the translator never touches them. The translated text is then repaired where the translator damages Markdown: it likes to put a space before the dot of an ordered list marker, which stops the list being a list, and `scripts/test_build_nynorsk.py` holds a test for each repair. The result goes to `site/nn-auto/`, which git ignores, with a permalink under `/nn/` and a footer note that the page is an automatic translation of the Bokmål page. The UI strings are generated the same way into `site/_data/translations_nn.yml`.
+`scripts/build_nynorsk.py` runs before every build in CI. For each page under `site/no/` it translates the title, the description and the body with Apertium's Bokmål to Nynorsk pair, followed by the pair's e-infinitive variant, which gives moderate Nynorsk with "vi". Liquid tags, code, link targets, HTML, emphasis markers (both the double asterisks of bold and the single ones of italics), acronyms and the names in `site/_data/nynorsk_glossary.yml` are cut out before translation and put back afterwards, so the translator never touches them. The translated text is then repaired where the translator damages Markdown: it likes to put a space before the dot of an ordered list marker, which stops the list being a list, and `scripts/test_build_nynorsk.py` holds a test for each repair. The result goes to `site/nn-auto/`, which git ignores, with a permalink under `/nn/`, a notice at the top and a footer note that the page is an automatic translation of the Bokmål page. The UI strings are generated the same way into `site/_data/translations_nn.yml`.
 
 Locally, run `python3 scripts/build_nynorsk.py` before `bundle exec jekyll build`. If Apertium is not installed the script uses the public service at apertium.org with a cache in `.nynorsk-cache/`; on Ubuntu `sudo apt-get install apertium apertium-nno-nob` makes it run offline. `--status` lists which pages are reviewed and which are automatic.
 
@@ -13,6 +13,8 @@ A generated page stays marked as automatic until someone who writes Nynorsk has 
 1. Build the site and copy the generated file from `site/nn-auto/<path>` to `site/nn/<path>` (same path).
 2. Correct the text. Keep the frontmatter, but set `translation.automatic: false` so the footer stops calling it automatic; keep `translation.source_url` so the language switch still finds the Bokmål page.
 3. Commit. From then on the generator skips that page, so a later change to the Bokmål page must be carried over by hand; `--status` shows which pages are reviewed.
+
+A reviewed page is also let back in to the AI training crawlers and loses its text-and-data-mining reservation (see below), since corrected Nynorsk is what models should learn from.
 
 Start with the front page and the about pages.
 
@@ -41,12 +43,32 @@ python3 scripts/build_nynorsk.py
 grep -rn '<the new form>' site/nn-auto
 ```
 
+## The term list
+
+`site/_data/terms.yml` holds the centre's everyday vocabulary in English, Bokmål and Nynorsk: positions, the units of a university, education and research administration, and AI terms. A person adds an entry with the Bokmål term; `python3 scripts/fetch_terms_termportalen.py` fills in the English and Nynorsk terms, the definition, the source, the licence and a link from [Termportalen](https://www.termportalen.no/), trying UHR's termbase for higher education (CC BY 4.0) first and then the termbase for artificial intelligence (CC0). Termportalen has no open API, so the script reads each concept's page, one request a second; a term it cannot find is printed and left for a person. An entry with `source: centre` was decided by hand, with the reason in `note`, and the script never touches it.
+
+The build puts the listed Nynorsk term in wherever Apertium renders the Bokmål term differently, whole words only. `--check-terms` fails when a page that uses a listed term in Bokmål lacks the listed Nynorsk term on the generated page, ignoring link targets; it runs with `--check-glossary` in the quality checks. Inflected forms are not matched, so a term that only appears inflected is not checked. When the check fails, the fix is either a rule in `replace` (the translator got a name or a construction wrong) or a correction in `terms.yml`. The list is published as `/data/terms.json` and `terms.csv`, each row with its source's licence.
+
+## Keeping the machine Nynorsk out of AI training
+
+Unreviewed machine translation should not become material for future language models. Every generated page therefore carries three signals, and a reviewed page under `site/nn/` carries none of them:
+
+- `site/robots.txt` closes `/nn/` to the crawlers that collect training data (GPTBot, ClaudeBot, Google-Extended, CCBot, Applebot-Extended, meta-externalagent), while search engines still index it. It is a Liquid file, and each reviewed page gets an `Allow` line from `nynorsk_status.yml`.
+- `site/.well-known/tdmrep.json` and the page's `tdm-reservation` meta reserve the page against text and data mining, in the form the EU copyright directive provides for. The JSON file is Liquid too, with reviewed pages listed before the `/nn/` reservation.
+- `<meta name="dcterms.language" content="nn-t-nb-t0-und">` says the page is Nynorsk machine translated from Bokmål (BCP 47 transformed content, RFC 6497), and the page's JSON-LD names Apertium as `translator` and the Bokmål page as `isBasedOn`.
+
+Crawlers follow these by choice, and copies harvested earlier stay where they are. The terms page and `llms.txt` state the same reservation in words.
+
+## Why the pages are not reviewed before publishing
+
+Språkrådet's [evaluation of Bokmål to Nynorsk tools](https://sprakradet.no/wp-content/uploads/Fra-bokmal-til-nynorsk-evaluering-av-maskinomsetjingsverktoy-hausten-2025.pdf) (autumn 2025) found errors in about four in ten sentences from every tool tested, Apertium included, and advises government bodies to draft with an Apertium-based tool and have a person with solid Nynorsk check every text. The site follows the first piece of advice and not the second: the Nynorsk edition is an experiment in what the tools do on their own, marked as such on every page. Issue #78 adds the review: agent review that flags errors for a person, a review queue, and reviewers among members who write Nynorsk daily.
+
 ## Where things stand
 
-No page has been reviewed yet, so `site/nn/` does not exist; it is created with the first reviewed page. The deploy workflow runs the generator without `--check-glossary`; the check runs in the build job of the quality checks.
+No page has been reviewed yet, so `site/nn/` does not exist; it is created with the first reviewed page. The deploy workflow runs the generator without `--check-glossary` and `--check-terms`; the checks run in the build job of the quality checks. Of the 40 terms in `terms.yml`, 29 were found in Termportalen; the other 11 wait for a person.
 
 ## Related
 
-- [[Terminology]] for the three-language record the Nynorsk terms come from
+- [[Terminology]] for the three-language record the Nynorsk terms come from, and the term list from Termportalen
 - [[Site Features]] for the language switch
 - [[Deployment]] for the CI steps

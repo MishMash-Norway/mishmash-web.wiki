@@ -21,6 +21,10 @@ The Norwegian terms follow [Teknologirådet's glossary of artificial intelligenc
 
 The Nynorsk column is the reviewed form. That gives it a second job: it is the yardstick for the automatic translation, so when a generated page shows a term the translator invented, the fix is here rather than in the page.
 
+## The term list from Termportalen
+
+`glossary.yml` is for concepts worth explaining. The everyday vocabulary, such as førsteamanuensis, studieprogram or veileder, is in `site/_data/terms.yml`, one entry per term with English, Bokmål and Nynorsk, the source, the licence and a link to the entry on [Termportalen](https://www.termportalen.no/). Add the Bokmål term and run `python3 scripts/fetch_terms_termportalen.py`; UHR's termbase for higher education is tried first, then the termbase for artificial intelligence. A term decided by the centre gets `source: centre` and a `note` saying why, as for "generativ KI", where the site keeps the abbreviation. The Nynorsk build uses the list and checks it; see [[Nynorsk]]. Open data: `/data/terms.json` and `terms.csv`.
+
 ## Related
 
 - [[Nynorsk]] for how the Nynorsk pages are made and for the translation glossary that repairs them
