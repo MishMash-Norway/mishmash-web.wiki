@@ -73,7 +73,7 @@ meeting_location: "University of Oslo"
 ---
 ```
 
-Board and council meetings are public pages under `site/about/organisation/board/meetings/` and `site/about/organisation/council/meetings/`, with mirrors under `site/no/`, listed via `_includes/board_meetings.html` and `_includes/council_meetings.html`.
+Board meeting documents are public pages in Bokmål only, under `site/no/about/organisation/board/meetings/`, listed on the board page in every language via `_includes/board_meetings.html`; `build_nynorsk.py` skips them. Council meetings are under `site/about/organisation/council/meetings/`, listed via `_includes/council_meetings.html`.
 
 ## Related
 
