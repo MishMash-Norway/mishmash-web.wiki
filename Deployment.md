@@ -62,6 +62,7 @@ The blocking jobs show a red cross on a pull request. `main` has no required che
 9. Build thumbnails: `build_thumbnails.py` for the listings, then `build_partner_thumbnails.py` for the partner pictures
 10. Validate: `validate_directory.py` checks directory integrity
 11. Commit and push to `main` if anything changed, under `site/_directory`, `site/_data`, `site/_events` and the portrait, thumbnail, partner-thumbnail, daily-bubble and exposition image folders; the job refuses to push anything outside those paths
+12. Start the deploy (`pages.yml`) by a dispatch, since a push made with the workflow's own token starts no other workflow; the quality checks do not run on the sync commit
 
 This workflow pushes directly to `main` without a pull request. Pull before starting work if you rely on up-to-date directory data.
 
@@ -91,4 +92,5 @@ For anything larger than a small text fix, branch instead so the quality checks 
 
 ## How this page has developed
 
+- 4 November 2026: the sync began to start the deploy itself; before, its commits reached the site only with the next push by a person.
 - 26 September 2026: the menu, abbreviation and contrast tests moved out of the theme job into a blocking job of their own, and the nightly commit step began to stage the thumbnail folders it builds.
