@@ -10,7 +10,7 @@ Comfortable editing in the browser, and want to add content. Go to [[Adding News
 
 Editing often, and want better tools. [[Editing in VS Code]] moves you onto your own machine, [[Using GitHub Copilot]] adds AI assistance free through GitHub Education, and [[Running the Site Locally]] lets you see the site as you write it.
 
-Using AI to help edit the site. See the repository's [CONTENT_HANDOVER.yml](https://github.com/MishMash-Norway/mishmash-web/blob/main/CONTENT_HANDOVER.yml) for machine-readable content rules, source paths, automation warnings, validation commands, and writing style. It includes guidance for news, events, MeshUps, partner content, and directory people.
+Using AI to help edit the site. Point the agent (Copilot, Codex, Claude or another) at the repository's [AGENTS.md](https://github.com/MishMash-Norway/mishmash-web/blob/main/AGENTS.md); Copilot and Claude Code read it by themselves through `.github/copilot-instructions.md` and `CLAUDE.md`. See also [CONTENT_HANDOVER.yml](https://github.com/MishMash-Norway/mishmash-web/blob/main/CONTENT_HANDOVER.yml) for machine-readable content rules, source paths, automation warnings, validation commands, and writing style. It includes guidance for news, events, MeshUps, partner content, and directory people.
 
 Building or maintaining the site. The reference section covers the architecture, the directory, the automation and the deployment pipeline. [[Nynorsk]] explains the third language version, and [[Lab]] how to publish a browser experiment.
 
