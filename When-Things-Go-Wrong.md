@@ -53,7 +53,7 @@ Raw HTML in a page is malformed, most often a tag that was opened and not closed
 
 ### Accessibility scan failed
 
-Usually a missing image description or insufficient colour contrast. See [[Adding Images]] for alternative text. The log names the page, the rule and the element. The scan runs two engines (axe-core and HTML CodeSniffer) on the pages listed in `.pa11yci.json`, and a single error fails it. The scan runs at WCAG 2.1 level AAA, where text needs a contrast of 7:1, above the level AA the law requires, as the [accessibility statement](https://mishmash.no/accessibility/) says; the threshold is not something to raise. If a new kind of page is added, add one example of it to the list. The kiosk page at `/kiosk/` is left out on purpose: it is an experiment for information screens.
+Usually a missing image description or insufficient colour contrast. See [[Adding Images]] for alternative text. The log names the page, the rule and the element. The scan runs two engines (axe-core and HTML CodeSniffer) on the pages listed in `.pa11yci.json`, and a single error fails it. It runs at WCAG 2.1 level AAA, where text needs a contrast of 7:1, above the level AA the law requires, as the [accessibility statement](https://mishmash.no/accessibility/) says; the threshold is not something to raise. If a new kind of page is added, add one example of it to the list. The kiosk page at `/kiosk/` is left out on purpose: it is an experiment for information screens.
 
 ### Menus, abbreviations and contrast failed
 
