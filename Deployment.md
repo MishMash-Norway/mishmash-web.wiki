@@ -37,10 +37,10 @@ Named "Web Quality Checks". Eleven jobs, seven of them blocking:
 | Build static site | Yes | Apertium is installed and `build_nynorsk.py --check-glossary --check-terms` generates the Nynorsk mirror and fails on an idle glossary rule or a listed term that does not come out in its listed Nynorsk form; then `measure_languages.py`, `build_open_data.py`, `build_avif.py` and `jekyll build --trace`, then `check_event_jsonld.py` on the built event pages |
 | Check links in generated HTML | Yes | htmlproofer, internal links only |
 | Validate HTML (Nu) | Yes | Nu HTML checker over `_site` |
-| Accessibility scan (Pa11y) | Yes | pa11y-ci with the axe-core and HTML CodeSniffer engines against the pages listed in `.pa11yci.json`, in all three languages; any error fails |
+| Accessibility scan (Pa11y) | Yes | pa11y-ci with the axe-core and HTML CodeSniffer engines against the pages listed in `.pa11yci.json`, in all three languages, at the `WCAG2AAA` standard; any error fails |
 | External link audit (non-blocking) | No | htmlproofer against external links, with an ignore list |
 | Student themes (non-blocking) | No | Builds the theme previews, scans each theme's front and about pages for accessibility, reports how far the main site is from AAA (`measure_aaa.mjs`), requires AAA of a theme that declares `wcag_target: AAA`, and compares the front pages with `tests/visual/baselines/theme-*.png` |
-| Menus, abbreviations and contrast | Yes | `tests/visual/menus.spec.js` dismisses the header menus with Escape and with a press elsewhere, `abbreviations.spec.js` unfolds an abbreviation once in the page's language, and `check_contrast.mjs` measures the colours in the states a page scan cannot reach |
+| Menus, abbreviations and contrast | Yes | `tests/visual/menus.spec.js` dismisses the header menus with Escape and with a press elsewhere, `abbreviations.spec.js` unfolds an abbreviation once in the page's language, and `check_contrast.mjs` measures the colours in the states a page scan cannot reach at 7:1, its default level AAA |
 | Ask MishMash finds the right pages | Yes | Rebuilds the knowledge base and scores the retrieval with `eval_chat_retrieval.mjs --min 0.9` |
 | Visual regression (non-blocking) | No | Playwright screenshots of seven stable pages compared with `tests/visual/baselines`; report and diffs kept as an artifact |
 | Lighthouse (non-blocking) | No | Performance, accessibility, best-practice and SEO scores on four pages; reports kept as a workflow artifact |
@@ -55,14 +55,15 @@ The blocking jobs show a red cross on a pull request. `main` has no required che
 2. Sync results: `sync_results_from_nva.py` updates `site/_data/mishmash_results.yml`, then `enrich_results_from_openalex.py` adds open-access status (non-blocking)
 3. Expositions and posts: `sync_research_catalogue.py` and `fetch_member_feeds.py`
 4. Resolve Wikidata: `sync_wikidata.py` fills `urls.wikidata` and pulls institution facts (non-blocking)
-5. Fix reciprocity: `sync_directory_reciprocity.py` repairs bidirectional cross-links
-6. Merge tags: `merge_tags.py` applies `config/tag_merge_map.yml`
-7. Generate artwork: `generate_daily_bubbles.py` regenerates the daily bubble images
-8. Mark provenance: `image_provenance.py --mark` refreshes the IPTC markers on generated images
-9. Build thumbnails: `build_thumbnails.py` for the listings, then `build_partner_thumbnails.py` for the partner pictures
-10. Validate: `validate_directory.py` checks directory integrity
-11. Commit and push to `main` if anything changed, under `site/_directory`, `site/_data`, `site/_events` and the portrait, thumbnail, partner-thumbnail, daily-bubble and exposition image folders; the job refuses to push anything outside those paths
-12. Start the deploy (`pages.yml`) by a dispatch, since a push made with the workflow's own token starts no other workflow; the quality checks do not run on the sync commit
+5. Fetch the grant: `fetch_centre_funding.py` writes the centre's grant from the Research Council's project database to `site/_data/centre_funding.yml` (non-blocking)
+6. Fix reciprocity: `sync_directory_reciprocity.py` repairs bidirectional cross-links
+7. Merge tags: `merge_tags.py` applies `config/tag_merge_map.yml`
+8. Generate artwork: `generate_daily_bubbles.py` regenerates the daily bubble images
+9. Mark provenance: `image_provenance.py --mark` refreshes the IPTC markers on generated images
+10. Build thumbnails: `build_thumbnails.py` for the listings, then `build_partner_thumbnails.py` for the partner pictures
+11. Validate: `validate_directory.py` checks directory integrity
+12. Commit and push to `main` if anything changed, under `site/_directory`, `site/_data`, `site/_events` and the portrait, thumbnail, partner-thumbnail, daily-bubble and exposition image folders; the job refuses to push anything outside those paths
+13. Start the deploy (`pages.yml`) by a dispatch, since a push made with the workflow's own token starts no other workflow; the quality checks do not run on the sync commit
 
 This workflow pushes directly to `main` without a pull request. Pull before starting work if you rely on up-to-date directory data.
 
@@ -92,5 +93,6 @@ For anything larger than a small text fix, branch instead so the quality checks 
 
 ## How this page has developed
 
+- 6 November 2026: the accessibility scan and the contrast check moved to level AAA, and the grant lookup was added to the list of nightly steps.
 - 4 November 2026: the sync began to start the deploy itself; before, its commits reached the site only with the next push by a person.
 - 26 September 2026: the menu, abbreviation and contrast tests moved out of the theme job into a blocking job of their own, and the nightly commit step began to stage the thumbnail folders it builds.

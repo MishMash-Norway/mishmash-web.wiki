@@ -42,7 +42,7 @@ The first build takes a minute or two, because there are several hundred pages i
 
 The same checks that run in CI can run here, which is much faster than waiting for the Actions tab.
 
-First the generated parts, as CI does before its build. The nynorsk step uses a local Apertium if installed and otherwise the apertium.org service, with a cache:
+First the generated parts, as CI does before its build. The nynorsk step uses a local Apertium if installed and otherwise the apertium.org service, with a cache; the service can give a different result from CI, so read the published page:
 
 ```bash
 python3 scripts/build_nynorsk.py
@@ -71,12 +71,12 @@ python3 scripts/validate_directory.py
 That last one needs the Python dependencies:
 
 ```bash
-python3 -m venv venv
-source venv/bin/activate
+python3 -m venv .venv
+source .venv/bin/activate
 pip install -r scripts/requirements.txt
 ```
 
-On Windows the activation line is `venv\Scripts\activate` instead.
+On Windows the activation line is `.venv\Scripts\activate` instead. Run the scripts from that environment, never from the system Python with packages installed globally.
 
 The quick prose checks take a second each:
 
@@ -85,9 +85,16 @@ python3 scripts/check_dashes.py
 python3 scripts/check_liquid_conditions.py
 python3 scripts/check_terminology.py
 python3 scripts/check_event_alt.py
+python3 scripts/check_event_offsets.py
 ```
 
-Getting these green locally means the blocking checks in CI will very likely pass. The remaining blocking jobs, HTML validation, the accessibility scan and the Ask MishMash retrieval score, are described in [[Branches and Pull Requests]]; the accessibility scan is below.
+If you touched a Bokmål page under `site/no/`, also run the Nynorsk checks CI runs before its build:
+
+```bash
+python3 scripts/build_nynorsk.py --check-glossary --check-terms
+```
+
+Getting these green locally means the blocking checks in CI will very likely pass. The remaining blocking jobs, HTML validation, the accessibility scan, the menus, abbreviations and contrast, and the Ask MishMash retrieval score, are described in [[Branches and Pull Requests]]; the accessibility scan is below.
 
 The visual regression tests run with `npm ci` and then `npm run visual`, the theme screenshots with `npm run visual:themes`, and `npm run visual:update` refreshes the baselines. The specs live in `tests/visual/`.
 
@@ -101,7 +108,7 @@ npx --yes wait-on@7 http://127.0.0.1:4000/
 npx --yes pa11y-ci@4 --config .pa11yci.json
 ```
 
-This needs Node.js. Worth running if you have changed a layout or CSS; unnecessary for text edits.
+This needs Node.js. The scan runs at WCAG 2.1 level AAA, as in CI. Worth running if you have changed a layout or CSS; unnecessary for text edits. For the states a scan cannot reach, the open menus and the search results, run `node scripts/check_contrast.mjs` against the built site.
 
 ## Trying a student UI theme
 
