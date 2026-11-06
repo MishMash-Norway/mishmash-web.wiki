@@ -1,6 +1,6 @@
 The directory is a Jekyll collection recording people, institutions, and projects associated with MishMash. Entries live under `site/_directory/` and are published at clean URLs (`/people/…`, `/institutions/…`, `/projects/…`).
 
-The counts move: people arrive through the form import and projects by hand, and the nightly sync fills the entries in rather than creating them. Count with `ls -p site/_directory/people | grep / | grep -vc _template`, and the same for `institutions` and `projects`. Measured on 26 September 2026: 226 people, 63 institutions and 39 projects. `/people/` itself redirects to the who section of the description page.
+The counts move: people arrive through the form import and projects by hand, and the nightly sync fills the entries in rather than creating them. Count with `ls -p site/_directory/people | grep / | grep -vc _template`, and the same for `institutions` and `projects`. Measured on 6 November 2026: 251 people, 65 institutions and 39 projects. `/people/` itself redirects to the who section of the description page.
 
 For AI-assisted directory work, use the repository's [CONTENT_HANDOVER.yml](https://github.com/MishMash-Norway/mishmash-web/blob/main/CONTENT_HANDOVER.yml). It records the person-entry fields, slug and cross-link rules, fields overwritten by the nightly NVA/ORCID sync, and the relevant validation commands.
 
@@ -109,7 +109,7 @@ The `roles` field is curated by hand and drives the filters on `/lab/people-netw
 | Role | Used for |
 | --- | --- |
 | `Member` | Consortium members who are not work package leaders |
-| `Work Package Leader` | The 21 leaders listed in `site/_data/work_packages.yml` |
+| `Work Package Leader` | The leaders listed in `site/_data/work_packages.yml` |
 | `Council Member` | Scientific council |
 | `Board Member`, `Board Leader` | Board of directors |
 | `Director`, `Deputy Director`, `Research Advisor`, `Administrative Coordinator` | Centre leadership |
@@ -153,14 +153,14 @@ Two things to know before running it.
 
 Searching Enhetsregisteret by name does not work. It returned an unrelated company registered that year for one centre, and a chamber choir for a festival. The script never matches on name; it takes the number from Wikidata and then checks that the register's own website agrees with the directory's.
 
-Wikidata records the number of a **legal entity**. A research centre inside a university or a foundation is not one, so the number recorded against it may be its parent's. Two entries here are in that position, and the check flags them instead of filing a centre under its owner. Anything the script cannot confirm is printed for a person rather than written.
+Wikidata records the number of a legal entity. A research centre inside a university or a foundation is not one, so the number recorded against it may be its parent's. Two entries here are in that position, and the check flags them instead of filing a centre under its owner. Anything the script cannot confirm is printed for a person rather than written.
 
 ## NVA and ORCID sync
 
 Many person fields are refreshed nightly from [NVA](https://nva.sikt.no/) (and ORCID as fallback) by `scripts/enrich_directory_from_nva.py`. GitHub Actions workflow: `.github/workflows/enrich-directory-people.yml`.
 
 Overwritten when `urls.nva` is set:
-- `position`, `department`, `institution`, `institutions`, `nva_affiliations` (active affiliations only; **guest and visiting roles are ignored**)
+- `position`, `department`, `institution`, `institutions`, `nva_affiliations` (active affiliations only; guest and visiting roles are ignored)
 - `tags`, `search_keywords`, `summary`, `selected_works`, `other_projects`
 - `urls.institutional_website`, `urls.nva`, `urls.orcid`
 - `image` (portrait download)
@@ -205,7 +205,7 @@ When a person asks for a position or biography that their NVA or ORCID record do
 
 ## Governance roles and WP leaders
 
-Board, council and WP-leader roles are maintained by hand in each person's `roles`. The canonical WP leader list lives in `site/_data/work_packages.yml` (21 members across WP1–WP7); the validator warns when a listed leader lacks the `Work Package Leader` role.
+Board, council and WP-leader roles are maintained by hand in each person's `roles`. The canonical WP leader list lives in `site/_data/work_packages.yml`, as `members` of each of WP1–WP7; the validator warns when a listed leader lacks the `Work Package Leader` role.
 
 ## Adding people from the participation form
 
@@ -225,17 +225,17 @@ python3 scripts/validate_directory.py
 # 5. Look the new people up in NVA and ORCID, one --slug per new entry.
 python3 scripts/enrich_directory_from_nva.py --discover-nva --slug <new> --slug <new>
 python3 scripts/build_thumbnails.py
-# 6. Mailing lists: the files Alexander pastes into Sympa; nothing is sent.
+# 6. Mailing lists: files for a list owner to paste into Sympa; nothing is sent.
 python3 scripts/sympa_additions_from_form.py --since <date of the previous import>
 # ... with --open: one list at a time, its block on the clipboard and its add page in the browser
 python3 scripts/sympa_additions_from_form.py --since <date of the previous import> --open
 ```
 
-Three things the scripts cannot decide for you. A row submitted with a first name only gets its full name from the institution's staff page before it is published, and the folder, slug, permalink, name and title are renamed to match. Every institution you create needs a place in `site/_data/compute_access.yml`, a Norwegian one under `institutions` with a category and a foreign one under `excluded`, or `test_compute_access.py` fails the quality workflow. And `git diff` on `site/_directory/people` is read before the commit: names and identifiers on existing entries must not have changed.
+Three things the scripts cannot decide for you. A row submitted with a first name only gets its full name from the institution's staff page before it is published, and the folder, slug, permalink, name and title are renamed to match. Every institution you create needs a place in `site/_data/compute_access.yml`, a Norwegian one under `institutions` with a category and a foreign one under `excluded`, or `test_compute_access.py` fails the quality workflow. And `git diff` on `site/_directory/people` is read before the commit: names and identifiers on existing entries must not have changed. Then build the site, run htmlproofer, and commit `site/_directory` and `site/_data/compute_access.yml` in one commit that says how many people came in and what was created.
 
 Rules the importer enforces:
 
-- Only rows answering **Yes** to "Do you want to be added to the MishMash directory?" are imported. Rows without an answer are skipped and need a follow-up with the person. The answer decides only what is shown on the website: the mailing lists take everyone who submitted the form.
+- Only rows answering Yes to "Do you want to be added to the MishMash directory?" are imported. Rows without an answer are skipped and need a follow-up with the person. The answer decides only what is shown on the website: the mailing lists take everyone who submitted the form.
 - New entries are created from `people/_template/` and published straight away, since the person consented on the form. Run `enrich_directory_from_nva.py --discover-nva --slug <slug>` for them afterwards, then check position, department, tags and institution.
 - Existing entries are matched by slug or by `aliases`; URLs are filled, `wps` merged, and only *empty* position/department/institution/tags are filled. `roles` and the bio are never touched.
 - `institution` must be a slug. The importer matches the submitted institution name against `name`, `short_name`, `slug` and `aliases` of the institution entries and warns about anything it cannot resolve. Create the institution (copy `institutions/_template/`, fill `name`, `short_name`, `country`, `city`, `urls.website`) or add the spelling to an existing entry's `aliases`, then re-run, which is safe to repeat.
@@ -249,16 +249,16 @@ Full script-by-script field ownership: [scripts/README.md](https://github.com/Mi
 
 ## Work package membership from mailing lists
 
-The `wps` field on a person entry (e.g. `wps: [WP1, WP3]`) records which work packages someone belongs to. This is separate from the `Work Package Leader` role and from `work_packages.yml`, which only track the 21 leaders.
+The `wps` field on a person entry (e.g. `wps: [WP1, WP3]`) records which work packages someone belongs to. This is separate from the `Work Package Leader` role and from `work_packages.yml`, which only track the leaders.
 
-MishMash's WP1-WP7 sympa mailing lists are the closest thing to a source of truth for general WP membership. Export each list from sympa as `wp{N}@mishmash.no.txt` (one `email<TAB>Name` per line) into a folder such as `temp/` (gitignored), then run:
+MishMash's WP1–WP7 Sympa mailing lists are the closest thing to a source of truth for general WP membership. Export each list from Sympa as `wp{N}@mishmash.no.txt` (one `email<TAB>Name` per line) into a folder such as `temp/` (gitignored), then run:
 
 ```bash
 python3 scripts/assign_wps_from_mailing_lists.py --dumps-dir temp --dry-run
 python3 scripts/assign_wps_from_mailing_lists.py --dumps-dir temp
 ```
 
-This matches each mailing list member to a person entry by normalised name, slug, or email local-part, and merges the matching `WPN` tag into `wps` (no duplicates). Entries that cannot be matched are printed as unmatched, since they're either not yet in the directory (worth contacting to fill in the directory survey) or matched under a sufficiently different name/nickname that manual review is needed.
+This matches each mailing list member to a person entry by normalised name, slug, or email local-part, and merges the matching `WPN` tag into `wps` (no duplicates). Entries that cannot be matched are printed as unmatched, since they are either not yet in the directory (worth contacting to fill in the directory survey) or matched under a sufficiently different name/nickname that manual review is needed.
 
 ## Validation
 
@@ -268,7 +268,7 @@ python3 scripts/validate_directory.py
 
 Errors (must fix before merge): missing required fields, slug and folder mismatch, references to entries that do not exist, broken reciprocity.
 
-Warnings (informational): deprecated or non-standard roles, missing NVA/ORCID (external profiles that won't auto-sync), path-style slug lists, work package leaders missing the `Work Package Leader` role.
+Warnings (informational): deprecated or non-standard roles, missing NVA/ORCID (external profiles that will not auto-sync), path-style slug lists, work package leaders missing the `Work Package Leader` role.
 
 Fix reciprocity automatically:
 
@@ -288,7 +288,7 @@ Role filters:
 - Board: roles containing "Board"
 - Council: roles containing "Council"
 - Members: exact role `Member`
-- WP Leaders: slugs listed in `site/_data/work_packages.yml` (all 21)
+- WP Leaders: slugs listed in `site/_data/work_packages.yml`
 
 Tag display groups are defined in `site/_data/tag_groups.yml`.
 
@@ -310,3 +310,4 @@ The published fields are professional only: name, position and department, insti
 - August 2026: about 170 people, 40 institutions and 38 projects.
 - September 2026: the `facebook` field was dropped from the person template.
 - 25 September 2026: the people import from the form was run end to end, and the procedure recorded in `CONTENT_HANDOVER.yml`.
+- 6 November 2026: the counts were measured again, and the fixed count of work package leaders was taken out, since `work_packages.yml` is the record.
