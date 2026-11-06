@@ -42,7 +42,7 @@ Getting the timezone offset and the categories right is exactly the sort of thin
 
 > Translate `site/about/index.md` into Norwegian bokmål for `site/no/about/index.md`. Keep the frontmatter structure, set `lang: nb`, keep all links and Liquid tags unchanged. Write KI, not AI, and use conservative bokmål.
 
-The Bokmål pages are written by hand, so a person reads and corrects the draft before it goes live. The Nynorsk pages are generated from the Bokmål ones at every build and marked as automatic translations; see [[Nynorsk]].
+A Bokmål page is a machine translation until a person has written or reviewed it, and then it sets `translation:` `automatic: false` in its front matter; read and correct a draft before it goes live. The Nynorsk pages are generated from the Bokmål ones at every build and marked as automatic translations; see [[Nynorsk]].
 
 ### Understanding what you are looking at
 

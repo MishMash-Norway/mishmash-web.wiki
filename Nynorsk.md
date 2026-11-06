@@ -1,4 +1,4 @@
-mishmash.no has three language versions: English (the source), Bokmål under `/no/` (written by hand) and Nynorsk under `/nn/`, which is generated from the Bokmål pages at build time. The reasoning and the survey behind it are on the site at [/internal/nynorsk/](https://mishmash.no/internal/nynorsk/).
+mishmash.no has three language versions: English (the source), Bokmål under `/no/` (machine translations and pages a person has written or reviewed) and Nynorsk under `/nn/`, which is generated from the Bokmål pages at build time. The reasoning and the survey behind it are on the site at [/internal/nynorsk/](https://mishmash.no/internal/nynorsk/).
 
 ## How the Nynorsk pages are made
 

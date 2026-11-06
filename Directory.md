@@ -186,7 +186,7 @@ The enrich script scans all NVA results for the person, then keeps the 10 most r
 
 `other_projects` lists the ongoing NVA research projects the person takes part in, as listed on their [NVA research profile](https://nva.sikt.no/) (excluding MishMash). The sync asks NVA for the projects that have the person as a participant and keeps those with status ACTIVE. A project linked only through a co-authored result is not included.
 
-To add a person: copy `site/_directory/people/_template/`, set `slug`, `name`, and `urls.nva` or `urls.orcid`, then run enrich locally or wait for the nightly job.
+To add a person: copy `site/_directory/people/_template/`, set `slug`, `name` and `urls.orcid`, and `urls.nva` if the person has a profile, then run enrich locally or wait for the nightly job. Every member needs an ORCID; board and council members are exempt. `validate_directory.py` fails on a published member without one, except the people listed in `site/_data/orcid_pending.yml`, who lacked one on 6 November 2026 and are reported as warnings. That list only shrinks: remove a line when the ORCID arrives, and never add one.
 
 ```bash
 python3 scripts/enrich_directory_from_nva.py --discover-nva --discover-nva-loose --max-works 10
@@ -266,9 +266,9 @@ This matches each mailing list member to a person entry by normalised name, slug
 python3 scripts/validate_directory.py
 ```
 
-Errors (must fix before merge): missing required fields, slug and folder mismatch, references to entries that do not exist, broken reciprocity.
+Errors (must fix before merge): missing required fields, slug and folder mismatch, references to entries that do not exist, broken reciprocity, a published member without an ORCID who is not on `site/_data/orcid_pending.yml`, and a person on that list who has an ORCID.
 
-Warnings (informational): deprecated or non-standard roles, missing NVA/ORCID (external profiles that will not auto-sync), path-style slug lists, work package leaders missing the `Work Package Leader` role.
+Warnings (informational): deprecated or non-standard roles, a member on the pending list still without an ORCID, a board or council member or an unpublished entry with neither NVA nor ORCID, path-style slug lists, work package leaders missing the `Work Package Leader` role.
 
 Fix reciprocity automatically:
 
@@ -311,3 +311,4 @@ The published fields are professional only: name, position and department, insti
 - September 2026: the `facebook` field was dropped from the person template.
 - 25 September 2026: the people import from the form was run end to end, and the procedure recorded in `CONTENT_HANDOVER.yml`.
 - 6 November 2026: the counts were measured again, and the fixed count of work package leaders was taken out, since `work_packages.yml` is the record.
+- 6 November 2026: a missing ORCID became an error for a published member, with the members then lacking one listed in `site/_data/orcid_pending.yml`.
