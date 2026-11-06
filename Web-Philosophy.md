@@ -8,7 +8,7 @@ The second half matters as much as the first. A lab page that only demonstrates 
 
 What that looks like in practice:
 
-- The heritage page shows objects from four collections and then explains how an object arrives: the record is fetched in the reader's browser, the collection's own server delivers the file, the rights statement comes from the record rather than from us, and nothing is copied here. It also says plainly where this fails, which Norwegian collections allow it and which do not.
+- The heritage page shows objects from five sources and then explains how an object arrives: the record is fetched in the reader's browser, the collection's own server delivers the file, the rights statement comes from the record rather than from us, and nothing is copied here. It also says plainly where this fails, which Norwegian collections allow it and which do not.
 - The opening ceremony page runs a real recording through the centre's own analysis toolbox, then sets out what each way of sensing the room contributed and where each one failed, rather than reporting a number.
 - The Freesound page draws a waveform from measurements taken at build time, so a reader can see what a recording looks like before the page fetches it, and says why that choice was made.
 - The search and chat pages run a model in the reader's own browser and say what that costs and what it protects.
@@ -72,14 +72,14 @@ The reading levels, and how they map to tone, typical readers, and channels, are
 
 ## Transparent, experimental use of AI
 
-The site is actively developed *with* AI: drafting reading-level variants, writing code and automation, machine translation. This is deliberate and declared: machine translation is marked on the pages concerned, AI-assisted development is visible in the public commit history, and the [communication strategy](https://mishmash.no/internal/communication-strategy/) states the practice. Human editors review everything before publication and remain responsible for it. For a centre that studies creative uses of AI, building its own channel this way is itself an experiment to create, explore, and reflect on.
+The site is actively developed *with* AI: drafting reading-level variants, writing code and automation, machine translation. This is deliberate and declared: machine translation is marked on the pages concerned, AI-assisted development is visible in the public commit history, and the [communication strategy](https://mishmash.no/internal/communication-strategy/) states the practice. Human editors review everything before publication and remain responsible for it, with one marked exception: the generated Nynorsk pages are published unreviewed, as an experiment in what the tools do on their own (see [[Nynorsk]]). For a centre that studies creative uses of AI, building its own channel this way is itself an experiment to create, explore, and reflect on.
 
 ## An open, hackable site
 
 - Static site, plain text. Jekyll + Markdown + YAML in a public GitHub repository. No database and no CMS accounts: a pull request is the editorial interface, and the whole site can be rebuilt from source by anyone.
 - Student co-development. Students build alternative frontends (UI themes switched with `scripts/ui`) and backend automation (Python sync scripts); see [[Student Development]]. The production site is protected by CI checks, not by restricting who can try things.
 - Three languages. English is the default; key sections are mirrored in Bokmål under `/no/…`, in line with the Norwegian Language Act, and a Nynorsk version is generated from the Bokmål under `/nn/…`, marked as such on every page. See [[Nynorsk]].
-- Accessibility. Quality checks include HTML validation, pa11y accessibility scans, and browser tests of the states a scan cannot reach (open menus, unfolded abbreviations, focused links, the names on event pictures); a theme can declare WCAG AAA and is then measured against it. Adaptive content must remain accessible (keyboard-operable switcher and stretchtext, sensible no-JS fallbacks).
+- Accessibility. Quality checks include HTML validation, pa11y accessibility scans at WCAG 2.1 level AAA (the law asks for level AA), and browser tests of the states a scan cannot reach (open menus, unfolded abbreviations, focused links, the names on event pictures); a theme can declare WCAG AAA and is then measured against it. Adaptive content must remain accessible (keyboard-operable switcher and stretchtext, sensible no-JS fallbacks).
 
 ## Why GitHub, and not a CMS?
 
@@ -116,8 +116,8 @@ The honest trade-off: the entry barrier is higher than a CMS editing box. The mi
 | Chat interface over site content | Prototype live at [/chat/](https://mishmash.no/chat/), running in the browser | [[Site Features]] |
 | Semantic search on the reader's device | Experiment live at [/lab/semantic-search/](https://mishmash.no/lab/semantic-search/): the index is embedded at deploy, the query in the browser, nothing sent anywhere | [[Site Features]] |
 | Nynorsk mirror generated at build time | Live at `/nn/`, with a review path and the share measured on [/about/languages/](https://mishmash.no/about/languages/) | [[Nynorsk]] |
-| Heritage objects in place | Live at [/lab/heritage/](https://mishmash.no/lab/heritage/): the National Library, DigitaltMuseum, Europeana and KulturNav through their open APIs | [[Lab]] |
-| The site as open data | Live at [/data/](https://mishmash.no/data/): people, institutions, projects, results and events as JSON and CSV with their licences | [[Site Features]] |
+| Heritage objects in place | Live at [/lab/heritage/](https://mishmash.no/lab/heritage/): the National Library, DigitaltMuseum, Europeana, KulturNav and the shared authority register through their open APIs | [[Lab]] |
+| The site as open data | Live at [/data/](https://mishmash.no/data/): people, institutions, projects, results, events, the glossary and the term list as JSON and CSV with their licences, and the centre's facts | [[Site Features]] |
 | Provenance on generated images | Live: IPTC digital source type written at build and checked in CI | [[Scripts and Automation]] |
 | Sound from Freesound, convolved in the browser | Live at [/lab/sound-actions/](https://mishmash.no/lab/sound-actions/): waveforms drawn from build-time measurements, so nothing is fetched until a reader presses play | [[Lab]] |
 | A recording read by machine | Live at [/lab/opening-ceremony/](https://mishmash.no/lab/opening-ceremony/): the opening ceremony segmented by the centre's own toolbox, with what each channel contributed and where each failed | [[Lab]] |
