@@ -21,7 +21,7 @@ Full-text client-side search backed by a Jekyll-generated JSON index.
 ```json
 {
   "title": "...",
-  "url": "/events/2026-03-12-meshup07/",
+  "url": "/events/meshup07/",
   "date": "2026-03-12",
   "categories": ["MeshUp", "WP7"],
   "tags": ["Sports Media", "AI Production"],
