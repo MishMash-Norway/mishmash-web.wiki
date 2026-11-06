@@ -10,20 +10,22 @@ Editing the front page usually means editing the data behind one of those blocks
 
 ## FAQ
 
-`site/faq/index.md`, published at `/faq/`. Questions about the centre's name, emblem, funding, partners, and how to get involved.
+`site/faq/index.md`, published at `/faq/`, with the Bokmål version at `site/no/faq/index.md` (`/no/faq/`) and the Nynorsk one generated from it at `/nn/faq/`. Questions in seven groups: the centre, joining and taking part, computing power and AI tools, events, communication and content, the website, and more.
 
-Written by hand, using HTML `<details>` elements so each answer expands. To add a question, copy the pattern from a neighbouring entry, including the `id` attribute, which makes individual questions linkable.
+Written by hand, using HTML `<details>` elements so each answer expands. Add a question to the English and the Bokmål page in the same change, in the same place. To add a question, copy the pattern from a neighbouring entry, including the `id` attribute, which makes individual questions linkable.
 
 ## The about pages
 
 Written by hand, in English under `site/about/` and in Bokmål under `site/no/about/`, and listed on `/about/`. Both versions must be edited together; the Nynorsk edition is generated.
 
-- **Description** carries the argument of the centre: why, how, what, what it has undertaken, when and who. It uses reading levels, so a change usually has to be made at each level.
-- **Organisation** says how each body is composed and how often it meets; the subpages list the members.
-- **Open research** states how the centre publishes, shares data and releases code, and why it says open research rather than open science. Link here rather than restating the rules on another page.
-- **Research training** covers doctoral fellows, the micro courses at the symposia, students, and lifelong learning.
-- **Code of conduct** says what the centre expects of everyone taking part and how to raise a concern. It is revised with the members at the symposia, so expect it to change.
-- **Terms**, **glossary**, **languages** and the **AI colophon** are described in their own sections below.
+- Description carries the argument of the centre: why, how, what, what it has undertaken, when and who. It uses reading levels, so a change usually has to be made at each level.
+- Organisation says how each body is composed and how often it meets; the subpages list the members.
+- Open research states how the centre publishes, shares data and releases code, and why it says open research rather than open science. Link here rather than restating the rules on another page.
+- Research training covers doctoral fellows, the micro courses at the symposia, students, and lifelong learning.
+- Code of conduct says what the centre expects of everyone taking part and how to raise a concern. It is revised with the members at the symposia, so expect it to change.
+- Key facts (`/about/facts/`) is built from `site/_data/centre.yml` and `centre_funding.yml`, so a figure there is changed in the data, not on the page.
+- Terms of use (`/about/terms/`) is written by hand.
+- The languages page and the AI colophon have their own sections below; the glossary is described in [[Terminology]].
 
 Each work package page ends with a short sustainability section naming the UN Sustainable Development Goals its work serves, and pointing to the open research page.
 
@@ -41,7 +43,7 @@ The site's own pieces are not here: the bubbles, the daily artwork, the soundsca
 
 ## Lab
 
-`/lab/` collects the browser experiments, shown as cards: every page with the `lab` layout is listed with its authors, data note and AI note. Eight pieces live there: the [interactive bubbles](https://mishmash.no/lab/bubbles/), [today's generated artwork](https://mishmash.no/lab/daily-bubbles/), the [research soundscape](https://mishmash.no/lab/soundscape/), the [people network](https://mishmash.no/lab/people-network/), [heritage objects](https://mishmash.no/lab/heritage/), [semantic search](https://mishmash.no/lab/semantic-search/) [the opening ceremony as a machine heard it](https://mishmash.no/lab/opening-ceremony/) and [two sounds from Freesound convolved](https://mishmash.no/lab/sound-actions/). How to add one: [[Lab]].
+`/lab/` collects the browser experiments, shown as cards: every page with the `lab` layout is listed with its authors, data note and AI note. Ten pieces live there: the [interactive bubbles](https://mishmash.no/lab/bubbles/), [today's generated artwork](https://mishmash.no/lab/daily-bubbles/), the [research soundscape](https://mishmash.no/lab/soundscape/), the [people network](https://mishmash.no/lab/people-network/), [heritage objects](https://mishmash.no/lab/heritage/), [semantic search](https://mishmash.no/lab/semantic-search/), [the opening ceremony as a machine heard it](https://mishmash.no/lab/opening-ceremony/), [two sounds from Freesound convolved](https://mishmash.no/lab/sound-actions/), [the footprint of this website](https://mishmash.no/lab/footprint/) and the [term atlas](https://mishmash.no/lab/term-atlas/). How to add one: [[Lab]].
 
 ## Soundscape
 
@@ -87,7 +89,7 @@ The answers are written by a small model and can be wrong; the pages it names ar
 
 `site/_data/partner_news.yml` and `site/_data/partner_events.yml`, shown on the front page and at `/news/partner-news/`.
 
-Both files are kept by hand, or through the event issue form, which `scripts/issue_to_pr.py` turns into a record. The nightly workflow fills the title, description and picture of an event record from the partner's page with `scripts/fetch_partner_og_data.py`, and copies the picture, see below. Partner events are listed at `/events/partner-events/` in three groups: On now (started and not yet ended, such as an exhibition), Upcoming (not yet started) and Past (ended). An event without an `end_date` ends on the day it starts, so give a run of several days or weeks both `start_date` and `end_date`. The front page shows only events that have not yet started, so a long exhibition does not hold one of its places for months. See [[Scripts and Automation]].
+Both files are kept by hand, or through the event issue form, which `scripts/issue_to_pr.py` turns into a record. After adding a record, run `scripts/fetch_partner_og_data.py`, which fills its title, description and picture address from the partner's page, and copy the picture, see below. Partner events are listed at `/events/partner-events/` in three groups: On now (started and not yet ended, such as an exhibition), Upcoming (not yet started) and Past (ended). An event without an `end_date` ends on the day it starts, so give a run of several days or weeks both `start_date` and `end_date`. The front page shows only events that have not yet started, so a long exhibition does not hold one of its places for months. See [[Scripts and Automation]].
 
 The partner list itself is `site/_data/partners.yml`, grouped by category, rendered by `_includes/partner-list.html`. This one is maintained by hand, with `name_nb` and `url_nb` for the Norwegian front page.
 
@@ -134,7 +136,7 @@ Every page footer has a "Suggest a change" link that opens a GitHub issue form w
 
 ## Kiosk view
 
-`/kiosk/` is a full-screen page for a screen in a lobby: the next five events, the latest three news posts and a card with a QR code to the site, rotating every twelve seconds in large type. Open it in a browser in full-screen mode and leave it; it drops events that have ended and reloads itself once a day. It is kept out of the sitemap and search engines, and out of the accessibility scan in `.pa11yci.json`, since it is an experiment for information screens.
+`/kiosk/` is a full-screen page for a screen in a lobby: the next five events, the latest three news posts and a card with a QR code to the site, rotating every twelve seconds in large type. Open it in a browser in full-screen mode and leave it; it drops events that have ended and reloads itself once a day. It sets `sitemap: false` and carries a `noindex` tag, and it is left out of the accessibility scan in `.pa11yci.json`, since it is an experiment for information screens.
 
 ## Offline reading
 
@@ -158,7 +160,7 @@ Datasets and software are results like any other: they are registered in NVA und
 
 ## Open data
 
-`/data/` offers people, institutions, projects, results and events as JSON and CSV, built at every deployment by `scripts/build_open_data.py` from the directory, the results file and the events collection. Each file carries its licence and sources; people hold only the professional fields the privacy notice lists. The page declares the files as a schema.org DataCatalog, and `/llms.txt` points to them.
+`/data/` offers people, institutions, projects, results, events, the glossary (`terminology`) and the term list (`terms`) as JSON and CSV, and the centre's facts as `centre.json`, built at every deployment by `scripts/build_open_data.py` from the directory, the results file and the events collection. Each file carries its licence and sources; people hold only the professional fields the privacy notice lists. The page declares the files as a schema.org DataCatalog, and `/llms.txt` points to them.
 
 ## Languages
 
@@ -166,7 +168,7 @@ Three versions: English, Bokmål under `/no/` and Nynorsk under `/nn/`, the last
 
 ## Legal and information pages
 
-`/privacy/`, `/accessibility/` and their Norwegian counterparts. Hand-edited. The accessibility page describes what the site does, how it is checked and its known limitations; keep it in step with `.pa11yci.json` and with what the Pa11y scan actually reports.
+`/privacy/`, `/accessibility/` and their Norwegian counterparts. Hand-edited. The accessibility page describes what the site does, how it is checked and its known limitations. It states the legal baseline, WCAG 2.1 level AA, and the level the checks hold the site to, AAA for contrast; keep it in step with `.pa11yci.json` and with what the Pa11y scan actually reports.
 
 ## Breadcrumbs and abbreviations
 
@@ -176,7 +178,7 @@ The "about this page" panel lists the abbreviations that occur on the page with 
 
 ## Partner pictures
 
-The partner news and partner events listings show a small copy of the picture each partner's page names, made once by `scripts/build_partner_thumbnails.py` as a 240 px square WebP in `site/assets/images/partner-thumbs/` and served from this site (issue #73). Each record in `partner_events.yml` and `partner_news.yml` carries `thumb`, `thumb_source` and `thumb_fetched`. The nightly directory workflow runs the step, so a new record gets its copy overnight; after adding records by hand, run `python3 scripts/fetch_partner_og_data.py` and then the thumbnail script. A picture that cannot be copied leaves the record as it was, and the listing falls back to the partner's address for that one.
+The partner news and partner events listings show a small copy of the picture each partner's page names, made once by `scripts/build_partner_thumbnails.py` as a 240 px square WebP in `site/assets/images/partner-thumbs/` and served from this site (issue #73). Each record in `partner_events.yml` and `partner_news.yml` carries `thumb`, `thumb_source` and `thumb_fetched`. After adding records by hand, run `python3 scripts/fetch_partner_og_data.py` and then the thumbnail script, and commit the new thumbnail with the records; the nightly directory workflow runs the thumbnail step too, so a record left without a copy gets one overnight. A picture that cannot be copied leaves the record as it was, and the listing falls back to the partner's address for that one.
 
 ## Related
 
@@ -191,3 +193,4 @@ The partner news and partner events listings show a small copy of the picture ea
 - The member blogs page that gathered all members' posts was removed; its address redirects.
 - 25 September 2026: the Zenodo sync was removed, and results come from NVA only.
 - 26 September 2026: partner pictures are copied to this site (issue #73); the partner events page went from 17.2 MB to 0.7 MB.
+- 6 November 2026: the FAQ in Bokmål, the footprint and term atlas in the lab, the full set of open data files, the accessibility levels; the partner picture steps are run by hand, not by the nightly workflow.
