@@ -14,7 +14,7 @@ Two separate things run on every change, and they behave differently.
 
 `Deploy Jekyll site to Pages` builds and publishes the site. If this one fails, nothing is published and mishmash.no keeps showing the previous version. The live site is safe; your change simply is not on it.
 
-`Web Quality Checks` runs ten jobs on the result: directory data (with the dash, Liquid, terminology and event picture checks, the script tests and the image provenance check), the build, internal links, HTML validity, accessibility, the Ask MishMash retrieval score, and, without blocking, external links, the student themes, visual regression and Lighthouse. This one is a report, not a gate. When you commit directly to `main`, a failure here does not stop publication. The site goes live with the problem, and the red cross is telling you to go and fix it.
+`Web Quality Checks` runs eleven jobs on the result: directory data (with the dash, Liquid, terminology, event picture and event time checks, the script tests and the image provenance check), the build, internal links, HTML validity, accessibility, the menus, abbreviations and contrast, the Ask MishMash retrieval score, and, without blocking, external links, the student themes, visual regression and Lighthouse. This one is a report, not a gate. When you commit directly to `main`, a failure here does not stop publication. The site goes live with the problem, and the red cross is telling you to go and fix it.
 
 That asymmetry is the main reason to use [[Branches and Pull Requests]] for anything larger than a sentence. On a pull request, the checks run before the change reaches the live site.
 
@@ -53,7 +53,11 @@ Raw HTML in a page is malformed, most often a tag that was opened and not closed
 
 ### Accessibility scan failed
 
-Usually a missing image description or insufficient colour contrast. See [[Adding Images]] for alternative text. The log names the page, the rule and the element. The scan runs two engines (axe-core and HTML CodeSniffer) on the pages listed in `.pa11yci.json`, and a single error fails it: the site is required to meet WCAG 2.1 level AA, so the threshold is not something to raise. If a new kind of page is added, add one example of it to the list. The kiosk page at `/kiosk/` is left out on purpose: it is an experiment for information screens.
+Usually a missing image description or insufficient colour contrast. See [[Adding Images]] for alternative text. The log names the page, the rule and the element. The scan runs two engines (axe-core and HTML CodeSniffer) on the pages listed in `.pa11yci.json`, and a single error fails it. The scan runs at WCAG 2.1 level AAA, where text needs a contrast of 7:1, above the level AA the law requires, as the [accessibility statement](https://mishmash.no/accessibility/) says; the threshold is not something to raise. If a new kind of page is added, add one example of it to the list. The kiosk page at `/kiosk/` is left out on purpose: it is an experiment for information screens.
+
+### Menus, abbreviations and contrast failed
+
+The job opens the menus, unfolds the abbreviations and measures the text colours in states a page scan cannot reach: the focused skip link, an open menu, a search result. A contrast failure names the selector, the two colours and the ratio, which has to reach 7:1, or 4.5:1 for large text. Use the colour tokens in `brand.css` rather than a new grey; see [[Visual Identity and Theming]].
 
 ## Undoing a change
 
@@ -127,3 +131,4 @@ Open an issue in [the repository](https://github.com/MishMash-Norway/mishmash-we
 
 - An institution-page condition of this form once required a summary before it showed the website or Wikipedia links, so institutions without a description lost their links. That is the case behind the Liquid example above.
 - 26 September 2026: the list of jobs caught up with the workflow, and the kiosk exemption was noted.
+- 6 November 2026: the menus, abbreviations and contrast job joined the list, and the accessibility scan was described at level AAA.
