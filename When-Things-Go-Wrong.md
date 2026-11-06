@@ -59,6 +59,8 @@ Usually a missing image description or insufficient colour contrast. See [[Addin
 
 The job opens the menus, unfolds the abbreviations and measures the text colours in states a page scan cannot reach: the focused skip link, an open menu, a search result. A contrast failure names the selector, the two colours and the ratio, which has to reach 7:1, or 4.5:1 for large text. Use the colour tokens in `brand.css` rather than a new grey; see [[Visual Identity and Theming]].
 
+The same job measures the main site with `measure_aaa.mjs`: a paragraph wider than 80 characters, or a link or control outside running text smaller than 24 by 24 pixels, fails it. The log lists each one with its size and page. A new layout that sets its own width or a small button is the usual cause; the rules at the end of `custom.css` show the pattern.
+
 ## Undoing a change
 
 ### Undo one commit

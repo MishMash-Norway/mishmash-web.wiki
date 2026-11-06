@@ -39,7 +39,7 @@ Named "Web Quality Checks". Eleven jobs, seven of them blocking:
 | Validate HTML (Nu) | Yes | Nu HTML checker over `_site` |
 | Accessibility scan (Pa11y) | Yes | pa11y-ci with the axe-core and HTML CodeSniffer engines against the pages listed in `.pa11yci.json`, in all three languages, at the `WCAG2AAA` standard; any error fails |
 | External link audit (non-blocking) | No | htmlproofer against external links, with an ignore list |
-| Student themes (non-blocking) | No | Builds the theme previews, scans each theme's front and about pages for accessibility, reports how far the main site is from AAA (`measure_aaa.mjs`), requires AAA of a theme that declares `wcag_target: AAA`, and compares the front pages with `tests/visual/baselines/theme-*.png` |
+| Student themes (non-blocking) | No | Builds the theme previews, scans each theme's front and about pages for accessibility, requires AAA of a theme that declares `wcag_target: AAA`, and compares the front pages with `tests/visual/baselines/theme-*.png` |
 | Menus, abbreviations and contrast | Yes | `tests/visual/menus.spec.js` dismisses the header menus with Escape and with a press elsewhere, `abbreviations.spec.js` unfolds an abbreviation once in the page's language, and `check_contrast.mjs` measures the colours in the states a page scan cannot reach at 7:1, its default level AAA |
 | Ask MishMash finds the right pages | Yes | Rebuilds the knowledge base and scores the retrieval with `eval_chat_retrieval.mjs --min 0.9` |
 | Visual regression (non-blocking) | No | Playwright screenshots of seven stable pages compared with `tests/visual/baselines`; report and diffs kept as an artifact |

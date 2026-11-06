@@ -119,7 +119,7 @@ Events and partner events are otherwise written by hand; see [[Adding Events]].
 | `check_event_offsets.py` | Every event's `date` and `end_date` carry Oslo's UTC offset for that day, +01:00 outside summer time. Blocking in CI |
 | `check_event_jsonld.py` | Every built event page describes itself as a schema.org Event with a name, start date and location, not as the BlogPosting jekyll-seo-tag writes for a dated page. Runs after the build; blocking in CI |
 | `check_contrast.mjs` | Measure the text colours in the states a page scan cannot reach: the focused skip link, an open menu, a search result. Measures at level AAA, 7:1, by default; `--level AA` measures at the legal baseline, 4.5:1 (`--base`, `--site`, `--list`). Blocking in CI |
-| `measure_aaa.mjs` | How far a site is from WCAG AAA: contrast at 7:1, targets under 44 pixels, lines over 80 characters (`--prefix`, `--fail`). A report for the main site, blocking for a theme that declares AAA |
+| `measure_aaa.mjs` | How far a site is from WCAG AAA: contrast at 7:1, targets under 44 pixels, lines over 80 characters (`--prefix`, `--fail`, `--target-min 24`). Blocking for the main site on contrast, line length and targets under 24 pixels, with targets under 44 reported; blocking on all of AAA for a theme that declares it |
 | `check_liquid_conditions.py` | Report a condition that mixes `and` with `or`, which Liquid reads from the right and does not mean what it looks like, and a `where_exp` filter written with a boolean. Blocking in CI. See [[When Things Go Wrong]] |
 | `nva_result_types.py`, `nva_publication_contributors.py` | Shared NVA parsing helpers |
 | `measure_languages.py` | Count the words per language in the page sources → `site/_data/language_share.yml`, shown on `/about/languages/` |

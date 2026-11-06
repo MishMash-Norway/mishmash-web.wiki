@@ -94,7 +94,7 @@ or written on the page. All four run in the workflow and all four block: the
 event check in the directory job, the other three in the job named Menus,
 abbreviations and contrast.
 
-`check_contrast.mjs` measures at level AAA by default, 7:1 for text and 4.5:1 for large text; `--level AA` measures at the legal baseline, 4.5:1 and 3:1. To see how far the site is from AAA on the criteria beyond contrast, `node scripts/measure_aaa.mjs` reports contrast at 7:1, targets under 44 pixels and lines over 80 characters. On the main site it reports and does not block, and the figures and what they mean are on issue #76. A theme whose `_config.yml` declares `wcag_target: AAA` is measured with `--fail` in the theme job, so a theme that claims AAA has to reach it.
+`check_contrast.mjs` measures at level AAA by default, 7:1 for text and 4.5:1 for large text; `--level AA` measures at the legal baseline, 4.5:1 and 3:1. To see how far the site is from AAA on the criteria beyond contrast, `node scripts/measure_aaa.mjs` reports contrast at 7:1, targets under 44 pixels and lines over 80 characters. On the main site CI runs it with `--fail --target-min 24` in the Menus, abbreviations and contrast job: contrast at 7:1, lines of running text at most 80 characters (a `max-width: 80ch` in `custom.css`) and targets outside running text at least 24 by 24 pixels block, while targets under the 44 pixels of AAA are reported only. Issue #76 holds the figures. A theme whose `_config.yml` declares `wcag_target: AAA` is measured with `--fail` in the theme job, so a theme that claims AAA has to reach it.
 
 ## After changing the look
 

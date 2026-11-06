@@ -41,7 +41,7 @@ On the pull request page, the checks appear at the bottom and take a few minutes
 | Check links in generated HTML | Yes | No internal links point at missing pages |
 | Validate HTML (Nu) | Yes | The generated HTML is well formed |
 | Accessibility scan (Pa11y) | Yes | Contrast at WCAG AAA (7:1), image descriptions, keyboard access |
-| Menus, abbreviations and contrast | Yes | The open menus and the unfolded abbreviations behave, and text in states a page scan cannot reach reaches 7:1 |
+| Menus, abbreviations and contrast | Yes | The open menus and the unfolded abbreviations behave, text in states a page scan cannot reach reaches 7:1, lines stay within 80 characters and targets reach 24 pixels |
 | Ask MishMash finds the right pages | Yes | The chat's retrieval scores at least 0.9 on the question set |
 | External link audit (non-blocking) | No | Links to other websites still resolve |
 | Student themes (non-blocking) | No | The themes build, and their front pages are scanned and screenshotted |
