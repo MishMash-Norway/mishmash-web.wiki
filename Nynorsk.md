@@ -67,7 +67,7 @@ Språkrådet's [evaluation of Bokmål to Nynorsk tools](https://sprakradet.no/wp
 
 ## Where things stand
 
-No page has been reviewed yet, so `site/nn/` does not exist; it is created with the first reviewed page. The deploy workflow runs the generator without `--check-glossary` and `--check-terms`; the checks run in the build job of the quality checks. Of the 40 terms in `terms.yml`, 29 were found in Termportalen; the other 11 wait for a person.
+No page has been reviewed yet, so `site/nn/` does not exist; it is created with the first reviewed page. The deploy workflow runs the generator without `--check-glossary` and `--check-terms`; the checks run in the build job of the quality checks. Of the 40 terms in `terms.yml` (counted on 6 November 2026), 28 come from Termportalen, 19 from UHR's termbase and 9 from the termbase for artificial intelligence, one was decided by the centre, and the other 11 wait for a person.
 
 ## Related
 
