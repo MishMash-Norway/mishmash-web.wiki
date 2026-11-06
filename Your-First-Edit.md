@@ -54,6 +54,8 @@ For this first edit, leave the frontmatter alone. Everything below the closing `
 
 Find a sentence below the frontmatter and improve it. Fix a typo, or reword something clumsy. Keep it to one sentence.
 
+Most English pages have a Bokmål counterpart under `site/no/`, such as `site/no/faq/index.md` for the FAQ. If your sentence says something the Bokmål page says too, make the same change there; the two are kept in step by hand, and the Nynorsk page follows the Bokmål one by itself.
+
 Two things to leave alone for now:
 
 - Anything in curly braces, like `{% include events_wp_pages.html wp="WP1" %}`. Those are instructions to the website builder, and deleting one removes a chunk of the page.

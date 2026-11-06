@@ -36,11 +36,12 @@ On the pull request page, the checks appear at the bottom and take a few minutes
 
 | Check | Blocking | What it looks at |
 | --- | --- | --- |
-| Validate directory data | Yes | People, institutions and projects are consistent; also dashes, Liquid conditions, terminology, event picture descriptions and the script unit tests |
-| Build static site | Yes | The site builds at all |
+| Validate directory data | Yes | People, institutions and projects are consistent; also image provenance, dashes, Liquid conditions, terminology, event picture descriptions, event time offsets and the script unit tests |
+| Build static site | Yes | The Nynorsk mirror holds to the glossary and the term list, the site builds at all, and every event page describes itself as a schema.org Event |
 | Check links in generated HTML | Yes | No internal links point at missing pages |
 | Validate HTML (Nu) | Yes | The generated HTML is well formed |
-| Accessibility scan (Pa11y) | Yes | Contrast, image descriptions, keyboard access |
+| Accessibility scan (Pa11y) | Yes | Contrast at WCAG AAA (7:1), image descriptions, keyboard access |
+| Menus, abbreviations and contrast | Yes | The open menus and the unfolded abbreviations behave, and text in states a page scan cannot reach reaches 7:1 |
 | Ask MishMash finds the right pages | Yes | The chat's retrieval scores at least 0.9 on the question set |
 | External link audit (non-blocking) | No | Links to other websites still resolve |
 | Student themes (non-blocking) | No | The themes build, and their front pages are scanned and screenshotted |
