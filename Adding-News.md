@@ -92,7 +92,7 @@ The first hundred words go into the search index, so put the substance early.
 
 ## Norwegian
 
-News posts are currently published in English only. If you write one in Norwegian, add `lang: nb` to the frontmatter so the page is marked correctly for screen readers and search engines.
+News posts are published in English only. If you write one in Norwegian, add `lang: nb` to the frontmatter so the page is marked correctly for screen readers and search engines.
 
 ## Related
 

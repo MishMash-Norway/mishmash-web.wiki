@@ -81,6 +81,8 @@ Tags are research topics: `Machine Listening`, `AI Ethics`, `Sports Media`. They
 
 Never put `WP3` in `tags`. Never put a research topic in `categories`.
 
+A MeshUp has `MeshUp` and its work package in `categories`. A speaker portrait goes in `site/assets/images/portraits/` at 600 by 600 pixels.
+
 ## The slug and the address
 
 By default the filename without its date becomes the address: `2026-11-05-machine-listening.md` gives `/events/machine-listening/`.
@@ -108,7 +110,7 @@ permalink: /events/kristiania2027/programme/
 
 Without `subpage: true` the sub-page is treated as an event of its own. Without `permalink` it is published at `/events/programme/` instead of under the event. Sub-pages are still indexed by site search.
 
-PDFs and images do **not** go in the event folder. Jekyll would publish them at the root of the site, not next to the event. Put them in one folder per event under `site/assets/events/`, for example `site/assets/events/kristiansand2026/`, and link to them with an absolute path such as `/assets/events/kristiansand2026/book-of-abstracts.pdf`.
+PDFs and images do not go in the event folder. Jekyll would publish them at the root of the site, not next to the event. Put them in one folder per event under `site/assets/events/`, for example `site/assets/events/kristiania2027/`, and link to them with an absolute path such as `/assets/events/kristiania2027/ar-k27-mishmash-cfp.pdf`.
 
 Videos, and any file larger than about 10 MB, should not be committed to the repository at all. Embed videos from Vimeo or YouTube, as other pages on the site do, and link to institutional storage for large documents.
 
@@ -131,7 +133,7 @@ The calendar entry and the Google Calendar link both come from `layout: event`. 
 
 ## Partner events
 
-Events run by partner institutions rather than by MishMash are handled differently. They are records in `site/_data/partner_events.yml`, shown in a separate list at `/events/partner-events/`. A record is added by hand or through the event issue form, which `scripts/issue_to_pr.py` turns into an entry. The nightly workflow then fills the title, description and picture from the partner's page with `scripts/fetch_partner_og_data.py`, and `scripts/build_partner_thumbnails.py` keeps a small copy of the picture on this site. Do not add partner events as event files. See [[Scripts and Automation]].
+Events run by partner institutions rather than by MishMash are handled differently. They are records in `site/_data/partner_events.yml`, shown in a separate list at `/events/partner-events/`. A record is added by hand or through the event issue form, which `scripts/issue_to_pr.py` turns into an entry. After adding one, run `python3 scripts/fetch_partner_og_data.py`, which fills the title, description and picture address from the partner's page, then `python3 scripts/build_partner_thumbnails.py`, which keeps a small copy of the picture on this site, and commit the new thumbnail with the record. The nightly workflow runs the thumbnail step again for any record that lacks one. Do not add partner events as event files. See [[Scripts and Automation]].
 
 Events also go out as a feed at `/events/feed.xml`.
 
