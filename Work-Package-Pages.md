@@ -28,7 +28,7 @@ Content is written in Markdown below. Three includes pull in directory and event
 {% include events_wp_pages.html wp="WP1" %}
 ```
 
-The members list contains every published person whose `wps` field contains the label, plus everyone taking part in a seed-funding project tagged with it. The three WP leaders (from `site/_data/work_packages.yml`) are written by hand at the top of the page and skipped by the include. If someone is missing from a WP page, add the label to `wps` in their directory entry. See [[Directory]].
+The members list contains every published person whose `wps` field contains the label, plus everyone taking part in a seed-funding project tagged with it. The WP leaders (from `site/_data/work_packages.yml`) are written by hand at the top of the page and skipped by the include. If someone is missing from a WP page, add the label to `wps` in their directory entry. See [[Directory]].
 
 ## Internal WP pages
 
