@@ -7,11 +7,13 @@ Jekyll is configured with `source: site` in the root `_config.yml`. The repo is 
 ```
 mishmash-web/
 ├── _config.yml              # Jekyll config (points source at site/)
+├── AGENTS.md                # brief for coding agents; CLAUDE.md points to it
 ├── Gemfile                  # Ruby dependencies
 ├── package.json             # Node tooling: visual regression, embeddings
 ├── .github/workflows/       # CI, deploy, nightly sync
+├── .github/copilot-instructions.md  # points Copilot to AGENTS.md
 ├── .github/ISSUE_TEMPLATE/  # Forms for corrections, news, events, MeshUps
-├── config/                  # Local credentials, tag_merge_map.yml
+├── config/                  # Local credentials (ignored), tag_merge_map.yml
 ├── plans/                   # Internal plans, git-ignored, not published
 ├── scripts/                 # Python and Node automation, the ui theme switcher
 ├── tests/visual/            # Playwright screenshots and their baselines
@@ -39,7 +41,7 @@ mishmash-web/
     ├── lab/                 # browser experiments (soundscape, network, …)
     ├── news/                # news index, partner news, in the media
     ├── nn/                  # reviewed Nynorsk pages, created with the first one (generated ones are nn-auto/)
-    ├── no/                  # Norwegian pages, Bokmål
+    ├── no/                  # Norwegian pages, Bokmål; board meeting documents only here
     ├── people/              # redirect to the who section of the description
     ├── privacy/             # privacy statement
     ├── results/             # results list and research pulse
@@ -59,7 +61,7 @@ mishmash-web/
 
 Folders built at deploy and ignored by git: `site/nn-auto/` (the generated Nynorsk mirror), `site/data/*.json` and `*.csv` (open data), the `*.avif` variants under `assets/images/news`, `events` and `illustrations`, and `site/_data/translations_nn.yml`, `language_share.yml` and `nynorsk_status.yml`. The listing thumbnails in `site/assets/images/thumbs/` and the partner pictures in `partner-thumbs/` are generated too, but committed by the nightly workflow, so that a build does not depend on fetching them.
 
-Beside `site/` at the repository root: `themes/` (alternative looks), `scripts/`, `tests/visual/` (the Playwright specs `visual`, `themes`, `menus` and `abbreviations` with `playwright.config.js`), `tests/chat/` (the retrieval question set), `tests/nb-media-access.mjs`, `config/` (credentials, ignored), `BRAND.md`, `CONTENT_HANDOVER.yml` (the brief for agents), `.pa11yci.json` and `.lighthouserc.json`. Small data the browser reads, such as `tag-clusters.json` and `opening-ceremony-segments.json`, lives in `site/assets/data/`.
+Beside `site/` at the repository root: `themes/` (alternative looks), `scripts/`, `tests/visual/` (the Playwright specs `visual`, `themes`, `menus` and `abbreviations` with `playwright.config.js`), `tests/chat/` (the retrieval question set), `tests/nb-media-access.mjs`, `config/` (credentials, ignored; `tag_merge_map.yml` and `README.md` are tracked), `BRAND.md`, `AGENTS.md` (the brief for coding agents, read by Copilot through `.github/copilot-instructions.md` and by Claude Code through `CLAUDE.md`), `CONTENT_HANDOVER.yml` (the content types, routing, runbooks and checks behind it), `CONTRIBUTING.md`, `.pa11yci.json`, `.pa11yci.themes.json` and `.lighthouserc.json`. Small data the browser reads, such as `tag-clusters.json` and `opening-ceremony-segments.json`, lives in `site/assets/data/`.
 
 
 Build output goes to `_site/` at the repo root (gitignored).
@@ -85,7 +87,7 @@ Plugins:
 - `jekyll-remote-theme`: the Cayman base theme
 - `jekyll-feed`: RSS and Atom feeds for news and events
 - `jekyll-redirect-from`: supports `redirect_from` in frontmatter
-- `jekyll-sitemap`: generates `sitemap.xml`, with internal pages excluded
+- `jekyll-sitemap`: generates `sitemap.xml`, without the internal pages and any page that sets `sitemap: false`
 - `jekyll-seo-tag`: page metadata for search engines and link previews
 
 The `defaults` block sets layouts per directory collection, so person, institution and project entries need no `layout` field of their own. It also marks everything under `no/` as an automatic translation, and keeps internal pages out of the sitemap.
@@ -154,7 +156,7 @@ Around forty reusable snippets. The ones you are most likely to meet:
 | `audiences.yml` | Reading levels for adaptive content |
 | `mishmash_results.yml` | MishMash publications from NVA (nightly sync) |
 | `result_type_normalize.yml`, `result_type_order.yml` | Result type handling |
-| `partner_events.yml`, `partner_news.yml` | Fetched from partner sites |
+| `partner_events.yml`, `partner_news.yml` | Partner events and news, added by hand or through the issue forms; titles, descriptions and pictures filled from the partners' pages |
 | `partners.yml` | The partner list, maintained by hand |
 | `work_packages.yml` | Work package metadata and leader membership |
 | `tag_groups.yml`, `tag_list.yml`, `tag_clustering.yml` | Research tag grouping |
@@ -162,6 +164,10 @@ Around forty reusable snippets. The ones you are most likely to meet:
 | `wikidata_institutions.yml` | Institution facts pulled from Wikidata |
 | `gallery.yml` | Curated gallery entries |
 | `ui_themes.yml` | Alternative UI themes listed at `/ui/`, including `bubbles`, the earlier look |
+| `centre.yml` | Canonical facts about the centre, for `/about/facts/` and `data/centre.json` |
+| `centre_funding.yml` | The centre's grant, generated nightly from the Research Council's project database |
+| `career_stages.yml` | Career stages for the Role filter on the search page |
+| `terms.yml` | The everyday term list from Termportalen. See [[Terminology]] |
 | `abbreviations.yml` | Abbreviations with their expansion in three languages. See [[Site Features]] |
 | `compute_access.yml` | Computing access per institution, for `/internal/compute/` |
 | `freesound.yml` | The Freesound sounds the lab uses |
@@ -188,6 +194,7 @@ Around forty reusable snippets. The ones you are most likely to meet:
 | `gallery.css`, `soundscape.css`, `pulse.css` | Gallery, soundscape and research pulse |
 | `chat.css` | The chat prototype |
 | `ui-gallery.css` | The student theme gallery at `/ui/` |
+| `bubbles.css`, `compute.css`, `footprint.css`, `freesound-morph.css`, `kiosk.css`, `opening-segments.css`, `term-atlas.css` | Styles of single features and lab pages |
 
 Styling belongs in these files. Layouts use classes, not inline styles. Colours and fonts come from the `--mm-*` tokens in `brand.css`, never hard-coded values. Logo files are in `site/assets/images/logo/`.
 
@@ -220,3 +227,4 @@ Three versions: English (the source), Bokmål under `/no/`, written by hand, and
 
 - 13 September 2026: the main look became the MishMash visual identity; the earlier look is kept as the `bubbles` theme.
 - 26 September 2026: the tree and the tables caught up with the repository (people redirect, root files, the includes and data files added in September).
+- 6 November 2026: `AGENTS.md`, the Copilot instructions, `.pa11yci.themes.json`, four data files and the feature stylesheets were added to the tree and the tables.
