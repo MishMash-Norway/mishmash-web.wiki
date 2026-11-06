@@ -56,7 +56,7 @@ Location: `site/internal/index.md`
 
 The top-level internal page (`/internal/`) uses `layout: page`, so it is public, and links to the internal material: the work package pages, the funding and acknowledgment pages, the communication and channel strategies, the MeshUp run-of-show, computing access, the kiosk, the QR code generator and the surveys. Only the work package pages and the funding page use `layout: internal`.
 
-Internal pages, in both languages, are disallowed in `robots.txt` and excluded from the sitemap, and stripped out of the student theme previews at `/ui/`.
+Internal pages, in both languages, are disallowed in `robots.txt` and excluded from the sitemap. The English ones under `/internal/` are also stripped out of the student theme previews at `/ui/`; the Bokmål ones under `/no/internal/` are not.
 
 ## Board and council meetings
 

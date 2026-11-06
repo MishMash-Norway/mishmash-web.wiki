@@ -1,12 +1,12 @@
 Python scripts live in `scripts/`. Install dependencies:
 
 ```bash
-python3 -m venv venv
-source venv/bin/activate
+python3 -m venv .venv
+source .venv/bin/activate
 pip install -r scripts/requirements.txt
 ```
 
-Paths default to `site/` (see `scripts/repo_paths.py`). Full details: [scripts/README.md](https://github.com/MishMash-Norway/mishmash-web/blob/main/scripts/README.md) in the repo.
+Run the scripts from that environment, never from the system Python with packages installed globally. Paths default to `site/` (see `scripts/repo_paths.py`). Full details: [scripts/README.md](https://github.com/MishMash-Norway/mishmash-web/blob/main/scripts/README.md) in the repo.
 
 ## Directory and data sync
 
@@ -15,7 +15,7 @@ Paths default to `site/` (see `scripts/repo_paths.py`). Full details: [scripts/R
 | `enrich_directory_from_nva.py` | Refresh people from NVA/ORCID (affiliation, tags, bio, publications, portrait, other projects). NVA is authoritative; ORCID only for people without an NVA profile. Guest/visiting affiliations are ignored (see [[Directory]]). Also discovers missing `urls.nva` (`--discover-nva`) |
 | `sync_results_from_nva.py` | Sync MishMash publications to `site/_data/mishmash_results.yml` |
 | `discover_orcid_public_search.py` | Fill remaining missing `urls.orcid` via the public ORCID search API, only when institution history matches |
-| `assign_wps_from_mailing_lists.py` | Tag people with `wps` (WP1-WP7) from sympa mailing list dumps |
+| `assign_wps_from_mailing_lists.py` | Tag people with `wps` (WP1–WP7) from Sympa mailing list dumps |
 | `validate_directory.py` | Validate directory entries, roles, and bidirectional cross-links |
 | `sync_directory_reciprocity.py` | Fix reciprocity in directory cross-links; normalise path-style slug lists |
 | `merge_tags.py` | Merge similar tags using `config/tag_merge_map.yml` |
@@ -28,6 +28,7 @@ Paths default to `site/` (see `scripts/repo_paths.py`). Full details: [scripts/R
 | `import_people_from_xlsx.py` (+ `import_people_xlsx_common.py`) | Import people from the participation-form and directory-form XLSX exports: consent filter, URLs, work packages, position, department, institution (resolved via institution aliases), tags. `--dry-run` first. See [[Directory]] |
 | `fetch_nettskjema_export.py` | Download a form's Excel report through the Nettskjema API (participation form 625226 or directory update form 635360) into `temp/`, optionally running the people import; needs an API client, see `config/README.md` |
 | `institution_short_names.py` | Derive institution short names |
+| `wikidata_centre_statements.py` | Write the QuickStatements batch that creates the centre's Wikidata item from `site/_data/centre.yml` and the directory (`--out`); a person pastes it into QuickStatements, and nothing is sent from the script |
 | `directory_io.py`, `repo_paths.py` | Shared helpers: import these rather than reimplementing paths |
 
 ### Nightly CI
@@ -38,13 +39,15 @@ Paths default to `site/` (see `scripts/repo_paths.py`). Full details: [scripts/R
 2. `sync_results_from_nva.py`, then `enrich_results_from_openalex.py` (open-access status; non-blocking)
 3. `sync_research_catalogue.py`, then `fetch_member_feeds.py`
 4. `sync_wikidata.py`
-5. `sync_directory_reciprocity.py`
-6. `merge_tags.py`
-7. `generate_daily_bubbles.py`
-8. `image_provenance.py --mark`
-9. `build_thumbnails.py`, then `build_partner_thumbnails.py`
-10. `validate_directory.py`
-11. Commit changes under `site/_directory/`, `site/_data/`, `site/_events/` and the portrait, thumbnail, partner-thumbnail, daily-bubble and exposition image folders; the job refuses to push anything outside those paths
+5. `fetch_centre_funding.py` (non-blocking)
+6. `sync_directory_reciprocity.py`
+7. `merge_tags.py`
+8. `generate_daily_bubbles.py`
+9. `image_provenance.py --mark`
+10. `build_thumbnails.py`, then `build_partner_thumbnails.py`
+11. `validate_directory.py`
+12. Commit changes under `site/_directory/`, `site/_data/`, `site/_events/` and the portrait, thumbnail, partner-thumbnail, daily-bubble and exposition image folders; the job refuses to push anything outside those paths
+13. Start the deploy with `gh workflow run pages.yml`, since a push with the workflow's own token starts no other workflow
 
 NVA credentials: `config/README.md`. Never commit credential files. GitHub Actions uses the repository secrets `NVA_CLIENT_ID` and `NVA_CLIENT_SECRET`.
 
@@ -61,7 +64,7 @@ NVA credentials: `config/README.md`. Never commit credential files. GitHub Actio
 | Script | Purpose |
 | --- | --- |
 | `import_meshups_from_xlsx.py` | MeshUp schedule spreadsheet → `site/_events/` (preview by default, `--write` to apply) |
-| `fetch_partner_og_data.py` | Fill `og_title`/`og_description`/`og_image` for hand-entered `site/_data/partner_events.yml` entries |
+| `fetch_partner_og_data.py` | Fill `og_title`/`og_description`/`og_image` for hand-entered `site/_data/partner_events.yml` entries. Run by hand after adding a record, before `build_partner_thumbnails.py` |
 | `build_opening_transcript.py` | Build the opening ceremony transcript pages from the caption files, as unpublished drafts (`published: false`) |
 | `sympa_additions_from_form.py` | List the form respondents to add to the mailing lists (`--xlsx`, `--since`, `--open` to open each list's add page with its block on the clipboard). Everyone who submits the form is listed; the directory question only decides what is shown on the website |
 | `nva_project_managers.py` | Show which work package leaders are missing as local managers of the NVA project and write the payload (`--write` sends it; the site's token is read-only, so the change is made in the NVA interface) |
@@ -115,7 +118,7 @@ Events and partner events are otherwise written by hand; see [[Adding Events]].
 | `fetch_centre_funding.py` | Fetches the amount granted, the programme and the years from the Research Council's project database into `site/_data/centre_funding.yml`, which the facts page and the front page's structured data read. Runs nightly |
 | `check_event_offsets.py` | Every event's `date` and `end_date` carry Oslo's UTC offset for that day, +01:00 outside summer time. Blocking in CI |
 | `check_event_jsonld.py` | Every built event page describes itself as a schema.org Event with a name, start date and location, not as the BlogPosting jekyll-seo-tag writes for a dated page. Runs after the build; blocking in CI |
-| `check_contrast.mjs` | Measure the text colours in the states a page scan cannot reach: the focused skip link, an open menu, a search result (`--level AA` or `AAA`, `--base`). Blocking in CI |
+| `check_contrast.mjs` | Measure the text colours in the states a page scan cannot reach: the focused skip link, an open menu, a search result. Measures at level AAA, 7:1, by default; `--level AA` measures at the legal baseline, 4.5:1 (`--base`, `--site`, `--list`). Blocking in CI |
 | `measure_aaa.mjs` | How far a site is from WCAG AAA: contrast at 7:1, targets under 44 pixels, lines over 80 characters (`--prefix`, `--fail`). A report for the main site, blocking for a theme that declares AAA |
 | `check_liquid_conditions.py` | Report a condition that mixes `and` with `or`, which Liquid reads from the right and does not mean what it looks like, and a `where_exp` filter written with a boolean. Blocking in CI. See [[When Things Go Wrong]] |
 | `nva_result_types.py`, `nva_publication_contributors.py` | Shared NVA parsing helpers |
@@ -125,6 +128,7 @@ Events and partner events are otherwise written by hand; see [[Adding Events]].
 | `build_open_data.py` | Build the JSON and CSV files at `/data/` from the directory, results and events |
 | `build_embeddings.mjs` | Embed the search index for the on-device semantic search (Node, not Python) |
 | `build_nynorsk.py` | Generate the Nynorsk mirror from the Bokmål pages. See [[Nynorsk]] |
+| `compare_nynorsk_reviews.py` | Compare agent reviews of the generated Nynorsk with each other and with a person's corrected page, as recall and precision per threshold, agent and category (issue #78); reads `temp/nynorsk-review/` |
 | `fetch_terms_termportalen.py` | Fill `terms.yml` from Termportalen (UHR's termbase, the AI termbase). See [[Terminology]] |
 | `issue_to_pr.py` | Turn an accepted issue-form submission into a branch and a pull request |
 
@@ -179,6 +183,8 @@ python3 scripts/test_fetch_member_feeds.py
 python3 scripts/test_institution_matching.py
 python3 scripts/test_nva_guest_affiliations.py
 python3 scripts/test_translations.py
+python3 scripts/test_career_stages.py
+python3 scripts/test_wikidata_centre_statements.py
 python3 scripts/test_nva_api_auth.py   # requires NVA credentials
 ```
 
@@ -214,9 +220,12 @@ Details of each are in the tables above and in [[Nynorsk]], [[Lab]] and [[Deploy
 | Script | Purpose |
 | --- | --- |
 | `sync_freesound.py` | Collect the facts about a set of Freesound sounds without an API key, into `site/_data/freesound.yml`. It also decodes each preview once with ffmpeg and stores 128 peaks and a duration, so `/lab/sound-actions/` can draw a waveform from numbers it already holds and Freesound learns nothing about a reader who only looks |
+| `build_term_atlas.py` | Read Termportalen's termbase for artificial intelligence and `site/_data/terms.yml` into `site/lab/term-atlas/terms.json` for `/lab/term-atlas/`: the terms in three languages, the definitions, the links between them, how far Bokmål and Nynorsk part, and what Apertium makes of each term. One request a second, as in `fetch_terms_termportalen.py` |
 | `build_opening_analysis.py` | Take what `/lab/opening-ceremony/` needs from the avsegmenter output, which lives outside this repository because the recording and its caches are several gigabytes. Reduces every measured track to one point per ten seconds on a shared time axis, writes the three strips at one common height, and leaves a curve that never moves out of the plots rather than drawing a straight line where a reader expects a measurement. `--report` prints what the curves say per part, which is where the page's numbers come from |
 
 ## Reports that change nothing
+
+`sync_courses_from_dbh.py` proposes candidate courses for the course directory from DBH's open table of courses at the partner institutions, matched by keyword, and writes them to `temp/` for review (issue #77); it changes nothing on the site.
 
 `report_wikidata_diff.py` and `report_openalex.py` only read. Both take `--out file.md` and write Markdown; their findings are in the comments on issues #45 and #49.
 
@@ -230,3 +239,4 @@ Images the site generates are listed in `site/_data/generated_images.yml` with t
 
 - September 2026: the first Wikidata and OpenAlex difference reports were posted on issues #45 and #49, and the National Library check on issue #74 found no recording marked out of copyright.
 - 26 September 2026: the tables caught up with the scripts added in September (terminology, event pictures, contrast, AAA, partner pictures, the transcript, the mailing list helper).
+- 6 November 2026: the term atlas, the Nynorsk review comparison, the DBH course candidates and the Wikidata batch for the centre were added to the tables, with the grant step and the deploy dispatch in the nightly list and `check_contrast.mjs` at level AAA by default.
