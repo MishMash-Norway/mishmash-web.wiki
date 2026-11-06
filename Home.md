@@ -53,6 +53,7 @@ Reference
 - [[Page Metadata]]: the "About the page" footer block
 - [[Adaptive Content]]: reading levels and stretchtext
 - [[Nynorsk]]: the third language version and how to review it
+- [[Terminology]]: the glossary and the term list, in three languages
 - [[Lab]]: browser experiments and heritage objects
 - [[Search]]: the search index and interface
 - [[Deployment]]: what runs when, and where it publishes
@@ -95,7 +96,7 @@ ls -p site/_directory/projects | grep -c /
 ls site/_events/*.md | wc -l
 ```
 
-Measured on 26 September 2026: 226 people, 63 institutions, 39 projects and 47 events.
+Measured on 6 November 2026: 251 people, 65 institutions, 39 projects and 50 events.
 
 ## Languages
 
@@ -107,9 +108,10 @@ Measured on 26 September 2026: 226 people, 63 institutions, 39 projects and 47 e
 
 ## Automation in one paragraph
 
-Merging to `main` publishes the site. Every night at 05:00 UTC a workflow refreshes people and publications from the national research archive and ORCID, resolves Wikidata identifiers, repairs cross-links, normalises tags, fetches Research Catalogue expositions and members' own posts, looks up open-access status, regenerates the bubble artwork, builds listing and partner thumbnails, marks provenance on generated images, validates the directory, and commits whatever changed. Directory validation and a set of quality checks also run on every pull request. See [[Deployment]].
+Merging to `main` publishes the site. Every night at 05:00 UTC a workflow refreshes people and publications from the national research archive and ORCID, resolves Wikidata identifiers, repairs cross-links, normalises tags, fetches Research Catalogue expositions and members' own posts, looks up open-access status, fetches the centre's grant from the Research Council's project database, regenerates the bubble artwork, builds listing and partner thumbnails, marks provenance on generated images, validates the directory, commits whatever changed and starts the deploy itself. Directory validation and a set of quality checks also run on every pull request. See [[Deployment]].
 
 ## How this page has developed
 
 - August 2026: the directory held about 170 people, 40 institutions and 38 projects, and the site about 45 events.
 - 26 September 2026: the counts became a measurement, the news layout and the nynorsk mirror were corrected, and the nightly list caught up with the workflow.
+- 6 November 2026: the counts were measured again, Terminology joined the page list, and the nightly paragraph gained the grant lookup and the deploy it starts.

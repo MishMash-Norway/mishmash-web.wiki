@@ -24,6 +24,10 @@ Suggestions appear in grey as you type. Press `Tab` to accept, `Esc` to dismiss.
 
 Chat opens with `Ctrl+Alt+I`, or `Cmd+Alt+I` on a Mac. This is the more useful one for writing content.
 
+## The brief Copilot reads
+
+The repository has a brief for coding agents, [AGENTS.md](https://github.com/MishMash-Norway/mishmash-web/blob/main/AGENTS.md): how to work, the language rules, the writing rules, the files never to edit by hand and the checks to run. Copilot reads it through [`.github/copilot-instructions.md`](https://github.com/MishMash-Norway/mishmash-web/blob/main/.github/copilot-instructions.md), and Claude Code through `CLAUDE.md`; for Codex or another agent, point it at the file. The detail behind it, the content types, the routing and the runbooks, is in [CONTENT_HANDOVER.yml](https://github.com/MishMash-Norway/mishmash-web/blob/main/CONTENT_HANDOVER.yml).
+
 ## Prompts that work well here
 
 Copilot is much better when it can see what you are working on. Open the relevant file first, and mention the file by name in the chat.
@@ -36,9 +40,9 @@ Getting the timezone offset and the categories right is exactly the sort of thin
 
 ### Norwegian translation
 
-> Translate `site/about/index.md` into Norwegian bokmål for `site/no/about/index.md`. Keep the frontmatter structure, set `lang: nb`, keep all links and Liquid tags unchanged.
+> Translate `site/about/index.md` into Norwegian bokmål for `site/no/about/index.md`. Keep the frontmatter structure, set `lang: nb`, keep all links and Liquid tags unchanged. Write KI, not AI, and use conservative bokmål.
 
-The site publishes machine-translated Norwegian pages and marks them as such. A human must read the result before it goes live.
+The Bokmål pages are written by hand, so a person reads and corrects the draft before it goes live. The Nynorsk pages are generated from the Bokmål ones at every build and marked as automatic translations; see [[Nynorsk]].
 
 ### Understanding what you are looking at
 
@@ -64,7 +68,7 @@ It invents plausible-looking frontmatter fields that this site does not use. Che
 
 It invents links. A URL to a person or project that Copilot supplies may not exist. The link checker in CI catches internal ones; external ones are only audited, not blocked.
 
-It does not know our conventions unless you tell it. Slugs rather than paths in directory cross-links, work packages in `categories` rather than `tags`, headings starting at `##`, plain prose without inline bold. Name the rule in the prompt, or fix the output.
+It does not know every convention, even with the brief. Slugs rather than paths in directory cross-links, work packages in `categories` rather than `tags`, headings starting at `##`, plain prose without inline bold. Name the rule in the prompt, or fix the output.
 
 It invents facts about MishMash. Anything about people, funding, partners or research content has to come from you or from an authoritative source, never from the model.
 

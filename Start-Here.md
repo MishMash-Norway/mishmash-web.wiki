@@ -61,6 +61,8 @@ Everyone working on this website should sign up.
 
 You do not need to wait for approval to continue. Everything up to [[Editing in VS Code]] works without it. Copilot enters the picture in [[Using GitHub Copilot]], which is where you will want it.
 
+If you work with an AI agent, Copilot or another, the repository has a brief written for it, [AGENTS.md](https://github.com/MishMash-Norway/mishmash-web/blob/main/AGENTS.md). Copilot and Claude Code read it by themselves; [[Using GitHub Copilot]] has the detail.
+
 ## Step 4: make your first edit
 
 That is the setup finished. Go to [[Your First Edit]] and change something on the live website.
