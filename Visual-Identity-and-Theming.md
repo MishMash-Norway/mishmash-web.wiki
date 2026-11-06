@@ -1,4 +1,4 @@
-The website uses the MishMash visual identity: a stacked MISH/MASH wordmark, four pastel surface colours with a matched wordmark colour for each, and a condensed bold typeface. This page says where the identity lives in the repository, how to use it when you add or change something, and how the site's whole look can be swapped.
+The website uses the MishMash visual identity: a stacked MISH/MASH wordmark, four pastel surface colours with a matched wordmark colour for each, and a condensed bold typeface. This page says where the identity lives in the repository, how to use it when you add or change something, and how to swap the site's whole look.
 
 The identity is shown on the internal page [mishmash.no/internal/brand/](https://mishmash.no/internal/brand/) (Norwegian: [/no/internal/brand/](https://mishmash.no/no/internal/brand/)), with the rules and the logo files for download. The reference for developers and automated tools is [`BRAND.md`](https://github.com/MishMash-Norway/mishmash-web/blob/main/BRAND.md) in the repository.
 
@@ -30,7 +30,7 @@ The identity is shown on the internal page [mishmash.no/internal/brand/](https:/
 
 ## Themes and previews
 
-Alternative looks live in `themes/<name>/` and are published as live previews at `mishmash.no/ui/<name>/`, listed at [mishmash.no/ui/](https://mishmash.no/ui/). A theme shadows files in `site/` at build time and never affects the main site by itself. How to build one: [[Student Development]] and `themes/README.md`.
+Alternative looks live in `themes/<name>/` and are published as live previews at `mishmash.no/ui/<name>/`, listed at [mishmash.no/ui/](https://mishmash.no/ui/). A theme shadows files in `site/` at build time and never affects the main site by itself. [[Student Development]] and `themes/README.md` explain how to build one.
 
 The earlier bubbles look is kept as the `bubbles` theme: [mishmash.no/ui/bubbles/](https://mishmash.no/ui/bubbles/).
 

@@ -1,4 +1,4 @@
-Day-to-day maintenance runbook for mishmash.no. This page assumes you work locally and know the stack.
+This page is the day-to-day maintenance runbook for mishmash.no. It assumes you work locally and know the stack.
 
 If you are new, start at [[Start Here]] instead. For getting the site running on your own machine, see [[Running the Site Locally]].
 
@@ -85,7 +85,7 @@ Pa11y runs at the `WCAG2AAA` standard, in `.pa11yci.json` and `.pa11yci.themes.j
 
 Pa11y loads a page and looks at what arrives, so it never sees the skip link,
 which exists only while focused, an unopened menu, or a search result drawn
-after a query. The last four commands measure exactly those states.
+after a query. The last four commands measure those states.
 `check_contrast.mjs` opens each state in a browser and measures the colours it
 paints, `menus.spec.js` drives the header menus with a keyboard and a pointer,
 `abbreviations.spec.js` unfolds an abbreviation, and `check_event_alt.py` holds

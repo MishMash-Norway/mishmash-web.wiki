@@ -19,7 +19,7 @@ Tags describe research topics on person profiles, projects, and events. They pow
 2. Manual editing: events, projects, and fields NVA does not overwrite
 3. Tag merge script: normalises variants site-wide
 
-> Note: When a person has `urls.nva`, the nightly sync overwrites `tags` and `search_keywords`. The nightly CI runs `merge_tags.py` automatically after each NVA sync. Add new mappings to `config/tag_merge_map.yml` when `--report` finds unmapped duplicates.
+> When a person has `urls.nva`, the nightly sync overwrites `tags` and `search_keywords`. The nightly CI runs `merge_tags.py` after each NVA sync. Add new mappings to `config/tag_merge_map.yml` when `--report` finds unmapped duplicates.
 
 ## Tag merge system
 

@@ -149,8 +149,6 @@ permalink: /institutions/university-of-oslo/
 
 An institution page carries four pointers beside its website: Wikipedia, Wikidata, ROR and, for a Norwegian body, Enhetsregisteret. `python3 scripts/sync_institution_registers.py` fills the last three from Wikidata, which already records the Norwegian organisation number as property P2333 for most of them, along with the country.
 
-Two things to know before running it.
-
 Searching Enhetsregisteret by name does not work. It returned an unrelated company registered that year for one centre, and a chamber choir for a festival. The script never matches on name; it takes the number from Wikidata and then checks that the register's own website agrees with the directory's.
 
 Wikidata records the number of a legal entity. A research centre inside a university or a foundation is not one, so the number recorded against it may be its parent's. Two entries here are in that position, and the check flags them instead of filing a centre under its owner. Anything the script cannot confirm is printed for a person rather than written.
@@ -165,7 +163,7 @@ Overwritten when `urls.nva` is set:
 - `urls.institutional_website`, `urls.nva`, `urls.orcid`
 - `image` (portrait download)
 
-Guest and visiting affiliations (NVA role labels containing *guest*, *gjest*, or *visiting*) are courtesy affiliations, not real ones. The script filters them out before choosing the primary affiliation and the institution list, and it removes stale guest data written by earlier imports: the guest entry in `nva_affiliations`, the guest institution from `institutions` (and from `institution`), the guest `position`/`department` when no real position replaces them, and the person from the guest institution's `people` list (otherwise `sync_directory_reciprocity.py` would copy the institution straight back). A person whose only NVA affiliation is a guest role therefore ends up with an empty `position` and `institution`; add the real employer by hand if it is known, NVA will not overwrite it. Tests: `scripts/test_nva_guest_affiliations.py`.
+Guest and visiting affiliations (NVA role labels containing *guest*, *gjest*, or *visiting*) are courtesy affiliations, not real ones. The script filters them out before choosing the primary affiliation and the institution list, and it removes stale guest data written by earlier imports: the guest entry in `nva_affiliations`, the guest institution from `institutions` (and from `institution`), the guest `position`/`department` when no real position replaces them, and the person from the guest institution's `people` list (otherwise `sync_directory_reciprocity.py` would copy the institution back). A person whose only NVA affiliation is a guest role therefore ends up with an empty `position` and `institution`; add the real employer by hand if it is known, NVA will not overwrite it. Tests: `scripts/test_nva_guest_affiliations.py`.
 
 Preserved for manual curation:
 - `name`, `title`, `slug`
@@ -231,7 +229,7 @@ python3 scripts/sympa_additions_from_form.py --since <date of the previous impor
 python3 scripts/sympa_additions_from_form.py --since <date of the previous import> --open
 ```
 
-Three things the scripts cannot decide for you. A row submitted with a first name only gets its full name from the institution's staff page before it is published, and the folder, slug, permalink, name and title are renamed to match. Every institution you create needs a place in `site/_data/compute_access.yml`, a Norwegian one under `institutions` with a category and a foreign one under `excluded`, or `test_compute_access.py` fails the quality workflow. And `git diff` on `site/_directory/people` is read before the commit: names and identifiers on existing entries must not have changed. Then build the site, run htmlproofer, and commit `site/_directory` and `site/_data/compute_access.yml` in one commit that says how many people came in and what was created.
+The scripts leave three things to you. A row submitted with a first name only gets its full name from the institution's staff page before it is published, and the folder, slug, permalink, name and title are renamed to match. Every institution you create needs a place in `site/_data/compute_access.yml`, a Norwegian one under `institutions` with a category and a foreign one under `excluded`, or `test_compute_access.py` fails the quality workflow. And `git diff` on `site/_directory/people` is read before the commit: names and identifiers on existing entries must not have changed. Then build the site, run htmlproofer, and commit `site/_directory` and `site/_data/compute_access.yml` in one commit that says how many people came in and what was created.
 
 Rules the importer enforces:
 
@@ -251,7 +249,7 @@ Full script-by-script field ownership: [scripts/README.md](https://github.com/Mi
 
 The `wps` field on a person entry (e.g. `wps: [WP1, WP3]`) records which work packages someone belongs to. This is separate from the `Work Package Leader` role and from `work_packages.yml`, which only track the leaders.
 
-MishMash's WP1–WP7 Sympa mailing lists are the closest thing to a source of truth for general WP membership. Export each list from Sympa as `wp{N}@mishmash.no.txt` (one `email<TAB>Name` per line) into a folder such as `temp/` (gitignored), then run:
+MishMash's WP1–WP7 Sympa mailing lists are the best available record of general WP membership. Export each list from Sympa as `wp{N}@mishmash.no.txt` (one `email<TAB>Name` per line) into a folder such as `temp/` (gitignored), then run:
 
 ```bash
 python3 scripts/assign_wps_from_mailing_lists.py --dumps-dir temp --dry-run

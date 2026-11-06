@@ -1,6 +1,6 @@
 An event is a Markdown file in `site/_events/`. It becomes a page at `/events/{slug}/`, appears in the events list and on the front page, and is added to the site's calendar feed automatically.
 
-Events have more settings than news posts, mostly because of dates and times. Work from the template and you will not have to think about it.
+Events have more settings than news posts, mostly for dates and times; the template below covers them.
 
 If you have not made an edit before, do [[Your First Edit]] first.
 
@@ -50,7 +50,7 @@ Almost every broken event comes from one of these.
 
 The timezone offset is not optional. Write `date: 2026-11-05 14:00:00 +01:00`, not `date: 2026-11-05`. Use `+01:00` for Oslo in winter and `+02:00` for summer time, which runs from late March to late October. Without the offset the calendar entry is wrong for everyone who subscribes to it, and with the summer offset on a winter date the page shows the event an hour early. CI checks every event's offset against its date with `scripts/check_event_offsets.py`.
 
-Work packages go in `categories`, never in `tags`. Write `categories: [MeshUp, WP3]`. A work package listed in `tags` will not show up on the work package page, which is usually the whole point of labelling it.
+Work packages go in `categories`, never in `tags`. Write `categories: [MeshUp, WP3]`. A work package listed in `tags` does not show up on the work package page.
 
 The title needs double quotes if it contains a colon. `title: "MeshUp: machine listening"` is fine. Without the quotes, YAML reads everything after the colon as a separate setting and the build fails.
 
@@ -116,7 +116,7 @@ Videos, and any file larger than about 10 MB, should not be committed to the rep
 
 ## Future events publish immediately
 
-The site is configured with `future: true`, so an event dated next year appears the moment you commit it. There is no scheduling step and no separate publish action.
+The site is configured with `future: true`, so an event dated next year appears as soon as you commit it. There is no scheduling step and no separate publish action.
 
 This also means a typo in the year hides your event at the bottom of the list, or puts it in the past. Check the date.
 

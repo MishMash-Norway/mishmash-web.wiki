@@ -4,21 +4,21 @@ The site belongs to the MishMash Centre for AI and Creativity, a Norwegian resea
 
 ## Where to start
 
-New to GitHub, and want to change something on the website. Read [[Start Here]], then [[Your First Edit]]. Together they take about half an hour, and at the end of them you will have changed the live site. No software to install, no command line, no prior knowledge assumed.
+If you are new to GitHub and want to change something on the website, read [[Start Here]], then [[Your First Edit]]. Together they take about half an hour and end with a change to the live site. They need no software, no command line and no prior knowledge.
 
-Comfortable editing in the browser, and want to add content. Go to [[Adding News]], [[Adding Events]] or [[Adding Images]]. Each begins with a template you can copy.
+If you edit in the browser and want to add content, go to [[Adding News]], [[Adding Events]] or [[Adding Images]]. Each begins with a template you can copy.
 
-Editing often, and want better tools. [[Editing in VS Code]] moves you onto your own machine, [[Using GitHub Copilot]] adds AI assistance free through GitHub Education, and [[Running the Site Locally]] lets you see the site as you write it.
+If you edit often and want better tools, [[Editing in VS Code]] moves you onto your own machine, [[Using GitHub Copilot]] adds AI assistance free through GitHub Education, and [[Running the Site Locally]] lets you see the site as you write it.
 
-Using AI to help edit the site. Point the agent (Copilot, Codex, Claude or another) at the repository's [AGENTS.md](https://github.com/MishMash-Norway/mishmash-web/blob/main/AGENTS.md); Copilot and Claude Code read it by themselves through `.github/copilot-instructions.md` and `CLAUDE.md`. See also [CONTENT_HANDOVER.yml](https://github.com/MishMash-Norway/mishmash-web/blob/main/CONTENT_HANDOVER.yml) for machine-readable content rules, source paths, automation warnings, validation commands, and writing style. It includes guidance for news, events, MeshUps, partner content, and directory people.
+If you use AI to help edit the site, point the agent (Copilot, Codex, Claude or another) at the repository's [AGENTS.md](https://github.com/MishMash-Norway/mishmash-web/blob/main/AGENTS.md); Copilot and Claude Code read it by themselves through `.github/copilot-instructions.md` and `CLAUDE.md`. See also [CONTENT_HANDOVER.yml](https://github.com/MishMash-Norway/mishmash-web/blob/main/CONTENT_HANDOVER.yml) for machine-readable content rules, source paths, automation warnings, validation commands and writing style, with guidance for news, events, MeshUps, partner content and directory people.
 
-Building or maintaining the site. The reference section covers the architecture, the directory, the automation and the deployment pipeline. [[Nynorsk]] explains the third language version, and [[Lab]] how to publish a browser experiment.
+If you build or maintain the site, the reference section covers the architecture, the directory, the automation and the deployment pipeline. [[Nynorsk]] explains the third language version, and [[Lab]] how to publish a browser experiment.
 
-Wondering why any of this is set up as it is. [[Web Philosophy]] is the argument for a plain-text site in a public repository rather than a content management system.
+For why the site is set up as it is, [[Web Philosophy]] gives the argument for a plain-text site in a public repository rather than a content management system.
 
 ## Everyone should do this
 
-Sign up for [GitHub Education](https://github.com/education). It is free for academic staff and students, and it includes GitHub Copilot. Step 3 of [[Start Here]] has the detail.
+Sign up for [GitHub Education](https://github.com/education). It is free for academic staff and students, and it includes GitHub Copilot. Step 3 of [[Start Here]] has the details.
 
 ## All pages
 

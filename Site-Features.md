@@ -1,18 +1,18 @@
-Beyond pages, news, events and the directory, the site carries a number of distinct features. They are listed here so you know they exist, who maintains them, and whether you can safely edit them.
+This page lists the site's features beyond pages, news, events and the directory: what exists, who maintains it, and whether you can safely edit it.
 
 Most are generated from data files or from the nightly sync rather than written by hand.
 
 ## Front page
 
-`site/index.md` and `site/no/index.md`. Assembled almost entirely from includes: upcoming events, recent news, partner news, partner events, and the partner list.
+`site/index.md` and `site/no/index.md`. The page is assembled almost entirely from includes: upcoming events, recent news, partner news, partner events, and the partner list.
 
 Editing the front page usually means editing the data behind one of those blocks, not the page itself.
 
 ## FAQ
 
-`site/faq/index.md`, published at `/faq/`, with the Bokmål version at `site/no/faq/index.md` (`/no/faq/`) and the Nynorsk one generated from it at `/nn/faq/`. Questions in seven groups: the centre, joining and taking part, computing power and AI tools, events, communication and content, the website, and more.
+`site/faq/index.md`, published at `/faq/`, with the Bokmål version at `site/no/faq/index.md` (`/no/faq/`) and the Nynorsk one generated from it at `/nn/faq/`. The questions are in seven groups: the centre, joining and taking part, computing power and AI tools, events, communication and content, the website, and more.
 
-Written by hand, using HTML `<details>` elements so each answer expands. Add a question to the English and the Bokmål page in the same change, in the same place. To add a question, copy the pattern from a neighbouring entry, including the `id` attribute, which makes individual questions linkable.
+The FAQ is written by hand, using HTML `<details>` elements so each answer expands. Add a question to the English and the Bokmål page in the same change, in the same place. To add a question, copy the pattern from a neighbouring entry, including the `id` attribute, which makes individual questions linkable.
 
 ## The about pages
 
@@ -49,7 +49,7 @@ The site's own pieces are not here: the bubbles, the daily artwork, the soundsca
 
 `/lab/soundscape/`, rendered by `_includes/soundscape.html` with `assets/css/soundscape.css`.
 
-The centre's publication stream as sound. Every result in the national research archive becomes a note played in chronological order: the result type sets the timbre, the number of contributors builds the chord, and the institution picks the pitch. Because the data is synced nightly, the piece changes from day to day.
+The page plays the centre's publication stream as sound. Every result in the national research archive becomes a note played in chronological order: the result type sets the timbre, the number of contributors builds the chord, and the institution picks the pitch. Because the data is synced nightly, the piece changes from day to day.
 
 Sound only starts when the visitor presses play.
 
@@ -57,13 +57,13 @@ Sound only starts when the visitor presses play.
 
 `/results/pulse/` and `/no/results/pulse/`, rendered by `_includes/research-pulse.html` with `assets/css/pulse.css`.
 
-Visualisations of centre activity drawn from the nightly research results sync and from the event calendar. Requires JavaScript; without it, visitors are pointed at the plain results list.
+The page shows visualisations of centre activity drawn from the nightly research results sync and from the event calendar. It requires JavaScript; without it, visitors are pointed at the plain results list.
 
 ## People network
 
 `/lab/people-network/`, an interactive graph of researchers connected by shared institutions, research tags, or work packages.
 
-Filters for board, council, members and work package leaders. Tag display groups come from `site/_data/tag_groups.yml`. See [[Directory]] and [[Tags and Keywords]].
+The graph has filters for board, council, members and work package leaders. Tag display groups come from `site/_data/tag_groups.yml`. See [[Directory]] and [[Tags and Keywords]].
 
 ## Institution map
 
@@ -91,21 +91,21 @@ The answers are written by a small model and can be wrong; the pages it names ar
 
 Both files are kept by hand, or through the event issue form, which `scripts/issue_to_pr.py` turns into a record. After adding a record, run `scripts/fetch_partner_og_data.py`, which fills its title, description and picture address from the partner's page, and copy the picture, see below. Partner events are listed at `/events/partner-events/` in three groups: On now (started and not yet ended, such as an exhibition), Upcoming (not yet started) and Past (ended). An event without an `end_date` ends on the day it starts, so give a run of several days or weeks both `start_date` and `end_date`. The front page shows only events that have not yet started, so a long exhibition does not hold one of its places for months. See [[Scripts and Automation]].
 
-The partner list itself is `site/_data/partners.yml`, grouped by category, rendered by `_includes/partner-list.html`. This one is maintained by hand, with `name_nb` and `url_nb` for the Norwegian front page.
+The partner list itself is `site/_data/partners.yml`, grouped by category, rendered by `_includes/partner-list.html`. It is maintained by hand, with `name_nb` and `url_nb` for the Norwegian front page.
 
 ## AI colophon
 
-`/about/ai-colophon/`. An account of where AI has been involved in building the site, generated from the Git history by `scripts/generate_ai_colophon_stats.py` into `site/_data/ai_colophon.yml`, and rendered with `_includes/ai-colophon-commits.html`.
+`/about/ai-colophon/` is an account of where AI has been involved in building the site, generated from the Git history by `scripts/generate_ai_colophon_stats.py` into `site/_data/ai_colophon.yml`, and rendered with `_includes/ai-colophon-commits.html`.
 
 The daily bubble artwork shown there is generated by `scripts/generate_daily_bubbles.py` during the nightly sync.
 
-See [[Page Metadata]] for the per-page half of the same idea.
+See [[Page Metadata]] for the per-page declaration.
 
 ## Results and result types
 
 `/results/`, from `site/_data/mishmash_results.yml`, synced nightly.
 
-Rendering result types consistently across archives takes a small system of its own: `site/_data/result_type_normalize.yml` and `result_type_order.yml`, plus the `nva-*` includes that normalise, order, resolve and render each card. Do not hand-edit the results data. See [[Directory]] and [[Scripts and Automation]].
+Result types are rendered consistently across archives by `site/_data/result_type_normalize.yml` and `result_type_order.yml`, plus the `nva-*` includes that normalise, order, resolve and render each card. Do not hand-edit the results data. See [[Directory]] and [[Scripts and Automation]].
 
 A result that carries a DOI also says whether a reader without a subscription can open it. The status comes from OpenAlex and the licence from Crossref, collected nightly into `site/_data/results_openalex.yml`; a card with a free version shows a mark, the Creative Commons licence where there is one, and a link to that version.
 
@@ -164,11 +164,11 @@ Datasets and software are results like any other: they are registered in NVA und
 
 ## Languages
 
-Three versions: English, Bokmål under `/no/` and Nynorsk under `/nn/`, the last generated at build time. The switch in the header is driven by `site/_data/languages.yml`; `/about/languages/` explains the versions and shows the measured share of each language. See [[Nynorsk]].
+The site has three versions: English, Bokmål under `/no/` and Nynorsk under `/nn/`, the last generated at build time. The switch in the header is driven by `site/_data/languages.yml`; `/about/languages/` explains the versions and shows the measured share of each language. See [[Nynorsk]].
 
 ## Legal and information pages
 
-`/privacy/`, `/accessibility/` and their Norwegian counterparts. Hand-edited. The accessibility page describes what the site does, how it is checked and its known limitations. It states the legal baseline, WCAG 2.1 level AA, and the level the checks hold the site to, AAA for contrast; keep it in step with `.pa11yci.json` and with what the Pa11y scan actually reports.
+`/privacy/`, `/accessibility/` and their Norwegian counterparts are edited by hand. The accessibility page describes what the site does, how it is checked and its known limitations. It states the legal baseline, WCAG 2.1 level AA, and the level the checks hold the site to, AAA for contrast; keep it in step with `.pa11yci.json` and with what the Pa11y scan reports.
 
 ## Breadcrumbs and abbreviations
 
@@ -193,4 +193,4 @@ The partner news and partner events listings show a small copy of the picture ea
 - The member blogs page that gathered all members' posts was removed; its address redirects.
 - 25 September 2026: the Zenodo sync was removed, and results come from NVA only.
 - 26 September 2026: partner pictures are copied to this site (issue #73); the partner events page went from 17.2 MB to 0.7 MB.
-- 6 November 2026: the FAQ in Bokmål, the footprint and term atlas in the lab, the full set of open data files, the accessibility levels; the partner picture steps are run by hand, not by the nightly workflow.
+- 6 November 2026: the FAQ in Bokmål, the footprint and term atlas in the lab, the full set of open data files, the accessibility levels; fetching a partner page's title, description and picture is run by hand, and only the thumbnail step runs nightly.

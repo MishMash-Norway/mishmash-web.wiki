@@ -2,15 +2,15 @@ Most pages on mishmash.no carry an "About the page" block in the footer: when it
 
 It is rendered by `site/_includes/page-about.html` from `site/_data/page_about_defaults.yml` and an optional `page_about` block in the page's own frontmatter.
 
-The block exists because the site is meant to be honest about its own provenance. See [[Web Philosophy]].
+The block exists so that the site states its own provenance; see [[Web Philosophy]].
 
 ## You usually do not need to do anything
 
-Sensible defaults apply to every page, so a page with no `page_about` block still gets a complete footer.
+Defaults apply to every page, so a page with no `page_about` block still gets a complete footer.
 
-The last-edited date and author come from the Git history. `scripts/generate_page_git_meta.py` runs during deployment, walks the history of every content file, and writes `site/_data/page_git_meta.yml`. Committing your change is what updates the page; there is no date to maintain by hand.
+The last-edited date and author come from the Git history. `scripts/generate_page_git_meta.py` runs during deployment, walks the history of every content file, and writes `site/_data/page_git_meta.yml`. Committing your change updates the page; there is no date to maintain by hand.
 
-The licence defaults to CC BY 4.0, the privacy classification defaults to green, and the link back to the source file on GitHub is constructed automatically.
+The licence defaults to CC BY 4.0, the privacy classification defaults to green, and the link back to the source file on GitHub is built automatically.
 
 Add a `page_about` block only when something about your page differs from those defaults, most often because AI was involved, or because the page is a translation.
 
@@ -57,7 +57,7 @@ The levels follow the University of Oslo's data classification, and `page_about_
 | `yellow` | Restricted. Internal working material |
 | `red` | Confidential |
 
-Anything above green does not belong on the public site at all. The internal work package pages exist for restricted material; see [[Work Package Pages]].
+Anything above green does not belong on the public site. The internal work package pages exist for restricted material; see [[Work Package Pages]].
 
 ## Data sources
 
@@ -77,9 +77,9 @@ page_about:
 
 `agent` is the tool you used, such as Copilot or Cursor. `model_name` and `model_version` identify the model behind it. Quote the version, since values like `4.6` are otherwise read as numbers.
 
-Declare it when AI drafted the page, translated it, or generated the reading-level variants. Do not bother for a completed sentence or a reformatted table.
+Declare it when AI drafted the page, translated it, or generated the reading-level variants. It is not needed for a completed sentence or a reformatted table.
 
-[[Using GitHub Copilot]] covers the practice around this. The [AI colophon](https://mishmash.no/about/ai-colophon/) aggregates the picture across the whole site, generated from the Git history by `scripts/generate_ai_colophon_stats.py`.
+[[Using GitHub Copilot]] covers the practice around this. The [AI colophon](https://mishmash.no/about/ai-colophon/) summarises AI assistance across the site, generated from the Git history by `scripts/generate_ai_colophon_stats.py`.
 
 ## Translation
 
@@ -97,7 +97,7 @@ page_about:
 page_about: false
 ```
 
-or `hide_page_about: true`. Either replaces the full block with the short site footer. Used for pages where the metadata makes no sense, such as the front page.
+or `hide_page_about: true`. Either replaces the full block with the short site footer. Use it on pages where the metadata does not apply, such as the front page.
 
 ## Related
 

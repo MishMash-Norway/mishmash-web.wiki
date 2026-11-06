@@ -112,7 +112,7 @@ Events and partner events are otherwise written by hand; see [[Adding Events]].
 | `generate_page_git_meta.py` | Last-edited dates from Git history → `site/_data/page_git_meta.yml`. Runs at deploy. See [[Page Metadata]] |
 | `generate_ai_colophon_stats.py` | AI contribution statistics → `site/_data/ai_colophon.yml`. Runs at deploy |
 | `check_readability.py` | LIX readability per reading level. Runs non-blocking in CI. See [[Adaptive Content]] |
-| `check_dashes.py` | Report spaced dashes and lone em dashes in the site's own prose, which is the clearest sign a paragraph was drafted by a machine. Decodes `&mdash;` first, ignores quoted titles and synced records, and lists its accepted exceptions with a reason for each. Blocking in CI. See [[Markdown Basics]] |
+| `check_dashes.py` | Report spaced dashes and lone em dashes in the site's own prose, a common sign of machine-drafted text. Decodes `&mdash;` first, ignores quoted titles and synced records, and lists its accepted exceptions with a reason for each. Blocking in CI. See [[Markdown Basics]] |
 | `check_terminology.py` | Every glossary entry has its term in English, Bokmål and Nynorsk and a standard text in English and Bokmål. Blocking in CI. See [[Terminology]] |
 | `check_event_alt.py` | Every picture of a person on an event page names them, against the directory and the page text; a collage names each person, as `A (left) and B (right)`. Blocking in CI |
 | `fetch_centre_funding.py` | Fetches the amount granted, the programme and the years from the Research Council's project database into `site/_data/centre_funding.yml`, which the facts page and the front page's structured data read. Runs nightly |
@@ -219,9 +219,9 @@ Details of each are in the tables above and in [[Nynorsk]], [[Lab]] and [[Deploy
 
 | Script | Purpose |
 | --- | --- |
-| `sync_freesound.py` | Collect the facts about a set of Freesound sounds without an API key, into `site/_data/freesound.yml`. It also decodes each preview once with ffmpeg and stores 128 peaks and a duration, so `/lab/sound-actions/` can draw a waveform from numbers it already holds and Freesound learns nothing about a reader who only looks |
+| `sync_freesound.py` | Collect the facts about a set of Freesound sounds without an API key, into `site/_data/freesound.yml`. It also decodes each preview once with ffmpeg and stores 128 peaks and a duration, so `/lab/sound-actions/` can draw a waveform from stored numbers, and a reader who does not play a sound sends no request to Freesound |
 | `build_term_atlas.py` | Read Termportalen's termbase for artificial intelligence and `site/_data/terms.yml` into `site/lab/term-atlas/terms.json` for `/lab/term-atlas/`: the terms in three languages, the definitions, the links between them, how far Bokmål and Nynorsk part, and what Apertium makes of each term. One request a second, as in `fetch_terms_termportalen.py` |
-| `build_opening_analysis.py` | Take what `/lab/opening-ceremony/` needs from the avsegmenter output, which lives outside this repository because the recording and its caches are several gigabytes. Reduces every measured track to one point per ten seconds on a shared time axis, writes the three strips at one common height, and leaves a curve that never moves out of the plots rather than drawing a straight line where a reader expects a measurement. `--report` prints what the curves say per part, which is where the page's numbers come from |
+| `build_opening_analysis.py` | Take what `/lab/opening-ceremony/` needs from the avsegmenter output, which lives outside this repository because the recording and its caches are several gigabytes. Reduces every measured track to one point per ten seconds on a shared time axis, writes the three strips at one common height, and omits a curve that never moves rather than draw a straight line where a reader expects a measurement. `--report` prints what the curves say per part, which is where the page's numbers come from |
 
 ## Reports that change nothing
 
@@ -229,7 +229,7 @@ Details of each are in the tables above and in [[Nynorsk]], [[Lab]] and [[Deploy
 
 `report_wikidata_diff.py` and `report_openalex.py` only read. Both take `--out file.md` and write Markdown; their findings are in the comments on issues #45 and #49.
 
-`report_nb_media_access.py` asks what a page on another site can actually get from the National Library. Plain, it counts what is freely viewable per media type and reads one IIIF manifest each. `--rights` asks whether a recording is ever marked as out of copyright. `--list-old-music` writes every music record the catalogue dates before 1930, walked a year at a time because a single query for four decades stops paging part way through. The browser half of the question is `tests/nb-media-access.mjs`. Findings are in the comments on issue #74.
+`report_nb_media_access.py` asks what a page on another site can get from the National Library. Without options, it counts what is freely viewable per media type and reads one IIIF manifest each. `--rights` asks whether a recording is ever marked as out of copyright. `--list-old-music` writes every music record the catalogue dates before 1930, walked a year at a time because a single query for four decades stops paging part way through. The browser half of the question is `tests/nb-media-access.mjs`. Findings are in the comments on issue #74.
 
 ## Provenance on generated images
 

@@ -60,7 +60,7 @@ The page also offers role chips and work package chips, a type filter that can b
 
 ## Tags and search
 
-Person `tags` and `search_keywords` are indexed. Entries marked `draft` are excluded, as are pages with `search: false`. Keep tags normalised with `scripts/merge_tags.py` so search and filters stay consistent. See [[Tags and Keywords]].
+Person `tags` and `search_keywords` are indexed. Entries marked `draft` are excluded, as are pages with `search: false`. Keep tags normalised with `scripts/merge_tags.py` so that search and filters agree. See [[Tags and Keywords]].
 
 ## How this page has developed
 

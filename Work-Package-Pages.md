@@ -20,7 +20,7 @@ Every work package page carries its text at three reading levels, in `div.adapti
 
 The title contains a colon, so it must be in double quotes. See [[Markdown Basics]].
 
-Content is written in Markdown below. Three includes pull in directory and event data:
+The content is written in Markdown below the frontmatter. Three includes pull in directory and event data:
 
 ```liquid
 {% include wp-directory-list.html wp="WP1" section="members" %}

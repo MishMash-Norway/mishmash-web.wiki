@@ -1,8 +1,8 @@
 Committing straight to `main` publishes immediately. That is convenient for a typo and risky for anything bigger, because the quality checks report the problem after the site is already live.
 
-A branch fixes that. You make your changes somewhere separate, the checks run there, and only then does it reach mishmash.no.
+On a branch you make your changes somewhere separate, the checks run there, and only then does it reach mishmash.no.
 
-Use a branch for a new page, a restructured section, anything touching layouts, CSS or `_config.yml`, anything spanning several files, and anything you would like a second pair of eyes on. Use it for anything you are unsure about.
+Use a branch for a new page, a restructured section, anything touching layouts, CSS or `_config.yml`, anything spanning several files, anything you would like someone else to check, and anything you are unsure about.
 
 ## The idea in one paragraph
 
@@ -10,9 +10,9 @@ A branch is a parallel copy of the site where you can work without affecting the
 
 ## In the browser
 
-You have almost done this already. It is one different choice at the commit step.
+This differs from [[Your First Edit]] in one choice at the commit step.
 
-1. Edit a file the usual way, as in [[Your First Edit]].
+1. Edit a file the usual way.
 2. Click `Commit changes...`.
 3. This time choose `Create a new branch for this commit and start a pull request` instead of committing to `main`.
 4. Name the branch something descriptive, for example `add-meshup12-event`.
@@ -54,13 +54,13 @@ A red cross means click through to the log and fix it. Push another commit to th
 
 ## Merging
 
-When the checks are green, click `Merge pull request`, then `Confirm merge`. GitHub offers to delete the branch afterwards; accept, since it has served its purpose.
+When the checks are green, click `Merge pull request`, then `Confirm merge`. GitHub offers to delete the branch afterwards; accept.
 
 The site rebuilds and your change goes live, two or three minutes later.
 
 ## Asking for review
 
-For anything you would like checked before it is published, add a reviewer from the panel on the right of the pull request, or paste the link to the pull request in an email or a message. Reviewers can comment on individual lines, which is far easier than describing where the problem is in prose.
+For anything you would like checked before it is published, add a reviewer from the panel on the right of the pull request, or paste the link to the pull request in an email or a message. Reviewers can comment on individual lines, which is easier than describing where the problem is in prose.
 
 Nothing forces a review. `main` requires no checks and no reviews, so you can merge your own pull request. Whether to ask is a judgement call, and asking is rarely wrong for a change that affects pages other people wrote.
 

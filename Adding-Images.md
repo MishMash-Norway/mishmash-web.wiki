@@ -15,9 +15,9 @@ Pictures on mishmash.no are files in the repository, referenced by their address
 | Listing thumbnails (generated, never by hand) | `site/assets/images/thumbs/` |
 | Copies of partner pictures (generated, never by hand) | `site/assets/images/partner-thumbs/` |
 
-For a set of photographs from one occasion, make a subfolder named after it, for example `site/assets/images/news/opening-2026-04-08/`. It keeps the folder navigable.
+For a set of photographs from one occasion, make a subfolder named after it, for example `site/assets/images/news/opening-2026-04-08/`, to keep the folder navigable.
 
-Portraits are a special case. They are downloaded automatically from the national research archive by the nightly sync, so do not add them by hand unless the person has no entry there. See [[Directory]].
+Portraits are downloaded automatically from the national research archive by the nightly sync, so do not add them by hand unless the person has no entry there. See [[Directory]].
 
 ## Uploading in the browser
 
@@ -30,7 +30,7 @@ To create a subfolder at the same time, click `Add file`, then `Create new file`
 
 ## Referencing an image
 
-Two ways, depending on where it appears.
+An image is referenced in one of two ways, depending on where it appears.
 
 As the thumbnail for a news post or event, in the frontmatter:
 
@@ -54,17 +54,17 @@ The text in square brackets is read aloud to people using screen readers, and sh
 ![Four people on a panel stage in front of an audience](/assets/images/events/panel.jpg)
 ```
 
-Not `![alt text]`, and not `![image]`. The accessibility scan in CI checks for this on the pages it lists, and a single error fails it.
+Do not write `![alt text]` or `![image]`. The accessibility scan in CI checks for this on the pages it lists, and a single error fails it.
 
-For a purely decorative image that adds nothing to the meaning, leave the brackets empty: `![](/assets/images/illustrations/divider.png)`.
+For a decorative image that adds nothing to the meaning, leave the brackets empty: `![](/assets/images/illustrations/divider.png)`.
 
 ## File names, formats and sizes
 
-Name files in lowercase with hyphens, no spaces and no Norwegian characters. `opening-ceremony-aula.jpg`, not `Opening Ceremony Ãula.JPG`. Spaces in image paths break in ways that are tedious to debug.
+Name files in lowercase with hyphens, no spaces and no Norwegian characters. Write `opening-ceremony-aula.jpg`, not `Opening Ceremony Ãula.JPG`. Spaces in image paths cause errors that are hard to trace.
 
 Use `.jpg` for photographs, `.png` for screenshots and anything with sharp edges, `.svg` for logos and diagrams that should scale, `.webp` where you have it, since it is considerably smaller than JPEG at the same quality.
 
-Resize before uploading. Around 1920 pixels on the long edge is plenty for a full-width photograph, and 1000 is plenty for anything inline. The repository is public and cloned by students; a folder of ten-megabyte camera originals makes that slow for everyone, permanently, because Git keeps every version forever.
+Resize before uploading. Around 1920 pixels on the long edge is plenty for a full-width photograph, and 1000 is plenty for anything inline. The repository is public and cloned by students; a folder of ten-megabyte camera originals makes that slow for everyone, because Git keeps every version forever.
 
 There are helper scripts for bulk work: compressing oversized portraits (`compress_large_portraits.py`) and cropping them square with a size cap (`make_portraits_transparent.py`). See [[Scripts and Automation]].
 
@@ -107,7 +107,7 @@ galleries:
 {% include photo-carousel.html name="evening" %}
 ```
 
-The gallery advances by itself every few seconds, stops when the reader hovers, focuses or presses Pause, stays still for readers who ask their system for reduced motion, and shows the photos one after another when JavaScript is off. Only the first photo is sent to a reader who arrives; the rest are fetched as the gallery reaches them, so a gallery of twenty photos costs a visit one. Every photo needs `alt` text. See `/news/opening-conference/` for an example.
+The gallery advances by itself every few seconds, stops when the reader hovers, focuses or presses Pause, stays still for readers who ask their system for reduced motion, and shows the photos one after another when JavaScript is off. Only the first photo is sent to a reader who arrives; the rest are fetched as the gallery reaches them, so a gallery of twenty photos loads only one on arrival. Every photo needs `alt` text. See `/news/opening-conference/` for an example.
 
 ## Video
 

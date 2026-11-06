@@ -1,6 +1,6 @@
-Running the site on your own machine gives you the real page, styled exactly as it will be published, updating as you type. It also lets you catch a broken build before it reaches the live site.
+Running the site on your own machine gives you the page styled as it will be published, updating as you type. It also lets you catch a broken build before it reaches the live site.
 
-This is the first page in the wiki that needs a terminal. It is a handful of commands, run once for setup and one command each time afterwards.
+This is the first page in the wiki that needs a terminal: a few commands once for setup, and one command each time afterwards.
 
 You should have a copy of the repository already, from [[Editing in VS Code]]. VS Code has a terminal built in: open it with `Ctrl+` backtick, and it starts in the right folder.
 
@@ -34,13 +34,13 @@ bundle exec jekyll serve --livereload
 
 Wait for `Server address: http://127.0.0.1:4000/` and open that in your browser.
 
-You now have the whole site running locally. Edit a file, save it, and the browser reloads by itself. Stop the server with `Ctrl+C`.
+The site is now running locally. Edit a file, save it, and the browser reloads by itself. Stop the server with `Ctrl+C`.
 
 The first build takes a minute or two, because there are several hundred pages including the directory. Later rebuilds are quick.
 
 ## Checking your work before you push
 
-The same checks that run in CI can run here, which is much faster than waiting for the Actions tab.
+The same checks that run in CI can run here, which is faster than waiting for the Actions tab.
 
 First the generated parts, as CI does before its build. The nynorsk step uses a local Apertium if installed and otherwise the apertium.org service, with a cache; the service can give a different result from CI, so read the published page:
 
@@ -94,7 +94,7 @@ If you touched a Bokmål page under `site/no/`, also run the Nynorsk checks CI r
 python3 scripts/build_nynorsk.py --check-glossary --check-terms
 ```
 
-Getting these green locally means the blocking checks in CI will very likely pass. The remaining blocking jobs, HTML validation, the accessibility scan, the menus, abbreviations and contrast, and the Ask MishMash retrieval score, are described in [[Branches and Pull Requests]]; the accessibility scan is below.
+If these pass locally, the blocking checks in CI will very likely pass. The remaining blocking jobs, HTML validation, the accessibility scan, the menus, abbreviations and contrast, and the Ask MishMash retrieval score, are described in [[Branches and Pull Requests]]; the accessibility scan is below.
 
 The visual regression tests run with `npm ci` and then `npm run visual`, the theme screenshots with `npm run visual:themes`, and `npm run visual:update` refreshes the baselines. The specs live in `tests/visual/`.
 
@@ -108,7 +108,7 @@ npx --yes wait-on@7 http://127.0.0.1:4000/
 npx --yes pa11y-ci@4 --config .pa11yci.json
 ```
 
-This needs Node.js. The scan runs at WCAG 2.1 level AAA, as in CI. Worth running if you have changed a layout or CSS; unnecessary for text edits. For the states a scan cannot reach, the open menus and the search results, run `node scripts/check_contrast.mjs` against the built site.
+This needs Node.js. The scan runs at WCAG 2.1 level AAA, as in CI. Run it if you have changed a layout or CSS; text edits do not need it. For the states a scan cannot reach, the open menus and the search results, run `node scripts/check_contrast.mjs` against the built site.
 
 ## Trying a student UI theme
 

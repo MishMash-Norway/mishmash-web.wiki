@@ -1,10 +1,8 @@
-Everything on mishmash.no is written in Markdown. This page covers the whole of what you need. It is short, because Markdown is small.
+Everything on mishmash.no is written in Markdown, and this page covers what you need of it.
 
 ## The idea
 
-Markdown lets you write formatted text with ordinary characters. You type `## Introduction` and get a heading. You type `[our website](https://mishmash.no)` and get a link.
-
-You never touch HTML, and you never fight with a toolbar.
+Markdown lets you write formatted text with ordinary characters. You type `## Introduction` and get a heading. You type `[our website](https://mishmash.no)` and get a link. You need neither HTML nor a toolbar.
 
 ## The cheat sheet
 
@@ -21,19 +19,19 @@ You never touch HTML, and you never fight with a toolbar.
 | A quotation | `> quoted text` | An indented quote |
 | Code or a filename | `` `site/index.md` `` | `site/index.md` |
 
-Three rules that catch most people out:
+Three rules catch most people out:
 
 Start headings at `##`, not `#`. The page title comes from the frontmatter, and a single `#` produces a second, competing title.
 
-Leave a blank line between paragraphs. One newline is not enough; Markdown will run the lines together.
+Leave a blank line between paragraphs. With one newline, Markdown runs the lines together.
 
 Leave a blank line before a list. Without it the list gets absorbed into the paragraph above.
 
 ## House style
 
-Three conventions on this site, all visible if you read a few existing pages:
+The site follows three conventions, which you can see by reading a few existing pages:
 
-Write plain prose. Avoid bold in the middle of sentences; if a point needs emphasis, structure the sentence so it lands on its own. Backticks for filenames and literal on-screen labels are fine and encouraged.
+Write plain prose. Avoid bold in the middle of sentences; if a point needs emphasis, structure the sentence so it lands on its own. Use backticks for filenames and literal on-screen labels.
 
 Write for a reader who is not in your field. This is a centre spanning music, informatics, media studies, law and library science, and the site is read by the public.
 
@@ -59,7 +57,7 @@ description: "Common questions about MishMash."
 ---
 ```
 
-This is frontmatter. It is settings rather than content: it does not appear on the page as text, but it controls the page. The format is YAML.
+This is frontmatter, written in YAML. It holds settings rather than content: it does not appear on the page as text, but it controls the page.
 
 Common fields:
 
@@ -78,7 +76,7 @@ Which fields a page needs depends on what kind of page it is. [[Adding News]] an
 
 Rules for the frontmatter block:
 
-- It must be the very first thing in the file. No blank line above the opening `---`.
+- It must be the first thing in the file. No blank line above the opening `---`.
 - Both `---` lines are required.
 - Indentation is significant, and it must be spaces, never tabs.
 - Wrap a value in double quotes if it contains a colon, otherwise YAML reads the colon as a new setting. `title: "MeshUp: AI and dance"` is fine; without the quotes it breaks.
@@ -95,13 +93,13 @@ Reading existing pages you will meet lines in curly braces:
 
 That is Liquid, the template language Jekyll uses. It pulls in a shared component, here the list of events belonging to work package 1. Leave these alone unless you know what they do; deleting one silently removes a section of the page.
 
-You will also occasionally see raw HTML, which Markdown allows. The FAQ page uses it for expanding sections. Copy the pattern from a neighbouring entry if you need to add one.
+You will also see raw HTML at times, which Markdown allows. The FAQ page uses it for expanding sections. Copy the pattern from a neighbouring entry if you need to add one.
 
 ## Checking your work
 
 In the GitHub web editor, the `Preview` tab shows the formatting. It renders GitHub's own flavour of Markdown rather than the site's exactly, so it is a good check for structure and a rough one for appearance.
 
-To see the page exactly as it will appear, you need the site running on your own machine. That is [[Running the Site Locally]], and it is worth doing once you edit regularly.
+To see the page exactly as it will appear, run the site on your own machine, as [[Running the Site Locally]] describes; it is worth setting up once you edit regularly.
 
 ## Next
 

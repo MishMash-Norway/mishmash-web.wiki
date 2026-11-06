@@ -63,7 +63,6 @@ Folders built at deploy and ignored by git: `site/nn-auto/` (the generated Nynor
 
 Beside `site/` at the repository root: `themes/` (alternative looks), `scripts/`, `tests/visual/` (the Playwright specs `visual`, `themes`, `menus` and `abbreviations` with `playwright.config.js`), `tests/chat/` (the retrieval question set), `tests/nb-media-access.mjs`, `config/` (credentials, ignored; `tag_merge_map.yml` and `README.md` are tracked), `BRAND.md`, `AGENTS.md` (the brief for coding agents, read by Copilot through `.github/copilot-instructions.md` and by Claude Code through `CLAUDE.md`), `CONTENT_HANDOVER.yml` (the content types, routing, runbooks and checks behind it), `CONTRIBUTING.md`, `.pa11yci.json`, `.pa11yci.themes.json` and `.lighthouserc.json`. Small data the browser reads, such as `tag-clusters.json` and `opening-ceremony-segments.json`, lives in `site/assets/data/`.
 
-
 Build output goes to `_site/` at the repo root (gitignored).
 
 ## Key configuration: `_config.yml`
@@ -100,7 +99,7 @@ The `defaults` block sets layouts per directory collection, so person, instituti
 | `news` | `site/_news/` | `/news/:title/` |
 | `directory` | `site/_directory/` | `/:path/` (overridden per entry) |
 
-Directory entries set explicit permalinks, e.g. `/people/{slug}/`, `/institutions/{slug}/`, `/projects/{slug}/`.
+Directory entries set explicit permalinks, for example `/people/{slug}/`, `/institutions/{slug}/`, `/projects/{slug}/`.
 
 ## Layouts (`site/_layouts/`)
 
@@ -116,7 +115,7 @@ Directory entries set explicit permalinks, e.g. `/people/{slug}/`, `/institution
 
 ## Includes (`site/_includes/`)
 
-Around forty reusable snippets. The ones you are most likely to meet:
+The folder holds around forty reusable snippets. The ones you are most likely to use:
 
 | File | Purpose |
 | --- | --- |
@@ -204,15 +203,15 @@ Pages with `adaptive: true` in front matter get the audience switcher and stretc
 
 ## Alternative UI themes (`themes/`, repo root)
 
-Alternative frontends, built by student groups or used to try out a new look. Each `themes/<name>/` shadows files in `site/` at build time, driven by `scripts/ui` (list, new, serve, build, promote). Current themes are `bubbles` (the earlier bubbles look), `example`, `techy` and `sfa`.
+These are alternative frontends, built by student groups or used to try out a new look. Each `themes/<name>/` shadows files in `site/` at build time, driven by `scripts/ui` (list, new, serve, build, promote). Current themes are `bubbles` (the earlier bubbles look), `example`, `techy` and `sfa`.
 
-These are published. The deploy workflow builds every theme it finds into `/ui/<name>/` and lists them at `/ui/`, using `site/_data/ui_themes.yml`. Internal pages are excluded from the previews. The main site at the root is unaffected by them until a theme is promoted with `./scripts/ui promote <name>`, which copies it into `site/` and saves the outgoing look as a theme.
+The themes are published: the deploy workflow builds every theme it finds into `/ui/<name>/` and lists them at `/ui/`, using `site/_data/ui_themes.yml`. Internal pages are excluded from the previews. The main site at the root is unaffected by them until a theme is promoted with `./scripts/ui promote <name>`, which copies it into `site/` and saves the outgoing look as a theme.
 
 Guide: [[Visual Identity and Theming]], [[Student Development]] and `themes/README.md` in the repository.
 
 ## Languages
 
-Three versions: English (the source), Bokmål under `/no/`, written by hand, and Nynorsk under `/nn/`, generated from the Bokmål pages at every build. `site/_data/languages.yml` lists them in switch order with each language's code, label, own name, path prefix and front page; the layout computes every page's versions from that list, so the drop-down switch, the `hreflang` links and the section colours follow it. Adding a language means one row, a folder of pages and a strings file. See [[Nynorsk]] for how the mirror is made and reviewed, and `/about/languages/` for the measured share of each language.
+The site has three versions: English (the source), Bokmål under `/no/`, written by hand, and Nynorsk under `/nn/`, generated from the Bokmål pages at every build. `site/_data/languages.yml` lists them in switch order with each language's code, label, own name, path prefix and front page; the layout computes every page's versions from that list, so the drop-down switch, the `hreflang` links and the section colours follow it. Adding a language means one row, a folder of pages and a strings file. See [[Nynorsk]] for how the mirror is made and reviewed, and `/about/languages/` for the measured share of each language.
 
 ## People network
 

@@ -1,8 +1,8 @@
-The MishMash website doubles as a development playground for students. [[Web Philosophy]] says why. There are two main tracks: frontend (alternative UIs) and backend (automation and data). Work is coordinated through [the MishMash website project](https://mishmash.no/projects/the-mishmash-website/).
+The MishMash website is also a development space for students. [[Web Philosophy]] says why. There are two main tracks: frontend (alternative UIs) and backend (automation and data). Work is coordinated through [the MishMash website project](https://mishmash.no/projects/the-mishmash-website/).
 
 ## Getting set up
 
-If you have not used GitHub before, work through [[Start Here]] and [[Your First Edit]] first. That is half an hour, and the rest of this page will make sense. Everyone should also sign up for [GitHub Education](https://github.com/education), which is free and includes Copilot; see [[Using GitHub Copilot]].
+If you have not used GitHub before, work through [[Start Here]] and [[Your First Edit]] first; it takes about half an hour. Everyone should also sign up for [GitHub Education](https://github.com/education), which is free and includes Copilot; see [[Using GitHub Copilot]].
 
 ```bash
 git clone https://github.com/MishMash-Norway/mishmash-web.git
@@ -29,7 +29,7 @@ Each group builds a theme in `themes/<group-name>/` that *shadows* files in `sit
 ./scripts/ui serve default --port 4001   # the original, side by side
 ```
 
-Your theme is published. The deploy workflow builds every theme it finds into `/ui/<name>/` and lists it on the [theme gallery](https://mishmash.no/ui/), described by an entry in `site/_data/ui_themes.yml`. The English internal pages under `/internal/` are stripped from the previews. The main site is unaffected by what you do in your theme folder. If the consortium adopts a theme, it is promoted into `site/` with `./scripts/ui promote <name>` and the outgoing look is kept as a theme; see [[Visual Identity and Theming]].
+Your theme is published: the deploy workflow builds every theme it finds into `/ui/<name>/` and lists it on the [theme gallery](https://mishmash.no/ui/), described by an entry in `site/_data/ui_themes.yml`. The English internal pages under `/internal/` are stripped from the previews. If the consortium adopts a theme, it is promoted into `site/` with `./scripts/ui promote <name>` and the outgoing look is kept as a theme; see [[Visual Identity and Theming]].
 
 Full guide: [themes/README.md](https://github.com/MishMash-Norway/mishmash-web/blob/main/themes/README.md) in the repository. If your theme overrides `_layouts/default.html`, keep the `page.adaptive` blocks so adaptive pages ([[Adaptive Content]]) keep working, and keep the `page-about.html` include so the provenance footer survives ([[Page Metadata]]).
 
@@ -42,7 +42,7 @@ The Python scripts in `scripts/` sync the directory from NVA/ORCID, fill link pr
 - New data sources: more partner feeds, conference calendars, funding databases
 - JSON endpoints: the site already publishes people, institutions, projects, results, events and terminology as JSON and CSV at `/data/`, plus `search.json` and `chat/knowledge.json`; an API with queries would be the next step
 - The chat prototype at `/chat/`: retrieval quality, smaller models, evaluation. See [[Site Features]]
-- Visualisation: the research pulse and the soundscape are both open to being taken further
+- Visualisation: the research pulse and the soundscape are both open to further work
 
 Worked examples: the Wikidata connector (`sync_wikidata.py`) and the readability checks (`check_readability.py`, running in CI).
 

@@ -1,6 +1,4 @@
-The browser editor is fine for one file at a time. Once you are editing several files, adding images in bulk, or want to see the site as you write, it is worth moving to your own machine.
-
-This page gets you there without using the command line. Everything happens through buttons in VS Code.
+The browser editor is fine for one file at a time. Once you are editing several files, adding images in bulk, or want to see the site as you write, work on your own machine. This page sets that up without the command line, through buttons in VS Code.
 
 You should be comfortable with [[Your First Edit]] before starting here.
 
@@ -23,7 +21,7 @@ VS Code needs Git underneath to talk to GitHub.
 
 On Windows, download it from [git-scm.com](https://git-scm.com/download/win) and accept every default in the installer.
 
-On macOS, open Terminal and type `git`. If it is not installed, macOS offers to install the developer tools for you. Click through that and you are done.
+On macOS, open Terminal and type `git`. If it is not installed, macOS offers to install the developer tools for you. Click through that.
 
 On Linux, use your package manager, for example `sudo apt install git`.
 
@@ -31,9 +29,7 @@ Restart VS Code afterwards so it notices.
 
 ## Step 3: sign in to GitHub
 
-In VS Code, click the accounts icon at the bottom of the narrow left-hand bar, then `Sign in with GitHub`. Your browser opens, you approve, and it hands control back.
-
-This saves you from typing passwords or juggling access tokens later.
+In VS Code, click the accounts icon at the bottom of the narrow left-hand bar, then `Sign in with GitHub`. Your browser opens, you approve, and it returns you to VS Code. After this you do not need to type passwords or handle access tokens.
 
 ## Step 4: get a copy of the website
 
@@ -47,7 +43,7 @@ https://github.com/MishMash-Norway/mishmash-web.git
 
 Choose a folder to keep it in. VS Code downloads the site, which takes a minute, and offers to open it. Say yes.
 
-You now have the entire website on your machine. Cloning is a one-off; from here on you update the copy rather than downloading it again.
+You now have the website on your machine. Cloning is a one-off; from here on you update the copy rather than downloading it again.
 
 ## Step 5: install two useful extensions
 
@@ -70,13 +66,13 @@ Do this every time you sit down to work. Skipping it is what causes conflicts la
 
 ### Edit
 
-Open files from the explorer in the left-hand bar and edit them. Nothing special: it is a text editor.
+Open files from the explorer in the left-hand bar and edit them as in any text editor.
 
 ### Commit
 
 Open the source control panel. Your changed files are listed under `Changes`.
 
-Click a file to see exactly what you changed, old version on the left, new on the right. Read this before committing; it catches accidents.
+Click a file to see what you changed, old version on the left, new on the right. Read this before committing; it catches accidents.
 
 Hover over `Changes` and click `+` to stage everything, or click `+` on individual files to stage only those. Staging is how you say which changes belong in this commit.
 
@@ -86,19 +82,19 @@ Type a message in the box at the top describing what you did, then click `Commit
 
 Committing saves the change on your machine only. To send it to GitHub, click `Sync Changes`, the button that appears after committing.
 
-Two minutes later it is live, exactly as with the browser editor.
+Two minutes later it is live, as with the browser editor.
 
 ## Working safely once you are here
 
 Everything above commits straight to `main`, which means straight to the live site.
 
-That is a reasonable default for text fixes. For anything larger, such as a new page, a restructured section or a change to a layout or to CSS, switch to a branch so the quality checks run before publication. VS Code makes this two clicks, and [[Branches and Pull Requests]] shows how.
+That is a reasonable default for text fixes. For anything larger, such as a new page, a restructured section or a change to a layout or to CSS, switch to a branch so the quality checks run before publication. In VS Code this takes two clicks, and [[Branches and Pull Requests]] shows how.
 
 ## If something looks alarming
 
-The word `conflict` means you and someone else changed the same lines and Git wants you to choose. VS Code shows both versions with buttons marked `Accept Current Change` and `Accept Incoming Change`. Pick the right text, save, commit. It is less dramatic than it looks.
+The word `conflict` means you and someone else changed the same lines and Git wants you to choose. VS Code shows both versions with buttons marked `Accept Current Change` and `Accept Incoming Change`. Pick the right text, save and commit.
 
-If you get stuck badly, nothing is lost: the version on GitHub is intact. You can delete your local folder and clone it again from step 4. Any committed and pushed work is safe.
+If you get stuck, nothing is lost: the version on GitHub is intact. You can delete your local folder and clone it again from step 4. Any committed and pushed work is safe.
 
 ## Next
 

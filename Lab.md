@@ -1,4 +1,4 @@
-The lab at [mishmash.no/lab/](https://mishmash.no/lab/) is where the site tries things in the browser: the research soundscape, the people network, and whatever a work package wants to show next. A lab page is an ordinary page with the `lab` layout and a `lab` block in its frontmatter, and the lab index lists every such page by itself.
+The lab at [mishmash.no/lab/](https://mishmash.no/lab/) is where the site tries things in the browser: the research soundscape, the people network, and whatever a work package wants to show next. A lab page is an ordinary page with the `lab` layout and a `lab` block in its frontmatter, and the lab index lists every such page automatically.
 
 ## Adding a piece
 
@@ -12,7 +12,7 @@ The `lab` block is shown at the top of the page. `data` says what the piece draw
 ## What a piece must do
 
 - Work without JavaScript to the extent of saying what the reader is missing.
-- Pass the accessibility scan like every other page: controls are buttons, images have text, colours have contrast. A piece that is inherently visual can add a text or table alternative, as the research pulse does.
+- Pass the accessibility scan like every other page: controls are buttons, images have text, colours have contrast. A visual piece can add a text or table alternative, as the research pulse does.
 - Load nothing from third parties that tracks readers. Data files belong in the repository or come from the sources listed in [[Web Philosophy]].
 - Start sound only when the reader asks for it.
 
@@ -76,7 +76,7 @@ The register's identifiers could tie the directory's people, and the composers a
 
 ## The footprint page
 
-`/lab/footprint/` (and `/no/lab/footprint/`) shows the weight of the site. It reads `/data/page-weight.json`, which `scripts/measure_page_weight.mjs` writes at every deployment: the eight weighed pages, and the opening conference news post weighed again as it would be with photos as JPEG, fonts at full size, every carousel photo on arrival, and the YouTube players loaded with the page, beside the median desktop page from the HTTP Archive. `site/assets/js/footprint.js` draws the bars in plain SVG and plays each version as one note per 25 kB with Web Audio, without libraries, so the page stays light itself. The video figure is measured against YouTube's servers and varies between builds; the others come from the files on disk. In a local build the JSON file is missing unless the measurement has been run after `jekyll build` and `scripts/subset_fonts.py`.
+`/lab/footprint/` (and `/no/lab/footprint/`) shows the weight of the site. It reads `/data/page-weight.json`, which `scripts/measure_page_weight.mjs` writes at every deployment: the eight weighed pages, and the opening conference news post weighed again as it would be with photos as JPEG, fonts at full size, every carousel photo on arrival, and the YouTube players loaded with the page, beside the median desktop page from the HTTP Archive. `site/assets/js/footprint.js` draws the bars in plain SVG and plays each version as one note per 25 kB with Web Audio, without libraries, so the page itself stays light. The video figure is measured against YouTube's servers and varies between builds; the others come from the files on disk. In a local build the JSON file is missing unless the measurement has been run after `jekyll build` and `scripts/subset_fonts.py`.
 
 ## Publishing an analysis rather than a recording
 
@@ -98,7 +98,7 @@ It waits for the press because the player is a third-party iframe: opening it le
 
 ## The opening ceremony as text
 
-`scripts/build_opening_transcript.py <folder>` builds the text alternative to the opening ceremony recording from the caption files in the recording's archive folder, one part per programme item, in the language each part was spoken in: the edited Norwegian track for most of the evening, the original captions for the two parts held in English. Names the captions misheard are put back as the programme spells them. It writes `site/events/aulaen2026-transcript/` and the `site/no/` mirror with `published: false`; a person reads the text against the recording, removes that line, and links the pages from the event page and the lab page. That is the last of the WCAG 1.2 criteria the site can meet by itself; sign language and extended audio description are a decision.
+`scripts/build_opening_transcript.py <folder>` builds the text alternative to the opening ceremony recording from the caption files in the recording's archive folder, one part per programme item, in the language each part was spoken in: the edited Norwegian track for most of the evening, the original captions for the two parts held in English. Names the captions misheard are put back as the programme spells them. It writes `site/events/aulaen2026-transcript/` and the `site/no/` mirror with `published: false`; a person reads the text against the recording, removes that line, and links the pages from the event page and the lab page. That is the last of the WCAG 1.2 criteria the site can meet by itself; sign language and extended audio description remain a decision to be made.
 
 ## Related
 

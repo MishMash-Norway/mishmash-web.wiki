@@ -29,7 +29,7 @@ Deployment retries twice with a pause, because GitHub Pages intermittently fails
 
 ## Quality checks (`web-tests.yml`)
 
-Named "Web Quality Checks". Eleven jobs, seven of them blocking:
+The workflow is named "Web Quality Checks" and has eleven jobs, seven of them blocking:
 
 | Job | Blocking | What it does |
 | --- | --- | --- |
@@ -45,7 +45,7 @@ Named "Web Quality Checks". Eleven jobs, seven of them blocking:
 | Visual regression (non-blocking) | No | Playwright screenshots of seven stable pages compared with `tests/visual/baselines`; report and diffs kept as an artifact |
 | Lighthouse (non-blocking) | No | Performance, accessibility, best-practice and SEO scores on four pages; reports kept as a workflow artifact |
 
-The blocking jobs show a red cross on a pull request. `main` has no required checks or reviews, so nothing stops a merge or a direct push; the cross is the signal. They do not block a direct push to `main`, because `pages.yml` deploys independently of them. That asymmetry is the reason to use [[Branches and Pull Requests]] for anything substantial.
+The blocking jobs show a red cross on a pull request, and the cross is the only signal: `main` has no required checks or reviews, so nothing stops a merge, and a direct push to `main` deploys through `pages.yml` independently of the checks. For that reason, use [[Branches and Pull Requests]] for anything substantial.
 
 ## Nightly directory sync
 
@@ -67,7 +67,7 @@ The blocking jobs show a red cross on a pull request. `main` has no required che
 
 This workflow pushes directly to `main` without a pull request. Pull before starting work if you rely on up-to-date directory data.
 
-Requires repository secrets: `NVA_CLIENT_ID`, `NVA_CLIENT_SECRET`.
+The workflow requires the repository secrets `NVA_CLIENT_ID` and `NVA_CLIENT_SECRET`.
 
 ## Local development
 
@@ -77,7 +77,7 @@ bundle exec jekyll serve --livereload   # http://127.0.0.1:4000
 bundle exec jekyll build --trace        # output to _site/
 ```
 
-Full instructions: [[Running the Site Locally]].
+See [[Running the Site Locally]] for full instructions.
 
 ## Notes
 

@@ -1,21 +1,21 @@
-The MishMash website is not only the centre's communication channel. It is a research and teaching project in itself. As the [channel strategy](https://mishmash.no/internal/kanalstrategi/) puts it, developing the site on an open platform "gives people in the network the opportunity to take part in developing the solution." This page explains the ideas behind how the site is built. For the practical guides, see [[Adaptive Content]], [[Student Development]], and [[Site Architecture]].
+The MishMash website is the centre's communication channel and also a research and teaching project. As the [channel strategy](https://mishmash.no/internal/kanalstrategi/) puts it, developing the site on an open platform "gives people in the network the opportunity to take part in developing the solution." This page sets out the ideas behind how the site is built. For the practical guides, see [[Adaptive Content]], [[Student Development]], and [[Site Architecture]].
 
 ## The site as a laboratory, and the explaining as dissemination
 
-The site is a place where the centre tries things, and the trying is done in public. That is what [[Lab]] is for: each page there takes one question about what a browser, an open collection or a model can actually do, builds the smallest thing that answers it, and reports what came out, including what did not work.
+The centre tries things on the site, in public. That is what [[Lab]] is for: each page there takes one question about what a browser, an open collection or a model can do, builds the smallest thing that answers it, and reports what came out, including what did not work.
 
-The second half matters as much as the first. A lab page that only demonstrates leaves the reader where it found them. A lab page that explains how it works hands over something they can use, and that is dissemination in its own right: most people never see the inside of a modern website, and a centre studying AI and creativity is in a good position to open one up. So each experiment carries an explanation of the machinery beneath it, written for somebody who does not build websites.
+The report matters as much as the build. A lab page that only demonstrates gives the reader nothing to take away; one that explains how it works gives them something they can use, and that is dissemination in its own right: most people never see the inside of a modern website, and a centre studying AI and creativity is well placed to show one. So each experiment carries an explanation of the machinery beneath it, written for somebody who does not build websites.
 
 What that looks like in practice:
 
-- The heritage page shows objects from five sources and then explains how an object arrives: the record is fetched in the reader's browser, the collection's own server delivers the file, the rights statement comes from the record rather than from us, and nothing is copied here. It also says plainly where this fails, which Norwegian collections allow it and which do not.
+- The heritage page shows objects from five sources and then explains how an object arrives: the record is fetched in the reader's browser, the collection's own server delivers the file, the rights statement comes from the record rather than from us, and nothing is copied here. It also says where this fails, which Norwegian collections allow it and which do not.
 - The opening ceremony page runs a real recording through the centre's own analysis toolbox, then sets out what each way of sensing the room contributed and where each one failed, rather than reporting a number.
 - The Freesound page draws a waveform from measurements taken at build time, so a reader can see what a recording looks like before the page fetches it, and says why that choice was made.
 - The search and chat pages run a model in the reader's own browser and say what that costs and what it protects.
 
-Three habits keep this honest. Measure rather than describe, so a claim on a lab page has a script behind it that can be run again. Show the failure next to the result, since a technique that works on one recording and not on another is more useful to a reader than a success. And name the limitation before the reader finds it, which is also the difference between a demonstration and a report.
+Three habits keep the pages accurate. Measure rather than describe, so a claim on a lab page has a script behind it that can be run again. Show the failure next to the result, since a technique that works on one recording and not on another is more useful to a reader than a success. And name the limitation before the reader finds it; that is the difference between a demonstration and a report.
 
-A lab page is allowed to be temporary. Each one carries a note saying it is experimental and may change or disappear, and that is a condition of being able to try things at all.
+A lab page is allowed to be temporary. Each one carries a note saying it is experimental and may change or disappear, and without that condition the centre could not try things.
 
 ## One source of truth: pull, do not retype
 
@@ -36,9 +36,7 @@ Current sources:
 | Partner web pages | Link-preview metadata and a small copy of the picture for hand-entered partner events | `scripts/fetch_partner_og_data.py`, `scripts/build_partner_thumbnails.py` |
 | [Felles autoritetsregister](https://bibliotekutvikling.no/kunnskapsorganisering/vokabularer/felles-autoritetsregister-for-personer-og-korporasjoner/) (shared authority register for persons and corporate bodies) | Established name, dates, other name forms and identifiers (handle, ISNI, VIAF) of a person, on the heritage lab page | In the reader's browser, through `heritage.html` with `source="noraf"`; see [[Lab]] |
 
-Where this is heading, Wikidata and Wikimedia:
-
-The same philosophy points towards the linked-data ecosystem. In place:
+Wikidata and Wikimedia extend the same approach to linked data. In place:
 
 - The centre's own facts (dates, funder and project number, host, identifiers) held once in `site/_data/centre.yml` with a source for each, shown on [key facts](https://mishmash.no/about/facts/), published as `data/centre.json` and described as a schema.org ResearchProject on the front pages. Who holds a role is read from the directory.
 - Wikidata identifiers for people (matched exactly through ORCID) and institutions (through Wikipedia), as `urls.wikidata` beside `urls.nva` and `urls.orcid`, so entities on mishmash.no are linked to the global knowledge graph. The identifiers are exposed as `sameAs` in each page's structured data, and `scripts/report_wikidata_diff.py` reports where the directory and Wikidata disagree.
@@ -64,7 +62,7 @@ Two mechanisms, both live on the [about page](https://mishmash.no/about/descript
 Principles behind the design:
 
 1. The reader chooses. We do not guess, profile, or track readers. The source text, the advanced level, is the default; the plainer versions are a choice. This sidesteps the ethical problems of "personalised" content while keeping the benefits.
-2. Progressive disclosure, one URL. All variants live on the same page at the same address, so nothing is hidden behind separate "for kids" ghettos, and links always work regardless of the reader's level.
+2. Progressive disclosure, one URL. All variants live on the same page at the same address, so nothing is hidden on separate "for kids" pages, and links always work regardless of the reader's level.
 3. Degrade gracefully. Without JavaScript, the default variant and all stretchtext content is shown. Search engines and the site search see all variants.
 4. Honest about cost. Every adaptive page multiplies writing and maintenance effort by the number of variants. The experiment is evaluated accordingly; see the [communication strategy](https://mishmash.no/internal/communication-strategy/).
 
@@ -72,7 +70,7 @@ The reading levels, and how they map to tone, typical readers, and channels, are
 
 ## Transparent, experimental use of AI
 
-The site is actively developed *with* AI: drafting reading-level variants, writing code and automation, machine translation. This is deliberate and declared: machine translation is marked on the pages concerned, AI-assisted development is visible in the public commit history, and the [communication strategy](https://mishmash.no/internal/communication-strategy/) states the practice. Human editors review everything before publication and remain responsible for it, with one marked exception: the generated Nynorsk pages are published unreviewed, as an experiment in what the tools do on their own (see [[Nynorsk]]). For a centre that studies creative uses of AI, building its own channel this way is itself an experiment to create, explore, and reflect on.
+The site is developed *with* AI: drafting reading-level variants, writing code and automation, machine translation. This is deliberate and declared: machine translation is marked on the pages concerned, AI-assisted development is visible in the public commit history, and the [communication strategy](https://mishmash.no/internal/communication-strategy/) states the practice. Human editors review everything before publication and remain responsible for it, with one marked exception: the generated Nynorsk pages are published unreviewed, as an experiment in what the tools do on their own (see [[Nynorsk]]). For a centre that studies creative uses of AI, building its own channel this way is itself an experiment.
 
 ## An open, hackable site
 
@@ -89,17 +87,17 @@ The practical case:
 
 - Version control and review. Every change is a commit; every substantial change can be a reviewed pull request; CI checks links, HTML, accessibility, and directory consistency before anything reaches mishmash.no.
 - Automation-friendly. The nightly NVA/ORCID/Wikidata syncs, tag normalisation, and validation all operate on plain files. Against a CMS, each of these would be a fragile integration against someone else's API and permission model.
-- No accounts, no lock-in. Contributors need a GitHub account, not an institution-specific CMS role. For a consortium spanning many institutions, Vortex would tie the centre's channel to one host institution's system; WordPress would add a database, plugins, and a patching treadmill.
+- No accounts, no lock-in. Contributors need a GitHub account, not an institution-specific CMS role. For a consortium spanning many institutions, Vortex would tie the centre's channel to one host institution's system; WordPress would add a database, plugins and constant security patching.
 - Nothing to run. GitHub Pages serves static files; there is no server to maintain, break into, or migrate.
 
-The conceptual case, and why this matters for an AI centre:
+The conceptual case, which matters for an AI centre:
 
 1. Content as data. Markdown and YAML are as machine-readable as they are human-readable. The whole site is a corpus that scripts and AI systems can operate on directly, which is what makes the adaptive content, the chat knowledge base, and the sync pipelines possible. A CMS hides content behind a database and an editing UI; here, the content *is* the database.
-2. Provenance you can verify. In an age of generated content, being able to prove who (or what) wrote every line matters. The git history is a complete, public audit trail of human and AI contributions, and the [AI colophon](https://mishmash.no/about/ai-colophon/) is only possible because of it. No CMS provides that.
-3. Reproducibility. Anyone can rebuild the entire site from source. That is the same open-research value the centre applies to its science, applied to its own communication.
-4. A platform for human–machine co-creation. Pull requests put human editors, student developers, and AI assistance under one review process. The website can thereby be what the channel strategy calls "a development project in itself": a running experiment in exactly the kind of human–machine collaboration MishMash studies.
+2. Provenance you can verify. With so much generated content, it matters to be able to prove who (or what) wrote each line. The git history is a complete, public audit trail of human and AI contributions, and the [AI colophon](https://mishmash.no/about/ai-colophon/) is only possible because of it. No CMS provides that.
+3. Reproducibility. Anyone can rebuild the entire site from source. This applies the open-research values of the centre's science to its own communication.
+4. A platform for human–machine co-creation. Pull requests put human editors, student developers, and AI assistance under one review process. The website can thereby be what the channel strategy calls "a development project in itself": an experiment in the kind of human–machine collaboration MishMash studies.
 
-The honest trade-off: the entry barrier is higher than a CMS editing box. The mitigations are this wiki, which starts from no prior knowledge at [[Start Here]] and [[Your First Edit]], the automation that removes most routine editing, and, transparently, AI assistance for the rest ([[Using GitHub Copilot]]).
+The trade-off: the entry barrier is higher than a CMS editing box. The mitigations are this wiki, which starts from no prior knowledge at [[Start Here]] and [[Your First Edit]], the automation that removes most routine editing, and declared AI assistance for the rest ([[Using GitHub Copilot]]).
 
 ## The experiments, in one list
 

@@ -17,8 +17,6 @@ If you would rather not edit files, [submit the post through the form](https://g
 5. Change the lines at the top, write your text underneath.
 6. Click `Commit changes...`, then `Commit changes` again.
 
-The template:
-
 ```yaml
 ---
 title: "Your headline here"
@@ -65,7 +63,7 @@ site/_news/YYYY-MM-DD-short-slug.md
 
 The date is dropped from the address: `site/_news/2026-04-09-opening.md` becomes `/news/opening/`.
 
-The part after the date becomes the web address, so keep the slug short, lowercase, and hyphenated. Use only ASCII letters: write `aa` for å, `oe` for ø, `ae` for æ.
+The part after the date becomes the web address, so keep the slug short, lowercase, and hyphenated. Use only ASCII letters: write `aa` for å, `oe` for ø, `ae` for æ. Person slugs in the directory follow a different rule; see [[Directory]].
 
 Once a post is published, changing the filename changes its address and breaks any link anyone has shared. Get it right the first time, or add a `redirect_from` field listing the old address.
 
@@ -73,11 +71,9 @@ Once a post is published, changing the filename changes its address and breaks a
 
 Everything below the closing `---` is the post, written in Markdown. See [[Markdown Basics]].
 
-A few things worth knowing:
-
 Start headings at `##`. The title comes from the frontmatter.
 
-Link generously to people, projects and events on the site. Use the address without the domain, such as `[Alexander Refsum Jensenius](/people/alexander-refsum-jensenius/)`, so the links keep working.
+Link to people, projects and events on the site. Use the address without the domain, such as `[Alexander Refsum Jensenius](/people/alexander-refsum-jensenius/)`, so the links keep working.
 
 Give images real alternative text rather than `![alt text]`. Screen readers read it aloud, and the accessibility check in CI looks for it.
 

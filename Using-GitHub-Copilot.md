@@ -1,6 +1,6 @@
 GitHub Copilot is an AI assistant that works inside VS Code. It writes drafts, explains what a file does, translates text, and fills in the fiddly parts of frontmatter.
 
-For this site it is more than a convenience. MishMash studies creative uses of AI, and the website is deliberately built with AI assistance and open about it. Using Copilot here is in keeping with the project, provided you declare it and check its work. See [[Web Philosophy]].
+MishMash studies creative uses of AI, and the website is built with AI assistance and open about it. Using Copilot here is in keeping with the project, provided you declare it and check its work. See [[Web Philosophy]].
 
 You need [[Editing in VS Code]] working first.
 
@@ -8,7 +8,7 @@ You need [[Editing in VS Code]] working first.
 
 Copilot has a free tier that anyone can use, with a monthly cap on how much you can ask of it. Through GitHub Education, academic staff and students get the full version at no cost.
 
-If you have not applied yet, go to [github.com/education](https://github.com/education) and do it now. Approval takes a few days. Step 3 of [[Start Here]] has the detail.
+If you have not applied yet, apply at [github.com/education](https://github.com/education). Approval takes a few days. Step 3 of [[Start Here]] has the detail.
 
 Once approved, check your entitlement at [github.com/settings/copilot](https://github.com/settings/copilot).
 
@@ -18,11 +18,11 @@ In VS Code, click the extensions icon and search for `GitHub Copilot`. Install i
 
 You are already signed in to GitHub from setting up VS Code, so Copilot picks that up. A Copilot icon appears in the status bar at the bottom of the window. If it shows a warning, click it and follow the sign-in prompt.
 
-Two ways to use it:
+You can use it in two ways.
 
 Suggestions appear in grey as you type. Press `Tab` to accept, `Esc` to dismiss.
 
-Chat opens with `Ctrl+Alt+I`, or `Cmd+Alt+I` on a Mac. This is the more useful one for writing content.
+Chat opens with `Ctrl+Alt+I`, or `Cmd+Alt+I` on a Mac. Chat is more useful for writing content.
 
 ## The brief Copilot reads
 
@@ -30,13 +30,13 @@ The repository has a brief for coding agents, [AGENTS.md](https://github.com/Mis
 
 ## Prompts that work well here
 
-Copilot is much better when it can see what you are working on. Open the relevant file first, and mention the file by name in the chat.
+Copilot works better when it can see what you are working on. Open the relevant file first, and mention the file by name in the chat.
 
 ### Frontmatter
 
 > Write the frontmatter for a new event in `site/_events/`. It is MeshUp #40 on machine listening, 4 February 2027, 12:00 to 12:30 Oslo time, on Zoom, belonging to work package 3. Follow the pattern in the other files in this folder.
 
-Getting the timezone offset and the categories right is exactly the sort of thing Copilot is good at, and exactly what people get wrong by hand.
+Copilot is good at getting the timezone offset and the categories right, which people often get wrong by hand.
 
 ### Norwegian translation
 
@@ -48,7 +48,7 @@ A Bokmål page is a machine translation until a person has written or reviewed i
 
 > What does `site/_includes/events_wp_pages.html` do, and what happens if I remove it from a work package page?
 
-This is the best use of Copilot when you are new. Ask before you delete something you do not recognise.
+When you are new, this is the most useful way to use Copilot. Ask before you delete something you do not recognise.
 
 ### Reading levels
 
@@ -58,11 +58,11 @@ See [[Adaptive Content]] for how the levels work and how the blocks are marked u
 
 ### Diagnosing a failure
 
-Paste the error from the Actions log into chat and ask what it means. It is usually faster than reading the log yourself. See [[When Things Go Wrong]].
+Paste the error from the Actions log into chat and ask what it means. This is usually faster than reading the log yourself. See [[When Things Go Wrong]].
 
 ## Where Copilot gets it wrong
 
-It is confidently wrong about details that matter here, and the pattern is predictable.
+Copilot is confidently wrong about details that matter here, in predictable ways.
 
 It invents plausible-looking frontmatter fields that this site does not use. Check any field you do not recognise against [[Adding Events]], [[Adding News]] or the person template.
 
@@ -72,7 +72,7 @@ It does not know every convention, even with the brief. Slugs rather than paths 
 
 It invents facts about MishMash. Anything about people, funding, partners or research content has to come from you or from an authoritative source, never from the model.
 
-The rule is simple: Copilot drafts, you decide. You are responsible for what you commit, exactly as you would be if you had typed it.
+Copilot drafts and you decide. You are responsible for what you commit, as you would be if you had typed it.
 
 ## Declaring AI assistance
 
@@ -98,7 +98,7 @@ page_about:
 
 The full set of fields is in [[Page Metadata]].
 
-This is not bureaucracy. Being able to show exactly where AI was involved is one of the reasons the site is built on GitHub at all, and the [AI colophon](https://mishmash.no/about/ai-colophon/) is generated from this history. Declaring your use is the price of the experiment being honest.
+Being able to show where AI was involved is one of the reasons the site is built on GitHub, and the [AI colophon](https://mishmash.no/about/ai-colophon/) is generated from this history. The record is only accurate if everyone declares their use.
 
 A light touch, such as Copilot finishing a sentence or reformatting a table, does not need declaring. A drafted page, a translation, or a generated reading-level variant does.
 
@@ -106,5 +106,5 @@ A light touch, such as Copilot finishing a sentence or reformatting a table, doe
 
 - [[Web Philosophy]]: why the site is developed with AI, openly
 - [[Page Metadata]]: the full "About the page" block
-- [[Adaptive Content]]: reading levels, where Copilot genuinely helps
+- [[Adaptive Content]]: reading levels, where Copilot helps
 - [[Editing in VS Code]]: the setup this page assumes
