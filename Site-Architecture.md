@@ -14,7 +14,7 @@ mishmash-web/
 ├── .github/copilot-instructions.md  # points Copilot to AGENTS.md
 ├── .github/ISSUE_TEMPLATE/  # Forms for corrections, news, events, MeshUps
 ├── config/                  # Local credentials (ignored), tag_merge_map.yml
-├── plans/                   # Internal plans, git-ignored, not published
+│                            # internal plans live in the private admin repository, not here
 ├── scripts/                 # Python and Node automation, the ui theme switcher
 ├── tests/visual/            # Playwright screenshots and their baselines
 ├── themes/                  # Student UI themes, published at /ui/<name>/
