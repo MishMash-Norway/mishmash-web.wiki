@@ -29,6 +29,8 @@
   - [[Deployment]]
   - [[Scripts and Automation]]
   - [[Maintaining the Page]]
+- For researchers
+  - [[Registering in NVA with an Agent]]
 - Background
   - [[Web Philosophy]]
   - [[Student Development]]
