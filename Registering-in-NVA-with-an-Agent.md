@@ -1,6 +1,6 @@
-Everything you do in MishMash, a talk, a paper, a performance, a dataset, should be in [NVA](https://nva.sikt.no/), the Norwegian national research archive, and linked to the MishMash project. The centre reports to the Research Council from NVA, and the website's [[Directory]] reads people's work from it every night. A record without the project link does not count for the centre.
+Talks, papers, performances and datasets from MishMash should be registered in [NVA](https://nva.sikt.no/), the Norwegian national research archive, and linked to the MishMash project. The centre reports to the Research Council from NVA, and the website's [[Directory]] reads from it every night. Records without the project link are not counted for the centre.
 
-This page explains how a coding agent (GitHub Copilot, Claude Code, Codex or similar) can do most of the work, while you keep control of the login and the publish button. If you register one or two things a year, the NVA web form is quicker; the agent route pays off when you have a backlog.
+This page explains how a coding agent (GitHub Copilot, Claude Code, Codex or similar) can prepare the records, while you log in and publish. For one or two records, the NVA web form is quicker; an agent is useful when there are many.
 
 ## The MishMash project in NVA
 
@@ -8,7 +8,7 @@ Link every record to this project:
 
 - MishMash Centre for AI and Creativity, `https://api.nva.unit.no/cristin/project/2744839`
 
-In the web form, search for "MishMash" under Projects. For records you have already registered, open each one and add the project; that is the most common gap.
+In the web form, search for "MishMash" under Projects. Records you have already registered need the project added by hand.
 
 ## The division of labour
 
@@ -25,7 +25,6 @@ You:
 2. Run the script yourself, with your own login (below). It creates drafts only.
 3. Open each draft in NVA, check it, attach the slides or the paper if you want, and press Publish.
 
-Nothing is published by the agent, and the agent never sees your login.
 
 ## The record format
 
@@ -44,7 +43,7 @@ The identifier is the last part of the record's address in NVA. Copy its shape: 
 | Paper in conference proceedings | `AcademicChapter` inside an `Anthology` record for the volume |
 | Dataset or software on Zenodo | research data, with the DOI |
 
-Two things that trip agents up. Event times are stored in UTC, so a Norwegian date starts at 23:00 the day before in winter and 22:00 in summer. And a proceedings paper needs the volume to exist as its own record first, so it goes in two steps: create the volume, then the chapter that points to it.
+Event times are stored in UTC, so a Norwegian date starts at 23:00 the day before in winter and 22:00 in summer. A proceedings paper needs the volume as its own record first: create the volume, then the chapter that points to it.
 
 ## Logging in
 
@@ -55,7 +54,7 @@ NVA has no personal API keys. The script uses the same login as the web applicat
 3. Copy the value of the key ending in `.accessToken`. It lasts about an hour.
 4. In your own terminal, not in the agent's chat: `export NVA_TOKEN='<paste>'`, then run the script, first as a dry run and then for real.
 
-Do not paste the token into a chat with an agent, and do not save it in a repository. A token is your identity in NVA for that hour. A good script checks how long the token has left before it sends anything, and reports honestly how many drafts were created and which failed.
+Do not paste the token into a chat with an agent, and do not save it in a repository. The script should check that the token has not expired before it sends anything, and report how many drafts were created and which failed.
 
 ## A prompt to start from
 
