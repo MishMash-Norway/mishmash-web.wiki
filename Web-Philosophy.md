@@ -131,3 +131,7 @@ Coordination happens through [the MishMash website project](https://mishmash.no/
 ## Wikidata write-back status
 
 The Wikidata integration currently pulls facts and identifiers and produces a read-only difference report. It does not write people or institution facts back to Wikidata. Person write-back remains blocked until the profile explicitly records `wikidata_writeback: true` for public-professional facts; `false` is opt-out and an unset field is unknown. A future bot write-back needs reviewed account, approval and opt-out tests.
+
+## Privacy and measurement
+
+The public privacy pages state that MishMash does not use visitor analytics, cookies or third-party tracking. Generated measurements of accessibility, page weight, language share and builds do not observe individual readers. Reader-journey counts or feedback collection should remain disabled until a specific communication question, a privacy-preserving service and the public disclosure are all approved.
