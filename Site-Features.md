@@ -186,7 +186,7 @@ The partner news and partner events listings show a small copy of the picture ea
 
 ## WebXR network prototype
 
-`/lab/webxr/` places people and projects from the directory in a Three.js spatial scene. It keeps a flat, draggable canvas and a readable list as fallback. The immersive headset button appears only when the browser reports WebXR support. Three.js modules are self-hosted under `site/assets/js/lib/three/`.
+`/lab/webxr/` places people and projects from the directory in a Three.js spatial scene. It keeps a flat, draggable canvas and a readable list as fallback. The immersive headset button appears only when the browser reports WebXR support. Kiosk mode can be activated with the Kiosk mode button or `?kiosk=1`; it hides surrounding chrome and enters fullscreen when the browser allows it. Slow rotation pauses when the visitor requests reduced motion. Three.js modules are self-hosted under `site/assets/js/lib/three/`.
 
 ## Related
 
