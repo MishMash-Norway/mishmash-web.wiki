@@ -112,7 +112,7 @@ CI runs `python3 scripts/check_readability.py --strict` (non-blocking): it repor
 
 - [/about/description/](https://mishmash.no/about/description/) and [/no/about/description/](https://mishmash.no/no/about/description/): all three levels
 - [/about/glossary/](https://mishmash.no/about/glossary/) and [/no/about/glossary/](https://mishmash.no/no/about/glossary/): every entry at all three levels, generated from `glossary.yml`
-- `/wp1/` to `/wp7/` and their Bokmål mirrors
+- `/wp1/` to `/wp7/`, with the WP1 Bokmål mirror at `/no/wp1/`; the remaining WP mirrors and their leader review are issue #61 work
 - The generated Nynorsk pages of all of these, under `/nn/`
 
 The mechanism is language-independent: level labels come from `audiences.yml` per language, and the switcher label follows `page.lang`. The abbreviation toggles described in [[Site Features]] use the same stretchtext styling.

@@ -65,3 +65,7 @@ Person `tags` and `search_keywords` are indexed. Entries marked `draft` are excl
 ## How this page has developed
 
 - 13 September 2026: the badge colours moved from an ad hoc set (teal, blue-grey, terracotta, steel blue, amber) to the identity surfaces.
+
+## Semantic search fallback
+
+The lab page at `/lab/semantic-search/` first loads the embedding index, then downloads the model only when a reader submits a search. If the model cannot load, the page keeps the keyword search working and labels the meaning column unavailable instead of showing a false keyword result.

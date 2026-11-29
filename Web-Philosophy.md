@@ -127,3 +127,7 @@ Coordination happens through [the MishMash website project](https://mishmash.no/
 
 - The Wikidata connector began as a planned direction and is in place for people and institutions; the write-back waits for a bot account.
 - 26 September 2026: the default reading level became the advanced text, and the site gained its third language version earlier in September.
+
+## Wikidata write-back status
+
+The Wikidata integration currently pulls facts and identifiers and produces a read-only difference report. It does not write people or institution facts back to Wikidata. Person write-back remains blocked until the profile explicitly records `wikidata_writeback: true` for public-professional facts; `false` is opt-out and an unset field is unknown. A future bot write-back needs reviewed account, approval and opt-out tests.

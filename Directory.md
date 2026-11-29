@@ -85,6 +85,8 @@ feeds: []
 consent:
   date:
   scope: directory
+# Leave unset until the person explicitly opts in.
+wikidata_writeback:
 tags: []
 search_keywords: []
 selected_works: []
@@ -145,6 +147,12 @@ permalink: /institutions/university-of-oslo/
 
 `python3 scripts/sync_wikidata.py` resolves Wikidata QIDs into `urls.wikidata`, with people matched exactly via ORCID (P496) and institutions via their English Wikipedia article, and pulls basic institution facts (coordinates, logo, website, inception) into `site/_data/wikidata_institutions.yml`. Ambiguous ORCID matches (duplicate Wikidata items) are skipped with a warning. Person pages show a Wikidata icon; institution pages link Wikidata next to Wikipedia.
 
+## Wikidata write-back consent
+
+`scripts/report_wikidata_diff.py` is read-only and reports opt-in, opt-out and unknown write-back candidates. Set `wikidata_writeback: true` only after explicit consent for public-professional facts. Set `false` to record an opt-out. Leave it unset when consent is unknown.
+
+No person or institution fact is written to Wikidata by the current pull sync or report. A future write-back needs a reviewed bot account, a separate approval step and tests for excluded people.
+
 ## Register identifiers
 
 An institution page carries four pointers beside its website: Wikipedia, Wikidata, ROR and, for a Norwegian body, Enhetsregisteret. `python3 scripts/sync_institution_registers.py` fills the last three from Wikidata, which already records the Norwegian organisation number as property P2333 for most of them, along with the country.
@@ -152,6 +160,20 @@ An institution page carries four pointers beside its website: Wikipedia, Wikidat
 Searching Enhetsregisteret by name does not work. It returned an unrelated company registered that year for one centre, and a chamber choir for a festival. The script never matches on name; it takes the number from Wikidata and then checks that the register's own website agrees with the directory's.
 
 Wikidata records the number of a legal entity. A research centre inside a university or a foundation is not one, so the number recorded against it may be its parent's. Two entries here are in that position, and the check flags them instead of filing a centre under its owner. Anything the script cannot confirm is printed for a person rather than written.
+
+## Register facts
+
+Verified Norwegian register facts are stored under `register` in an institution entry:
+
+```yaml
+register:
+  founded: "1991"
+  industry: "Forskning og eksperimentell utvikling"
+  employees: 42
+  legal_form: "Stiftelse"
+```
+
+The values come from Enhetsregisteret through `scripts/sync_institution_registers.py`. It writes facts only after the organisation number has resolved and its own website agrees with the institution entry. Ambiguous parent-entity cases are left for a person. These facts improve thin pages without inventing an encyclopaedic description.
 
 ## NVA and ORCID sync
 
@@ -310,3 +332,7 @@ The published fields are professional only: name, position and department, insti
 - 25 September 2026: the people import from the form was run end to end, and the procedure recorded in `CONTENT_HANDOVER.yml`.
 - 6 November 2026: the counts were measured again, and the fixed count of work package leaders was taken out, since `work_packages.yml` is the record.
 - 6 November 2026: a missing ORCID became an error for a published member, with the members then lacking one listed in `site/_data/orcid_pending.yml`.
+
+## Project status and sub-projects
+
+Project entries may carry `status: active` or `status: completed` and `parent: <project-slug>`. Completed projects are grouped separately. Sub-projects are listed under an active parent and validated for unknown parents and cycles. Active is the default if status is omitted.

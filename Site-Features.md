@@ -146,6 +146,10 @@ The site has a web manifest and a small service worker (`site/sw.js`). Pages a r
 
 `/lab/semantic-search/` searches the site by meaning. `scripts/build_embeddings.mjs` embeds the search index at deploy with a small multilingual sentence model and writes `/data/embeddings.bin` and `.json`; the page runs the same model in the browser (fetched from a content network on first use, about 30 MB) to embed the query and rank items by similarity. Queries never leave the device. Node dependencies are in `package.json`; the deploy workflow caches the model.
 
+## Semantic search follow-up
+
+At `/lab/semantic-search/`, semantic retrieval remains an opt-in 130 MB model download. If loading fails, the keyword column still searches the Jekyll index and the meaning column reports that model search is unavailable.
+
 ## Posts from members' own sites
 
 A member who gives a feed gets their five most recent posts on their own directory page, under "Latest blog posts" after the latest results, with a link to each post and to the feed; nothing is copied beyond a title, a date and a line. A member opts in by having a `feeds` list added to their directory entry, and `scripts/fetch_member_feeds.py` collects the posts nightly into `site/_data/member_posts.yml`, which is committed by the nightly job and read by `_includes/member-posts.html`. Keeping the file in git means a feed that is down for a night does not empty a page. The same script's `--discover` reports which members' personal websites already publish a feed, so they can be invited.

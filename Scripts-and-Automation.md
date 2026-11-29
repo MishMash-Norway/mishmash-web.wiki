@@ -22,7 +22,7 @@ Run the scripts from that environment, never from the system Python with package
 | `tag_merge.py` | The merge logic used by `merge_tags.py` |
 | `sync_wikidata.py` | Resolve Wikidata identifiers; pull institution facts (coordinates, logo, website, ROR, short name) and fill `urls.ror` and `urls.website` where an entry has none |
 | `sync_research_catalogue.py` | Harvest 12 Research Catalogue portals over OAI-PMH, match exposition creators against the directory by name and alias, enrich each hit through the portal search JSON, and write `site/_data/research_catalogue.yml`. Cover images are downloaded to `site/assets/images/expositions/` only when the work carries a Creative Commons licence. Nightly |
-| `report_wikidata_diff.py` | Read-only report: where the directory and Wikidata disagree, and what each side lacks |
+| `report_wikidata_diff.py` | Read-only report: where the directory and Wikidata disagree, what can be pulled, and which people have opted in, out or remain unknown for write-back |
 | `enrich_results_from_openalex.py` | For every result with a DOI, ask OpenAlex (CC0) for the open-access status and the best free copy, and Crossref for the publisher's licence → `site/_data/results_openalex.yml`, read by the result card. Abstracts are deliberately not taken. Nightly |
 | `report_openalex.py` | Read-only report: what OpenAlex and Crossref would add to the results that carry a DOI |
 | `import_people_from_xlsx.py` (+ `import_people_xlsx_common.py`) | Import people from the participation-form and directory-form XLSX exports: consent filter, URLs, work packages, position, department, institution (resolved via institution aliases), tags. `--dry-run` first. See [[Directory]] |
@@ -186,6 +186,7 @@ python3 scripts/test_translations.py
 python3 scripts/test_career_stages.py
 python3 scripts/test_wikidata_centre_statements.py
 python3 scripts/test_nva_api_auth.py   # requires NVA credentials
+python3 scripts/test_report_wikidata_diff.py
 ```
 
 New scripts should come with a `test_*.py` alongside them.
@@ -240,3 +241,7 @@ Images the site generates are listed in `site/_data/generated_images.yml` with t
 - September 2026: the first Wikidata and OpenAlex difference reports were posted on issues #45 and #49, and the National Library check on issue #74 found no recording marked out of copyright.
 - 26 September 2026: the tables caught up with the scripts added in September (terminology, event pictures, contrast, AAA, partner pictures, the transcript, the mailing list helper).
 - 6 November 2026: the term atlas, the Nynorsk review comparison, the DBH course candidates and the Wikidata batch for the centre were added to the tables, with the grant step and the deploy dispatch in the nightly list and `check_contrast.mjs` at level AAA by default.
+
+## Social publishing drafts
+
+`scripts/prepare_social_posts.py` prepares Mastodon and Bluesky drafts from news and event front matter. It supports kind, date and result limits and makes no network requests or posts. It is safe to run before account credentials or an opt-in publishing workflow exist.
