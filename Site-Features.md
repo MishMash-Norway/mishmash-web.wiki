@@ -43,7 +43,7 @@ The site's own pieces are not here: the bubbles, the daily artwork, the soundsca
 
 ## Lab
 
-`/lab/` collects the browser experiments, shown as cards: every page with the `lab` layout is listed with its authors, data note and AI note. Ten pieces live there: the [interactive bubbles](https://mishmash.no/lab/bubbles/), [today's generated artwork](https://mishmash.no/lab/daily-bubbles/), the [research soundscape](https://mishmash.no/lab/soundscape/), the [people network](https://mishmash.no/lab/people-network/), [heritage objects](https://mishmash.no/lab/heritage/), [semantic search](https://mishmash.no/lab/semantic-search/), [the opening ceremony as a machine heard it](https://mishmash.no/lab/opening-ceremony/), [two sounds from Freesound convolved](https://mishmash.no/lab/sound-actions/), [the footprint of this website](https://mishmash.no/lab/footprint/) and the [term atlas](https://mishmash.no/lab/term-atlas/). How to add one: [[Lab]].
+`/lab/` collects the browser experiments, shown as cards: every page with the `lab` layout is listed with its authors, data note and AI note. Eleven pieces live there: the [interactive bubbles](https://mishmash.no/lab/bubbles/), [today's generated artwork](https://mishmash.no/lab/daily-bubbles/), the [research soundscape](https://mishmash.no/lab/soundscape/), the [people network](https://mishmash.no/lab/people-network/), [heritage objects](https://mishmash.no/lab/heritage/), [semantic search](https://mishmash.no/lab/semantic-search/), [the WebXR network prototype](https://mishmash.no/lab/webxr/), [the opening ceremony as a machine heard it](https://mishmash.no/lab/opening-ceremony/), [two sounds from Freesound convolved](https://mishmash.no/lab/sound-actions/), [the footprint of this website](https://mishmash.no/lab/footprint/) and the [term atlas](https://mishmash.no/lab/term-atlas/). How to add one: [[Lab]].
 
 ## Soundscape
 
@@ -183,6 +183,10 @@ The "about this page" panel lists the abbreviations that occur on the page with 
 ## Partner pictures
 
 The partner news and partner events listings show a small copy of the picture each partner's page names, made once by `scripts/build_partner_thumbnails.py` as a 240 px square WebP in `site/assets/images/partner-thumbs/` and served from this site (issue #73). Each record in `partner_events.yml` and `partner_news.yml` carries `thumb`, `thumb_source` and `thumb_fetched`. After adding records by hand, run `python3 scripts/fetch_partner_og_data.py` and then the thumbnail script, and commit the new thumbnail with the records; the nightly directory workflow runs the thumbnail step too, so a record left without a copy gets one overnight. A picture that cannot be copied leaves the record as it was, and the listing falls back to the partner's address for that one.
+
+## WebXR network prototype
+
+`/lab/webxr/` places people and projects from the directory in a Three.js spatial scene. It keeps a flat, draggable canvas and a readable list as fallback. The immersive headset button appears only when the browser reports WebXR support. Three.js modules are self-hosted under `site/assets/js/lib/three/`.
 
 ## Related
 
