@@ -31,6 +31,7 @@
   - [[Maintaining the Page]]
 - For researchers
   - [[Registering in NVA with an Agent]]
+  - [[Showing NVA Results on a Website]]
 - Background
   - [[Web Philosophy]]
   - [[Student Development]]

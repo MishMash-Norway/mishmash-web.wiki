@@ -13,7 +13,7 @@ Run the scripts from that environment, never from the system Python with package
 | Script | Purpose |
 | --- | --- |
 | `enrich_directory_from_nva.py` | Refresh people from NVA/ORCID (affiliation, tags, bio, publications, portrait, other projects). NVA is authoritative; ORCID only for people without an NVA profile. Guest/visiting affiliations are ignored (see [[Directory]]). Also discovers missing `urls.nva` (`--discover-nva`) |
-| `sync_results_from_nva.py` | Sync MishMash publications to `site/_data/mishmash_results.yml` |
+| `sync_results_from_nva.py` | Sync MishMash publications to `site/_data/mishmash_results.yml`; how it works, for other centres: [[Showing NVA Results on a Website]] |
 | `discover_orcid_public_search.py` | Fill remaining missing `urls.orcid` via the public ORCID search API, only when institution history matches |
 | `assign_wps_from_mailing_lists.py` | Tag people with `wps` (WP1–WP7) from Sympa mailing list dumps |
 | `validate_directory.py` | Validate directory entries, roles, and bidirectional cross-links |
